@@ -79,7 +79,11 @@
         "label": "pijlers bij Baachee: bouwen, automatiseren, groeien"
       }
     ],
-    "facts_label": "In cijfers"
+    "facts_label": "In cijfers",
+    "tool": {
+      "label": "Pulse",
+      "text": "Tracker: hoe de LLM-aanbieders groei veranderen"
+    }
   },
   "approach": {
     "label": "Aanpak",
@@ -166,6 +170,15 @@
       "title": "Meer notities op Medium",
       "text": "Eerdere stukken en nieuwe notities zodra ze verschijnen.",
       "label": "Lees op Medium"
+    },
+    "cover": {
+      "brand": "Baachee.ai",
+      "line": "AI-native bureau",
+      "pillars": [
+        "Bouwen",
+        "Automatiseren",
+        "Groeien"
+      ]
     }
   },
   "card": {
@@ -223,17 +236,19 @@
     "back_to_top": "Naar boven"
   },
   "pulse": {
-    "title": "Pulse · AI-native bureaus en groei · Bahar Ay",
-    "description": "Een onderbouwd overzicht van hoe AI groeiwerk en bureaus verandert: adoptie, budgetten, zoeken, de tools die teams gebruiken en de begrippen die ertoe doen. Door Bahar Ay, Co-Founder & CEO van Baachee.ai.",
+    "title": "Pulse · Hoe LLM-aanbieders bureaus en groei ontwrichten · Bahar Ay",
+    "description": "Hoe OpenAI, Google, Meta en Anthropic zoeken, advertenties, creatie en afrekenen overnemen, wat dat ontwricht voor bureaus en merken, waar het heen gaat en hoe Baachee reageert. Onderbouwde feiten, duidelijk gemarkeerde visie.",
     "label": "Pulse",
-    "heading": "AI-native bureaus en groei, in één overzicht.",
-    "lead": "Hoe AI groeiwerk verandert, en de bureaus die dat werk doen. De cijfers komen uit openbaar onderzoek en elk cijfer linkt naar de bron. De duiding is van mij.",
+    "heading": "De modelmakers stappen de marketing in.",
+    "lead": "OpenAI, Google, Meta en Anthropic leveren nu zelf het zoeken, de advertenties, de creatie en het afrekenen die bureaus vroeger verkochten. Dit is wat ze ontwrichten, waar het heen gaat en wat we eraan doen bij Baachee. Feiten linken naar hun bron; de vooruitblik is mijn visie.",
     "updated": "Bijgewerkt december 2026",
     "source": "Bron",
     "jump": [
-      "Signalen",
-      "Verschuivingen",
-      "Toolkit",
+      "Aanbieders",
+      "Ontwricht",
+      "Verdieping",
+      "Toekomst",
+      "Onze aanpak",
       "Begrippen"
     ],
     "topics": {
@@ -243,73 +258,33 @@
       "agencies": "Bureaus",
       "search": "Zoeken"
     },
-    "sig_label": "Signalen",
-    "sig_heading": "Wat de data zegt",
-    "sig_intro": "Acht cijfers uit grote enquêtes en officiële statistieken. Lees de methode bij elke bron voordat je ze citeert.",
-    "sh_label": "Verschuivingen",
-    "sh_heading": "Wat er verschuift",
-    "sh_intro": "Mijn lezing van de cijfers, vanuit het werk bij Baachee en met oprichters.",
+    "sig_label": "Markt",
+    "sig_heading": "De markt eromheen",
+    "sig_intro": "Budgetten, bureaus en zoeken, uit grote enquêtes. Lees de methode bij elke bron voordat je citeert.",
     "tk_label": "Toolkit",
     "tk_heading": "De toolkit, per taak",
     "tk_intro": "Voorbeelden van tools die teams per taak gebruiken. Geen aanbevelingen: de juiste stack hangt af van het merk.",
     "cn_label": "Begrippen",
     "cn_heading": "Begrippen om te kennen",
-    "cta_heading": "Wil je zien waar je merk staat?",
+    "cta_heading": "Wil je weten waar je merk staat in deze verschuiving?",
     "cta_text": "Een gesprek van 20 minuten over je groeiloop en waar AI past.",
     "cta_book": "Plan een gesprek",
     "back": "Home",
     "teaser": {
       "label": "Pulse",
-      "heading": "De hartslag van AI-native groei",
-      "text": "Data, tools en begrippen over hoe AI groeiwerk en bureaus verandert, met elk cijfer onderbouwd.",
+      "heading": "De modelmakers stappen de marketing in",
+      "text": "Wat OpenAI, Google, Meta en Anthropic ontwrichten, waar het heen gaat en wat we eraan doen bij Baachee.",
       "link": "Lees de Pulse"
     },
     "signals": [
       {
-        "text": "van de EU-bedrijven met 10 of meer werknemers gebruikte AI in 2025, tegen 13,5% in 2024."
-      },
-      {
-        "text": "van de EU-bedrijven die AI gebruiken, zet het in voor marketing of verkoop."
-      },
-      {
-        "text": "van de respondenten zegt dat hun organisatie AI regelmatig gebruikt in minstens één bedrijfsfunctie."
-      },
-      {
-        "text": "van de marketeers wereldwijd zegt AI te gebruiken in hun werk."
-      },
-      {
         "text": "van het marketingbudget gaat gemiddeld naar AI, maar slechts 30% van de marketingteams zegt klaar te zijn om het op te schalen."
-      },
-      {
-        "text": "van de bedrijfsomzet gaat in 2026 naar marketing, tegen 7,7% een jaar eerder. Budgetten staan stil; AI wordt betaald door geld te verschuiven."
       },
       {
         "text": "van de CMO's zegt dat generatieve AI hen minder afhankelijk maakte van externe bureaus voor creativiteit en strategie."
       },
       {
         "text": "van de Google-bezoeken met een AI-samenvatting leidde tot een klik op een resultaat, tegen 15% zonder samenvatting."
-      }
-    ],
-    "shifts": [
-      {
-        "title": "Van campagnes naar loops",
-        "text": "Groei is geen kwartaalplan meer. Het wordt een wekelijkse loop van signaal, test, leren en opschalen, en AI doet het volume."
-      },
-      {
-        "title": "Van rankings naar antwoorden",
-        "text": "Als een AI-samenvatting de vraag beantwoordt, klikken minder mensen. Merken moeten de bron zijn die het antwoord citeert."
-      },
-      {
-        "title": "Van uren naar systemen",
-        "text": "Klanten halen werk in huis met AI. Een bureau verdient zijn plek met systemen die blijven draaien, niet met uren."
-      },
-      {
-        "title": "Van grote gokken naar veel kleine tests",
-        "text": "Een variant maken kost bijna niets meer. Het verschil zit in weten welke tests je draait en ze eerlijk lezen."
-      },
-      {
-        "title": "Oordeel is wat schaars is",
-        "text": "AI maakt concepten en sorteert. Mensen beslissen wat waar is, wat bij het merk past en wat de moeite waard is."
       }
     ],
     "tools": [
@@ -366,6 +341,225 @@
       {
         "term": "Creatief testen op schaal",
         "text": "Veel advertentie- en contentvarianten goedkoop maken en de resultaten de winnaars laten kiezen."
+      },
+      {
+        "term": "Agentic commerce",
+        "text": "AI-assistenten die voor iemand zoeken, vergelijken en kopen, via open protocollen met verkopers."
+      }
+    ],
+    "pv_label": "Aanbieders",
+    "pv_heading": "Wat de aanbieders lanceerden",
+    "pv_intro": "Zes zetten van de bedrijven die de modellen maken. Elk linkt naar de bron.",
+    "disrupts": "Ontwricht",
+    "ds_label": "Ontwricht",
+    "ds_heading": "Wat er ontwricht wordt",
+    "ds_intro": "Waar het werk zat en waar het heen gaat. Mijn lezing, vanuit het werk bij Baachee.",
+    "before": "Vroeger",
+    "now": "Nu",
+    "ol_label": "Vooruitblik",
+    "ol_heading": "Toekomstconcepten, getoetst",
+    "rs_label": "Onze aanpak",
+    "rs_heading": "Wat we eraan doen bij Baachee",
+    "rs_intro": "Een AI-native bureau concurreert niet met de modelmakers. Het bouwt erop voort, voor één merk tegelijk.",
+    "providers": [
+      {
+        "tag": "ChatGPT-gebruikers",
+        "text": "wekelijkse ChatGPT-gebruikers in februari 2026. Voor veel kopers de eerste plek waar ze iets vragen.",
+        "disrupts": "Zoeken en onderzoek verhuizen naar de chat."
+      },
+      {
+        "tag": "AI Mode-gebruikers",
+        "text": "maandelijkse gebruikers van AI Mode in Google Zoeken, volgens Alphabet in juli 2026.",
+        "disrupts": "SEO en zoekadvertenties: het antwoord komt vóór de links."
+      },
+      {
+        "tag": "ChatGPT Ads",
+        "text": "jaarlijkse omzetsnelheid van ChatGPT Ads in minder dan 200 dagen, met tienduizenden adverteerders.",
+        "disrupts": "Betaalde media krijgt een nieuw kanaal binnen de antwoorden."
+      },
+      {
+        "tag": "Geautomatiseerde advertenties",
+        "text": "het gemelde doel waarin merken met een productfoto en een budget een kant-en-klare, gerichte advertentie op Meta krijgen.",
+        "disrupts": "Creatieve productie en media-inkoop, van begin tot eind."
+      },
+      {
+        "tag": "Instant Checkout",
+        "text": "aankopen binnen ChatGPT, via het open Agentic Commerce Protocol, gebouwd met Stripe.",
+        "disrupts": "De website als enige plek om te kopen.",
+        "value": "In de chat"
+      },
+      {
+        "tag": "Automatisering",
+        "text": "van het zakelijke API-gebruik van Claude toonde automatiseringspatronen: het model doet de taak, het helpt niet alleen.",
+        "disrupts": "Het urenmodel waarmee bureaus factureren."
+      }
+    ],
+    "disrupted": [
+      {
+        "area": "Zoeken en SEO",
+        "before": "Op pagina één ranken en de klik winnen.",
+        "now": "De bron zijn die het AI-antwoord citeert. Minder klikken bereiken de site."
+      },
+      {
+        "area": "Media-inkoop",
+        "before": "Specialisten stellen doelgroepen, biedingen en budgetten bij.",
+        "now": "De platformen automatiseren targeting en budget van begin tot eind."
+      },
+      {
+        "area": "Creatieve productie",
+        "before": "Een shoot, een paar varianten, weken werk.",
+        "now": "Honderden varianten op een dag. Smaak kiest de winnaars."
+      },
+      {
+        "area": "Commerce",
+        "before": "Mensen kopen op de website.",
+        "now": "Mensen kunnen in de chat kopen. Productfeeds zijn de etalage."
+      },
+      {
+        "area": "Rapportage en operatie",
+        "before": "Uren aan dashboards en decks.",
+        "now": "Agents halen de data op, vatten samen en melden wat veranderde."
+      },
+      {
+        "area": "Het bureaumodel",
+        "before": "Per uur gefactureerd, voor het maken van dingen.",
+        "now": "Betaald voor systemen en resultaten die blijven draaien."
+      }
+    ],
+    "outlook": [
+      {
+        "when": "Nu · 2026",
+        "title": "De platformen worden het bureau",
+        "text": "De aanbieders leveren creatie, targeting, advertenties en afrekenen in hun eigen producten. Een merk kan meer zonder bureau, en velen gaan het proberen.",
+        "evidence": [
+          {
+            "text": "ChatGPT Ads binnen 200 dagen op een omzetsnelheid van $1 mld per jaar"
+          },
+          {
+            "text": "Meta's doel voor volledig geautomatiseerde advertenties"
+          },
+          {
+            "text": "22% van de CMO's leunt door GenAI minder op bureaus"
+          }
+        ],
+        "watch": "Budget dat van bureaufees naar platformtools verschuift."
+      },
+      {
+        "when": "Straks · 2027–2028",
+        "title": "Agents vergelijken, briefen en kopen",
+        "text": "Assistenten vergelijken, maken een shortlist en kopen voor mensen. Merken doen marketing voor de agent én de mens, en bureaus gaan van maken naar regisseren.",
+        "evidence": [
+          {
+            "text": "Instant Checkout op een open commerceprotocol"
+          },
+          {
+            "text": "Merk-apps die in ChatGPT draaien"
+          },
+          {
+            "text": "AI bij het winkelen: van 10% naar 31% in een jaar"
+          }
+        ],
+        "watch": "Het aandeel aankopen dat in een assistent wordt afgerond."
+      },
+      {
+        "when": "Later · 2029+",
+        "title": "Smaak, data en vertrouwen zijn de gracht",
+        "text": "Productie wordt een commodity. Wat blijft is merkoordeel, first-party data en bewijs dat standhoudt. Gartner voorspelt dat de helft van de eigen AI-platformen van bureaus in 2029 verouderd is.",
+        "evidence": [
+          {
+            "text": "Gartner: de helft van de eigen AI-platformen van bureaus verouderd in 2029"
+          },
+          {
+            "text": "8% klikt als er een AI-samenvatting staat, tegen 15%"
+          },
+          {
+            "text": "9 op de 10 AI-shoppers checkt voordat ze kopen"
+          }
+        ],
+        "watch": "Of merken met eigen data en bewijs hun marge houden."
+      }
+    ],
+    "response": [
+      {
+        "title": "Bouwen",
+        "text": "We bouwen samen met het merk zijn eigen AI-systeem: data, prompts en workflows, overgedragen, niet gehuurd."
+      },
+      {
+        "title": "Automatiseren",
+        "text": "We automatiseren het volumewerk, zodat het team zijn uren aan beslissingen besteedt."
+      },
+      {
+        "title": "Groeien",
+        "text": "We draaien de wekelijkse loop van signaal, test, leren en opschalen, voor AI-antwoorden net zo goed als voor zoeken en social."
+      },
+      {
+        "title": "Een mens beslist",
+        "text": "AI maakt het concept. Een mens beslist wat waar is, bij het merk past en de moeite waard is."
+      }
+    ],
+    "dd_label": "Verdieping",
+    "dd_heading": "De niche-cijfers die het delen waard zijn",
+    "dd_intro": "Minder “iedereen gebruikt AI”, meer wat het werk echt verandert. Elke bevinding linkt naar de bron, met wat het betekent voor een merk.",
+    "means": "Voor merken",
+    "ol_intro": "Drie horizonten. Bij elk staat de claim, de onderbouwde signalen erachter en waar je op let om te zien of hij niet klopt.",
+    "legend_fact": "Onderbouwd signaal",
+    "legend_view": "Mijn visie",
+    "evidence": "Onderbouwd door",
+    "watch": "Let op",
+    "deepdive": [
+      {
+        "group": "Interfaces",
+        "items": [
+          {
+            "text": "Vragen in AI Mode zijn gemiddeld drie keer zo lang als klassieke zoekopdrachten.",
+            "means": "Mensen vragen in hele zinnen, met context. Pagina's moeten die vragen direct beantwoorden."
+          },
+          {
+            "text": "van de AI Mode-zoekopdrachten wereldwijd gebruikt spraak, beeld of documenten.",
+            "means": "Packshots, etiketten en uitgesproken productnamen zijn nu zoekoppervlakken.",
+            "value": "1 op 5"
+          },
+          {
+            "text": "Booking.com, Canva, Spotify en Zillow draaien als apps in ChatGPT.",
+            "means": "Een merk kan in de assistent gebruikt worden, niet alleen genoemd.",
+            "value": "Apps"
+          }
+        ]
+      },
+      {
+        "group": "Gebruik",
+        "items": [
+          {
+            "text": "maandelijkse gebruikers van de Gemini-app, het snelst groeiende product in de geschiedenis van Google.",
+            "means": "Assistenten zijn een massakanaal, geen kanaal voor early adopters meer."
+          },
+          {
+            "text": "visuele zoekopdrachten per maand op Google.",
+            "means": "Ontdekken begint bij de camera. Productbeelden doen het zoekwerk."
+          }
+        ]
+      },
+      {
+        "group": "Consumentenmerken",
+        "items": [
+          {
+            "text": "Verkeer via AI converteerde tijdens de feestdagen van 2025 31% beter dan ander verkeer naar Amerikaanse webwinkels.",
+            "means": "Minder bezoekers, maar meer koopklaar. Volg AI-verkeer als eigen kanaal."
+          },
+          {
+            "text": "groei in bezoeken via AI aan Amerikaanse webwinkels tijdens de feestdagen van 2025, vanaf een kleine basis.",
+            "means": "Nu nog klein, maar het groeit snel. Wie vroeg is, bepaalt de antwoorden waarmee anderen vergeleken worden."
+          },
+          {
+            "text": "van de consumenten gebruikte AI bij het winkelen, tegen 10% een jaar eerder.",
+            "means": "Het eerste gesprek met de klant vindt misschien plaats voordat die bij jou is."
+          },
+          {
+            "text": "Amerikaanse shoppers die met een AI-assistent onderzoek deden, checkten de keuze elders voordat ze kochten.",
+            "means": "AI begint de verkoop; je reviews, site en bewijs sluiten hem af.",
+            "value": "9 op 10"
+          }
+        ]
       }
     ]
   }

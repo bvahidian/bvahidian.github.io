@@ -2,7 +2,7 @@
   "_readme": "Türkçe metin. Yalnızca çevrilen kelimeler burada; eksik olan her şey content.json'daki İngilizceden gelir. Listeler sırayla eşleşir.",
   "site": {
     "title": "Bahar Ay · CEO, Baachee.ai · Mentor",
-    "description": "Bahar Ay, tüketici markalarının yapay zekâ ile büyümesine yardım ediyor. Hollanda'nın Heerlen şehrindeki yapay zekâ odaklı ajans Baachee.ai'ın kurucu ortağı ve CEO'su, SaaS Bridge mentoru; büyüme ve ürün alanında 10 yılı aşkın deneyim.",
+    "description": "Bahar Ay, tüketici markalarının yapay zekâ ile büyümesine yardım ediyor. Hollanda'nın Heerlen şehrindeki AI-native ajans Baachee.ai'ın kurucu ortağı ve CEO'su, SaaS Bridge mentoru; büyüme ve ürün alanında 10 yılı aşkın deneyim.",
     "og_image_alt": "Bahar Ay, Baachee.ai kurucu ortağı ve CEO'su, SaaS Bridge mentoru"
   },
   "ui": {
@@ -40,12 +40,12 @@
     }
   ],
   "hero": {
-    "eyebrow": "Yapay zekâ ile büyüme",
+    "eyebrow": "AI-native büyüme",
     "roles": [
       "Kurucu Ortak & CEO, Baachee.ai",
       "Mentor, SaaS Bridge"
     ],
-    "lead": "Tüketici markalarının yapay zekâ ile büyümesine yardım ediyorum. Büyüme ve üründe on yılı aşkın deneyimle, bugün yapay zekâ odaklı bir ajans kuruyor ve yeni kurucularla mentorluk yapıyorum.",
+    "lead": "Tüketici markalarının yapay zekâ ile büyümesine yardım ediyorum. Büyüme ve üründe on yılı aşkın deneyimle, bugün AI-native bir ajans kuruyor ve yeni nesil kuruculara mentorluk yapıyorum.",
     "book_label": "Görüşme planla",
     "book_note": "20 dakika, ücretsiz",
     "portrait_caption": "CEO & Mentor",
@@ -53,7 +53,7 @@
     "status": "Görüşmelere açık",
     "chips": [
       {
-        "label": "Yapay zekâ ile büyüme"
+        "label": "AI-native büyüme"
       },
       {
         "label": "Büyüme pazarlaması"
@@ -65,7 +65,7 @@
         "label": "Tüketici markaları"
       },
       {
-        "label": "Kurucu mentorluğu"
+        "label": "Girişimcilere mentorluk"
       }
     ],
     "facts": [
@@ -76,14 +76,18 @@
         "label": "Founder Institute mezunu"
       },
       {
-        "label": "Baachee'de üç sütun: kur, otomatikleştir, büyüt"
+        "label": "Baachee'nin üç temeli: kur, otomatikleştir, büyüt"
       }
     ],
-    "facts_label": "Rakamlarla"
+    "facts_label": "Rakamlarla",
+    "tool": {
+      "label": "Pulse",
+      "text": "Takip: LLM sağlayıcıları büyümeyi nasıl yeniden şekillendiriyor"
+    }
   },
   "approach": {
     "label": "Yaklaşım",
-    "heading": "Yapay zekâ ile büyüme",
+    "heading": "AI-native büyüme",
     "intro": "Büyüme eskiden üç aylık planlarla yürürdü. Artık bir döngü: hacmi yapay zekâ üstlenir, kararları insanlar verir ve her tur bir sonrakini hızlandırır.",
     "steps": [
       {
@@ -100,7 +104,7 @@
       },
       {
         "title": "Ölçekle",
-        "text": "Bütçeyi kanıtlanmış olana koy, sonra döngüyü yeniden başlat."
+        "text": "Bütçeyi işe yaradığı kanıtlanana aktar, sonra döngüyü yeniden başlat."
       }
     ],
     "motto_plain": "Yapay zekâ taslağı hazırlar.",
@@ -127,11 +131,11 @@
   "work": {
     "label": "İş",
     "heading": "Ne yapıyorum",
-    "intro": "Kurmak, mentorluk yapmak ve büyütmek; merkezde tek bir soru: Tüketici markaları yapay zekâ çağında nasıl büyür?",
+    "intro": "Kurmak, mentorluk yapmak ve büyütmek; hepsinin merkezinde tek bir soru: Tüketici markaları yapay zekâ çağında nasıl büyür?",
     "items": [
       {
         "kicker": "Kurucu Ortak & CEO",
-        "text": "Tüketici markaları için yapay zekâ odaklı bir ajans. CEO olarak ajansı, ortaklıklarını ve büyümesini yönetiyorum."
+        "text": "Tüketici markaları için AI-native bir ajans. CEO olarak ajansı, ortaklıklarını ve büyümesini yönetiyorum."
       },
       {
         "kicker": "Mentor",
@@ -151,7 +155,7 @@
     "posts": [
       {
         "kind": "Deneme",
-        "title": "Yapay zekâ odaklı ajans 2026'da neden önemli",
+        "title": "AI-native ajans 2026'da neden önemli",
         "summary": "Bir ajans ilk günden yapay zekâ etrafında kurulduğunda neler değişir ve bu, nasıl büyüyeceğine karar veren tüketici markaları için ne anlama gelir.",
         "status": "Yakında",
         "tags": [
@@ -164,8 +168,17 @@
     ],
     "more": {
       "title": "Medium'da daha fazla not",
-      "text": "Önceki yazılar ve yenileri geldikçe.",
+      "text": "Eski yazılarım ve yenileri, yayımlandıkça.",
       "label": "Medium'da oku"
+    },
+    "cover": {
+      "brand": "Baachee.ai",
+      "line": "AI-native ajans",
+      "pillars": [
+        "Kur",
+        "Otomatikleştir",
+        "Büyüt"
+      ]
     }
   },
   "card": {
@@ -173,11 +186,11 @@
     "heading": "İletişimde kalalım",
     "intro": "Kartı çevirin, iletişim bilgilerimi telefonunuza kaydedin ya da baskı için indirin.",
     "title": "Kurucu Ortak & CEO",
-    "tagline": "Tüketici markaları için yapay zekâ odaklı ajans",
+    "tagline": "Tüketici markaları için AI-native ajans",
     "location": "Heerlen, Hollanda",
     "qr_label": "Tanışmak için okut",
     "flip_label": "Kartı çevir",
-    "save_label": "Kişiyi kaydet",
+    "save_label": "Rehbere ekle",
     "pdf_label": "Baskıya hazır PDF",
     "front_label": "Ön",
     "back_label": "Arka"
@@ -188,14 +201,14 @@
     "items": [
       {
         "q": "Bahar Ay kimdir?",
-        "a": "Bahar Ay, Hollanda'nın Heerlen şehrinde tüketici markaları için çalışan yapay zekâ odaklı ajans Baachee.ai'ın kurucu ortağı ve CEO'sudur; şirketi, ortaklıklarını ve büyümesini yönetir. Aynı zamanda SaaS Bridge mentorudur. Büyüme ve ürün alanında 10 yılı aşkın deneyime sahiptir ve Founder Institute mezunudur (2021)."
+        "a": "Bahar Ay, Hollanda'nın Heerlen şehrinde tüketici markaları için çalışan AI-native ajans Baachee.ai'ın kurucu ortağı ve CEO'sudur; şirketi, ortaklıklarını ve büyümesini yönetir. Aynı zamanda SaaS Bridge mentorudur. Büyüme ve ürün alanında 10 yılı aşkın deneyime sahiptir ve Founder Institute mezunudur (2021)."
       },
       {
         "q": "Baachee.ai nedir?",
-        "a": "Baachee.ai, Hollanda'nın Heerlen şehrinde, tüketici markaları için çalışan yapay zekâ odaklı bir ajanstır. Mağazalar, yönetim panelleri ve ürün yapılandırıcılarını sabit kapsamlı paketler halinde kurar, tekrarlayan işleri yapay zekâ araçlarıyla otomatikleştirir ve müşteri kazanımı ile elde tutmayı büyütür. Tekrarlayan işi yapay zekâ yapar, önemli olanı gerçek bir uzman onaylar."
+        "a": "Baachee.ai, Hollanda'nın Heerlen şehrinde, tüketici markaları için çalışan AI-native bir ajanstır. Mağazalar, yönetim panelleri ve ürün yapılandırıcılarını sabit kapsamlı paketler halinde kurar, tekrarlayan işleri yapay zekâ araçlarıyla otomatikleştirir ve müşteri kazanımı ile elde tutmayı büyütür. Tekrarlayan işi yapay zekâ yapar, önemli olanı gerçek bir uzman onaylar."
       },
       {
-        "q": "Yapay zekâ ile büyüme ne demek?",
+        "q": "AI-native büyüme ne demek?",
         "a": "Üç aylık bir plan yerine döngü olarak işleyen büyüme: yapay zekâ sinyalleri her gün okur, ekip çok sayıda küçük deney yapar, neyin işe yaradığına insanlar karar verir ve bütçe kanıtlanmış olana gider."
       },
       {
@@ -224,17 +237,19 @@
     "back_to_top": "Başa dön"
   },
   "pulse": {
-    "title": "Pulse · Yapay zekâ odaklı ajanslar ve büyüme · Bahar Ay",
-    "description": "Yapay zekânın büyüme işini ve ajansları nasıl değiştirdiğine kaynaklı bir bakış: benimseme, bütçeler, arama, kullanılan araçlar ve önemli kavramlar. Baachee.ai Kurucu Ortak & CEO Bahar Ay.",
+    "title": "Pulse · LLM sağlayıcıları ajansları ve büyümeyi nasıl sarsıyor · Bahar Ay",
+    "description": "OpenAI, Google, Meta ve Anthropic'in arama, reklam, kreatif ve ödeme alanına girişi; ajanslar ve markalar için neyi değiştirdiği, nereye gittiği ve Baachee'nin yanıtı. Kaynaklı bilgiler, açıkça belirtilmiş görüş.",
     "label": "Pulse",
-    "heading": "Yapay zekâ odaklı ajanslar ve büyüme, tek bir okumada.",
-    "lead": "Yapay zekâ büyüme işini ve bu işi yapan ajansları nasıl değiştiriyor. Rakamlar kamuya açık araştırmalardan geliyor ve her biri kaynağına bağlanıyor. Yorum bana ait.",
+    "heading": "Model şirketleri pazarlamaya giriyor.",
+    "lead": "OpenAI, Google, Meta ve Anthropic artık ajansların sattığı aramayı, reklamı, kreatifi ve ödemeyi kendileri sunuyor. Neyi değiştirdikleri, bunun nereye gittiği ve Baachee'de ne yaptığımız burada. Bilgiler kaynaklarına bağlı; gelecek okuması benim görüşüm.",
     "updated": "Güncelleme: Aralık 2026",
     "source": "Kaynak",
     "jump": [
-      "Sinyaller",
-      "Değişimler",
-      "Araçlar",
+      "Sağlayıcılar",
+      "Değişenler",
+      "Derinlemesine",
+      "Gelecek",
+      "Yanıtımız",
       "Kavramlar"
     ],
     "topics": {
@@ -244,73 +259,33 @@
       "agencies": "Ajanslar",
       "search": "Arama"
     },
-    "sig_label": "Sinyaller",
-    "sig_heading": "Veriler ne söylüyor",
-    "sig_intro": "Büyük anketlerden ve resmi istatistiklerden sekiz rakam. Alıntılamadan önce her kaynağın yöntem notlarını okuyun.",
-    "sh_label": "Değişimler",
-    "sh_heading": "Neler değişiyor",
-    "sh_intro": "Rakamlara benim bakışım; Baachee'deki işten ve kurucularla çalışmalardan.",
+    "sig_label": "Pazar",
+    "sig_heading": "Çevredeki pazar",
+    "sig_intro": "Büyük anketlerden bütçeler, ajanslar ve arama. Alıntılamadan önce her kaynağın yöntemini okuyun.",
     "tk_label": "Araçlar",
     "tk_heading": "İşe göre araç seti",
     "tk_intro": "Ekiplerin her iş için kullandığı araçlardan örnekler. Tavsiye değildir: doğru set markaya göre değişir.",
     "cn_label": "Kavramlar",
     "cn_heading": "Bilinmesi gereken kavramlar",
-    "cta_heading": "Markanızın nerede durduğunu görmek ister misiniz?",
+    "cta_heading": "Markanızın bu değişimde nerede durduğunu öğrenmek ister misiniz?",
     "cta_text": "Büyüme döngünüze ve yapay zekânın nereye oturduğuna bakmak için 20 dakikalık bir görüşme.",
     "cta_book": "Görüşme planla",
     "back": "Ana sayfa",
     "teaser": {
       "label": "Pulse",
-      "heading": "Yapay zekâ odaklı büyümenin nabzı",
-      "text": "Yapay zekânın büyüme işini ve ajansları nasıl değiştirdiğine dair veriler, araçlar ve kavramlar; her rakam kaynaklı.",
+      "heading": "Model şirketleri pazarlamaya giriyor",
+      "text": "OpenAI, Google, Meta ve Anthropic neyi değiştiriyor, bu nereye gidiyor ve Baachee'de ne yapıyoruz.",
       "link": "Pulse'u oku"
     },
     "signals": [
       {
-        "text": "10 ve üzeri çalışanı olan AB işletmelerinin oranı; 2025'te yapay zekâ kullandılar (2024'te %13,5)."
-      },
-      {
-        "text": "yapay zekâ kullanan AB işletmeleri arasında onu pazarlama veya satışta kullananların oranı."
-      },
-      {
-        "text": "kurumunun en az bir iş biriminde yapay zekâyı düzenli kullandığını söyleyen katılımcıların oranı."
-      },
-      {
-        "text": "dünya genelinde işinde yapay zekâ kullandığını söyleyen pazarlamacıların oranı."
-      },
-      {
         "text": "pazarlama bütçelerinin ortalamada yapay zekâya ayrılan payı; yine de ekiplerin yalnızca %30'u ölçeklemeye hazır olduğunu söylüyor."
-      },
-      {
-        "text": "2026'da şirket gelirinden pazarlamaya ayrılan pay (bir önceki yıl %7,7). Bütçeler sabit; yapay zekâ, para kaydırılarak finanse ediliyor."
       },
       {
         "text": "üretken yapay zekâ sayesinde yaratıcılık ve strateji için dış ajanslara daha az bağımlı olduğunu söyleyen CMO'ların oranı."
       },
       {
         "text": "yapay zekâ özeti görünen Google ziyaretlerinde bir sonuca tıklanma oranı; özet olmadığında %15."
-      }
-    ],
-    "shifts": [
-      {
-        "title": "Kampanyalardan döngülere",
-        "text": "Büyüme üç aylık bir plan olmaktan çıkıyor. Sinyal, test, öğren ve ölçekle döngüsü haftalık dönüyor; hacmi yapay zekâ üstleniyor."
-      },
-      {
-        "title": "Sıralamalardan yanıtlara",
-        "text": "Soruyu bir yapay zekâ özeti yanıtladığında daha az kişi tıklıyor. Markaların, yanıtın alıntıladığı kaynak olması gerekiyor."
-      },
-      {
-        "title": "Saatlerden sistemlere",
-        "text": "Müşteriler yapay zekâ ile işi içeri alıyor. Ajans, saat satarak değil, çalışmaya devam eden sistemler kurarak yerini hak ediyor."
-      },
-      {
-        "title": "Büyük bahislerden çok sayıda küçük teste",
-        "text": "Bir varyant üretmek artık neredeyse bedava. Fark, hangi testlerin yapılacağını bilmekte ve sonuçları dürüstçe okumakta."
-      },
-      {
-        "title": "Kıt olan şey muhakeme",
-        "text": "Yapay zekâ taslak hazırlar ve sıralar. Neyin doğru olduğuna, markaya neyin uyduğuna ve neyin yapmaya değer olduğuna insanlar karar verir."
       }
     ],
     "tools": [
@@ -341,7 +316,7 @@
     ],
     "concepts": [
       {
-        "term": "Yapay zekâ odaklı ajans",
+        "term": "AI-native ajans",
         "text": "İlk günden yapay zekâ etrafında kurulan ajans: küçük ve kıdemli ekipler, otomatik üretim ve müşteriye devredilen sistemler."
       },
       {
@@ -367,6 +342,225 @@
       {
         "term": "Ölçekli kreatif test",
         "text": "Çok sayıda reklam ve içerik varyantını ucuza üretip kazananı sonuçlara seçtirmek."
+      },
+      {
+        "term": "Ajan tabanlı ticaret",
+        "text": "Bir kişi adına bulan, karşılaştıran ve satın alan yapay zekâ asistanları; satıcılarla açık protokoller üzerinden."
+      }
+    ],
+    "pv_label": "Sağlayıcılar",
+    "pv_heading": "Sağlayıcıların hamleleri",
+    "pv_intro": "Modelleri yapan şirketlerden altı hamle. Her biri kaynağına bağlı.",
+    "disrupts": "Neyi sarsıyor",
+    "ds_label": "Değişenler",
+    "ds_heading": "Neler değişiyor",
+    "ds_intro": "İşin nerede olduğu ve nereye gittiği. Baachee'deki işten benim okumam.",
+    "before": "Önce",
+    "now": "Şimdi",
+    "ol_label": "Gelecek",
+    "ol_heading": "Gelecek kavramları, doğrulamasıyla",
+    "rs_label": "Yanıtımız",
+    "rs_heading": "Baachee'de ne yapıyoruz",
+    "rs_intro": "AI-native bir ajans model üreticileriyle yarışmaz. Onların üzerine, her seferinde tek bir marka için inşa eder.",
+    "providers": [
+      {
+        "tag": "ChatGPT kullanıcıları",
+        "text": "Şubat 2026'da haftalık ChatGPT kullanıcısı. Birçok alıcının artık ilk sorduğu yer.",
+        "disrupts": "Arama ve araştırma sohbete taşınıyor."
+      },
+      {
+        "tag": "AI Mode kullanıcıları",
+        "text": "Alphabet'e göre Temmuz 2026'da Google Arama'daki AI Mode'un aylık kullanıcısı.",
+        "disrupts": "SEO ve arama reklamları: yanıt, bağlantılardan önce geliyor."
+      },
+      {
+        "tag": "ChatGPT Ads",
+        "text": "ChatGPT Ads'in 200 günden kısa sürede ulaştığı yıllık gelir hızı; on binlerce reklamveren.",
+        "disrupts": "Ücretli medya, yanıtların içinde yaşayan yeni bir kanal kazanıyor."
+      },
+      {
+        "tag": "Otomatik reklamlar",
+        "text": "markaların bir ürün görseli ve bütçeyle Meta'da hazır, hedeflenmiş bir reklama ulaşması için bildirilen hedef yıl.",
+        "disrupts": "Kreatif üretim ve medya satın alma, baştan sona."
+      },
+      {
+        "tag": "Instant Checkout",
+        "text": "Stripe ile geliştirilen açık Agentic Commerce Protocol üzerinde ChatGPT içinde satın alma.",
+        "disrupts": "Satın almanın tek yeri olarak web sitesi.",
+        "value": "Sohbet içi"
+      },
+      {
+        "tag": "Otomasyon",
+        "text": "Claude'un kurumsal API kullanımında otomasyon örüntüsü görülen pay: model işe yardım etmiyor, işi yapıyor.",
+        "disrupts": "Ajansların faturaladığı saat modeli."
+      }
+    ],
+    "disrupted": [
+      {
+        "area": "Arama ve SEO",
+        "before": "İlk sayfada sıralan, tıklamayı kazan.",
+        "now": "Yapay zekâ yanıtının alıntıladığı kaynak ol. Siteye daha az tıklama ulaşıyor."
+      },
+      {
+        "area": "Medya satın alma",
+        "before": "Uzmanlar kitleleri, teklifleri ve bütçeleri ayarlar.",
+        "now": "Platformlar hedeflemeyi ve bütçeyi baştan sona otomatikleştiriyor."
+      },
+      {
+        "area": "Kreatif üretim",
+        "before": "Bir çekim, birkaç varyant, haftalarca iş.",
+        "now": "Bir günde yüzlerce varyant. Kazananı zevk seçer."
+      },
+      {
+        "area": "Ticaret",
+        "before": "İnsanlar web sitesinden satın alır.",
+        "now": "İnsanlar sohbetin içinde satın alabiliyor. Ürün akışları vitrin oluyor."
+      },
+      {
+        "area": "Raporlama ve operasyon",
+        "before": "Saatlerce gösterge paneli ve sunum.",
+        "now": "Ajanlar veriyi çekiyor, özetliyor ve değişeni işaretliyor."
+      },
+      {
+        "area": "Ajans modeli",
+        "before": "Bir şeyler üretmek için saat başı faturalama.",
+        "now": "Çalışmaya devam eden sistemler ve sonuçlar için ödeme."
+      }
+    ],
+    "outlook": [
+      {
+        "when": "Şimdi · 2026",
+        "title": "Platformlar ajansa dönüşüyor",
+        "text": "Sağlayıcılar kreatifi, hedeflemeyi, reklamı ve ödemeyi kendi ürünlerinde sunuyor. Bir marka ajanssız daha fazlasını yapabilir ve birçoğu deneyecek.",
+        "evidence": [
+          {
+            "text": "ChatGPT Ads 200 günden kısa sürede 1 milyar dolarlık yıllık gelir hızında"
+          },
+          {
+            "text": "Meta'nın uçtan uca otomatik reklam hedefi"
+          },
+          {
+            "text": "CMO'ların %22'si üretken yapay zekâ sayesinde ajanslara daha az bağımlı"
+          }
+        ],
+        "watch": "Bütçenin ajans ücretlerinden platform araçlarına kayması."
+      },
+      {
+        "when": "Sonra · 2027–2028",
+        "title": "Ajanlar alışveriş yapıyor, brif veriyor ve satın alıyor",
+        "text": "Asistanlar insanlar adına karşılaştırıyor, kısa liste yapıyor ve satın alıyor. Markalar hem insana hem ajana pazarlama yapıyor; ajanslar üretmekten yönetmeye geçiyor.",
+        "evidence": [
+          {
+            "text": "Açık bir ticaret protokolü üzerinde Instant Checkout"
+          },
+          {
+            "text": "ChatGPT içinde çalışan marka uygulamaları"
+          },
+          {
+            "text": "Alışverişte yapay zekâ kullanımı bir yılda %10'dan %31'e"
+          }
+        ],
+        "watch": "Asistan içinde tamamlanan satın almaların payı."
+      },
+      {
+        "when": "İleride · 2029+",
+        "title": "Zevk, veri ve güven asıl kale",
+        "text": "Üretim sıradanlaşıyor. Kalıcı olan marka muhakemesi, birinci taraf veri ve sağlam kanıt. Gartner, ajansların kendi yapay zekâ platformlarının yarısının 2029'a kadar eskiyeceğini öngörüyor.",
+        "evidence": [
+          {
+            "text": "Gartner: ajansların kendi yapay zekâ platformlarının yarısı 2029'a kadar eskiyecek"
+          },
+          {
+            "text": "Yapay zekâ özeti varken %8, yokken %15 tıklama"
+          },
+          {
+            "text": "Yapay zekâyla alışveriş yapan her 10 kişiden 9'u satın almadan önce doğruluyor"
+          }
+        ],
+        "watch": "Kendi verisi ve kanıtı olan markaların kârlılığını koruyup korumadığı."
+      }
+    ],
+    "response": [
+      {
+        "title": "Kur",
+        "text": "Markanın kendi yapay zekâ sistemini onunla birlikte kuruyoruz: veri, istemler ve iş akışları; kiralanmıyor, devrediliyor."
+      },
+      {
+        "title": "Otomatikleştir",
+        "text": "Hacimli işi otomatikleştiriyoruz; ekip saatlerini kararlara ayırıyor."
+      },
+      {
+        "title": "Büyüt",
+        "text": "Sinyal, test, öğren ve ölçekle döngüsünü haftalık çalıştırıyoruz; arama ve sosyal kadar yapay zekâ yanıtları için de."
+      },
+      {
+        "title": "Kararı insan verir",
+        "text": "Yapay zekâ taslak hazırlar. Neyin doğru, markaya uygun ve yapmaya değer olduğuna bir insan karar verir."
+      }
+    ],
+    "dd_label": "Derinlemesine",
+    "dd_heading": "Paylaşmaya değer, az bilinen rakamlar",
+    "dd_intro": "“Herkes yapay zekâ kullanıyor”dan çok, işi gerçekten değiştirenler. Her bulgu kaynağına bağlı ve markalar için ne anlama geldiği yanında.",
+    "means": "Markalar için",
+    "ol_intro": "Üç ufuk. Her birinde iddia, onu destekleyen kaynaklı sinyaller ve yanlış olduğunu gösterecek işaretler yer alıyor.",
+    "legend_fact": "Kaynaklı sinyal",
+    "legend_view": "Benim görüşüm",
+    "evidence": "Dayanağı",
+    "watch": "Takip edilecek",
+    "deepdive": [
+      {
+        "group": "Arayüzler",
+        "items": [
+          {
+            "text": "AI Mode'daki sorular klasik aramalardan ortalama üç kat daha uzun.",
+            "means": "İnsanlar bağlamıyla birlikte tam cümlelerle soruyor. Sayfalar bu sorulara doğrudan yanıt vermeli."
+          },
+          {
+            "text": "AI Mode aramaları dünya genelinde ses, görsel ya da belge kullanıyor.",
+            "means": "Ürün fotoğrafları, etiketler ve sesli söylenen ürün adları artık birer arama yüzeyi.",
+            "value": "5'te 1"
+          },
+          {
+            "text": "Booking.com, Canva, Spotify ve Zillow, ChatGPT'nin içinde uygulama olarak çalışıyor.",
+            "means": "Bir marka asistanda sadece anılmakla kalmaz, içinde kullanılabilir.",
+            "value": "Uygulamalar"
+          }
+        ]
+      },
+      {
+        "group": "Kullanım",
+        "items": [
+          {
+            "text": "Gemini uygulamasının aylık kullanıcısı; Google tarihinin en hızlı büyüyen ürünü.",
+            "means": "Asistanlar artık erken benimseyenlerin değil, herkesin kanalı."
+          },
+          {
+            "text": "Google'da her ay yapılan görsel arama.",
+            "means": "Keşif kamerayla başlıyor. Aramayı ürün görselleri yapıyor."
+          }
+        ]
+      },
+      {
+        "group": "Tüketici markaları",
+        "items": [
+          {
+            "text": "2025 tatil sezonunda yapay zekâdan gelen trafik, ABD perakende sitelerinde diğer trafikten %31 daha iyi dönüştü.",
+            "means": "Daha az ziyaretçi ama satın almaya daha hazır. Yapay zekâ trafiğini ayrı bir kanal olarak izleyin."
+          },
+          {
+            "text": "2025 tatil sezonunda ABD perakende sitelerine yapay zekâdan gelen ziyaretlerdeki artış; küçük bir tabandan.",
+            "means": "Bugün küçük ama hızla katlanıyor. Erken davranan markalar, diğerlerinin kıyaslandığı yanıtları belirliyor."
+          },
+          {
+            "text": "tüketicinin alışverişte yapay zekâ kullanma oranı; bir yıl önce %10'du.",
+            "means": "Müşteriyle ilk konuşma, size ulaşmadan önce gerçekleşiyor olabilir."
+          },
+          {
+            "text": "yapay zekâ asistanıyla araştırma yapan ABD'li alışverişçi, satın almadan önce önerisini başka bir yerden doğruluyor.",
+            "means": "Satışı yapay zekâ başlatıyor; yorumlarınız, siteniz ve kanıtlarınız kapatıyor.",
+            "value": "10'da 9"
+          }
+        ]
       }
     ]
   }
