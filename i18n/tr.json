@@ -1,9 +1,9 @@
 {
   "_readme": "Türkçe metin. Yalnızca çevrilen kelimeler burada; eksik olan her şey content.json'daki İngilizceden gelir. Listeler sırayla eşleşir.",
   "site": {
-    "title": "Bahar Ay · Kurucu Ortak, Baachee.ai · Mentor",
-    "description": "Bahar Ay, tüketici markalarının yapay zekâ ile büyümesine yardım ediyor. Hollanda'nın Heerlen şehrindeki yapay zekâ odaklı ajans Baachee.ai'ın kurucu ortağı ve büyüme lideri, SaaS Bridge mentoru; büyüme ve ürün alanında 10 yılı aşkın deneyim.",
-    "og_image_alt": "Bahar Ay, Baachee.ai kurucu ortağı ve SaaS Bridge mentoru"
+    "title": "Bahar Ay · CEO, Baachee.ai · Mentor",
+    "description": "Bahar Ay, tüketici markalarının yapay zekâ ile büyümesine yardım ediyor. Hollanda'nın Heerlen şehrindeki yapay zekâ odaklı ajans Baachee.ai'ın kurucu ortağı ve CEO'su, SaaS Bridge mentoru; büyüme ve ürün alanında 10 yılı aşkın deneyim.",
+    "og_image_alt": "Bahar Ay, Baachee.ai kurucu ortağı ve CEO'su, SaaS Bridge mentoru"
   },
   "ui": {
     "language": "Dil",
@@ -12,7 +12,7 @@
     "profiles": "Profiller"
   },
   "person": {
-    "job_title": "Kurucu Ortak & Büyüme, Baachee.ai",
+    "job_title": "Kurucu Ortak & CEO, Baachee.ai",
     "photo_alt": "Bahar Ay'ın portresi"
   },
   "nav": [
@@ -35,13 +35,13 @@
   "hero": {
     "eyebrow": "Yapay zekâ ile büyüme",
     "roles": [
-      "Kurucu Ortak & Büyüme, Baachee.ai",
+      "Kurucu Ortak & CEO, Baachee.ai",
       "Mentor, SaaS Bridge"
     ],
     "lead": "Tüketici markalarının yapay zekâ ile büyümesine yardım ediyorum. Büyüme ve üründe on yılı aşkın deneyimle, bugün yapay zekâ odaklı bir ajans kuruyor ve yeni kurucularla mentorluk yapıyorum.",
     "book_label": "Görüşme planla",
     "book_note": "20 dakika, ücretsiz",
-    "portrait_caption": "Kurucu Ortak & Mentor",
+    "portrait_caption": "CEO & Mentor",
     "card_label": "Kartvizit",
     "status": "Görüşmelere açık",
     "chips": [
@@ -104,7 +104,7 @@
     "label": "Kurduğum ve mentorluk yaptığım yerler",
     "items": [
       {
-        "role": "Kurucu Ortak & Büyüme"
+        "role": "Kurucu Ortak & CEO"
       },
       {
         "role": "Mentor"
@@ -123,8 +123,8 @@
     "intro": "Kurmak, mentorluk yapmak ve büyütmek; merkezde tek bir soru: Tüketici markaları yapay zekâ çağında nasıl büyür?",
     "items": [
       {
-        "kicker": "Kurucu Ortak & Büyüme",
-        "text": "Tüketici markaları için yapay zekâ odaklı bir ajans. Ortaklıkları ve büyümeyi yönetiyorum."
+        "kicker": "Kurucu Ortak & CEO",
+        "text": "Tüketici markaları için yapay zekâ odaklı bir ajans. CEO olarak ajansı, ortaklıklarını ve büyümesini yönetiyorum."
       },
       {
         "kicker": "Mentor",
@@ -165,7 +165,7 @@
     "label": "Kartvizit",
     "heading": "İletişimde kalalım",
     "intro": "Kartı çevirin, iletişim bilgilerimi telefonunuza kaydedin ya da baskı için indirin.",
-    "title": "Kurucu Ortak & Büyüme",
+    "title": "Kurucu Ortak & CEO",
     "tagline": "Tüketici markaları için yapay zekâ odaklı ajans",
     "location": "Heerlen, Hollanda",
     "qr_label": "Tanışmak için okut",
@@ -181,7 +181,7 @@
     "items": [
       {
         "q": "Bahar Ay kimdir?",
-        "a": "Bahar Ay, Hollanda'nın Heerlen şehrinde tüketici markaları için çalışan yapay zekâ odaklı ajans Baachee.ai'ın kurucu ortağıdır ve burada ortaklıkları ve büyümeyi yönetir. Aynı zamanda SaaS Bridge mentorudur. Büyüme ve ürün alanında 10 yılı aşkın deneyime sahiptir ve Founder Institute mezunudur (2021)."
+        "a": "Bahar Ay, Hollanda'nın Heerlen şehrinde tüketici markaları için çalışan yapay zekâ odaklı ajans Baachee.ai'ın kurucu ortağı ve CEO'sudur; şirketi, ortaklıklarını ve büyümesini yönetir. Aynı zamanda SaaS Bridge mentorudur. Büyüme ve ürün alanında 10 yılı aşkın deneyime sahiptir ve Founder Institute mezunudur (2021)."
       },
       {
         "q": "Baachee.ai nedir?",

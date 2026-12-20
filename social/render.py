@@ -69,7 +69,7 @@ def designs(c):
 .wrap{position:absolute;inset:0;padding:64px 88px 0 600px;display:flex;flex-direction:column;justify-content:center;gap:22px}
 .grid{-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 70%)}
 h1{font-size:58px;color:var(--on-deep)} .roles{font-size:24px}
-.url{position:absolute;right:88px;bottom:40px;font-size:20px;color:var(--muted-deep);letter-spacing:.04em}
+.url{position:absolute;right:88px;top:52px;font-size:20px;color:var(--muted-deep);letter-spacing:.04em}
 .mark{position:absolute;left:88px;top:64px;width:14px;height:14px;border:1.5px solid var(--brass-light);transform:rotate(45deg)}
 """, f'<div class="grid"></div><b class="mark"></b><div class="wrap"><p class="label">{e(c["eyebrow"])}</p><h1>{e(c["banner_line"])}</h1><p class="roles">{roles}</p></div><p class="url">{e(c["url"])}</p>'))
 
@@ -78,7 +78,7 @@ h1{font-size:58px;color:var(--on-deep)} .roles{font-size:24px}
 .wrap{position:absolute;inset:0;padding:0 96px 40px 560px;display:flex;flex-direction:column;justify-content:center;gap:24px}
 .grid{-webkit-mask-image:linear-gradient(90deg,transparent 25%,#000 70%)}
 h1{font-size:64px;color:var(--on-deep)} .roles{font-size:24px}
-.url{position:absolute;right:96px;bottom:44px;font-size:20px;color:var(--muted-deep)}
+.url{position:absolute;right:96px;top:48px;font-size:20px;color:var(--muted-deep)}
 """, f'<div class="grid"></div><div class="wrap"><p class="label">{e(c["eyebrow"])}</p><h1>{e(c["banner_line"])}</h1><p class="roles">{roles}</p></div><p class="url">{e(c["url"])}</p>'))
 
     # Profile photo, circle-safe, with a fine gold ring
@@ -167,7 +167,7 @@ p.t{{font-size:44px;color:var(--muted-deep);margin-bottom:auto}}
     out.append(("og-image", 1200, 630, False, f"""
 body{{background:radial-gradient(ellipse 60% 80% at 80% 40%,#fcfaf6,#f7f4ee 70%)}}
 .wrap{{position:absolute;left:88px;top:0;bottom:0;width:680px;display:flex;flex-direction:column;justify-content:center;gap:26px}}
-h1{{font-size:104px}} .roles{{font-size:24px;color:var(--body);white-space:nowrap}} .roles i{{background:var(--brass)}}
+h1{{font-size:104px}} .roles{{font-size:24px;color:var(--body);flex-direction:column;align-items:flex-start;gap:6px}} .roles i{{display:none}} .roles i{{background:var(--brass)}}
 .url{{position:absolute;left:88px;bottom:44px;font-size:20px;color:var(--muted);letter-spacing:.04em}}
 .ph{{position:absolute;right:96px;top:96px;width:300px;aspect-ratio:4/5;background:url({photo}) 50% 30%/cover}}
 .fr{{position:absolute;right:82px;top:82px;width:300px;aspect-ratio:4/5;border:1.5px solid var(--brass);opacity:.55;transform:translate(28px,-28px)}}
