@@ -43,7 +43,7 @@
     "eyebrow": "AI-native büyüme",
     "roles": [
       "Kurucu Ortak & CEO, Baachee.ai",
-      "Mentor, SaaS Bridge"
+      "Büyüme mentoru"
     ],
     "lead": "Tüketici markalarının yapay zekâ ile büyümesine yardım ediyorum. Büyüme ve üründe on yılı aşkın deneyimle, bugün AI-native bir ajans kuruyor ve yeni nesil kuruculara mentorluk yapıyorum.",
     "book_label": "Görüşme planla",
@@ -83,7 +83,11 @@
     "tool": {
       "label": "Pulse",
       "text": "Takip: LLM sağlayıcıları büyümeyi nasıl yeniden şekillendiriyor"
-    }
+    },
+    "quote": [
+      "Hacmi yapay zekâ üstlenir.",
+      "Kararları insanlar verir."
+    ]
   },
   "approach": {
     "label": "Yaklaşım",

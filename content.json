@@ -92,7 +92,7 @@
     "eyebrow": "AI-native growth",
     "roles": [
       "Co-Founder & CEO, Baachee.ai",
-      "Mentor, SaaS Bridge"
+      "Growth mentor"
     ],
     "lead": "I help consumer brands grow with AI. Ten years and more in growth and product, now building an AI-native agency and mentoring the founders who come next.",
     "book_label": "Book a call",
@@ -141,7 +141,11 @@
       "label": "Pulse",
       "text": "Tracker: how the LLM providers are reshaping growth",
       "href": "pulse/"
-    }
+    },
+    "quote": [
+      "AI does the volume.",
+      "People make the calls."
+    ]
   },
   "approach": {
     "label": "Approach",
