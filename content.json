@@ -1,0 +1,130 @@
+{
+  "_readme": "All text on bvahidian.github.io comes from this file. Edit it on GitHub or locally, open a pull request, and the site rebuilds itself after merge. Leave a field as \"\" to hide it. booking_url: paste your Google Calendar booking link (calendar.app.google/...) and every Book a call button opens it.",
+
+  "site": {
+    "url": "https://bvahidian.github.io/",
+    "lang": "en",
+    "title": "Bahar Ay · Co-founder, Baachee.ai · Mentor",
+    "description": "Bahar Ay helps consumer brands grow with AI. Co-founder of Baachee.ai, the AI-native agency, and mentor at SaaS Bridge, with 10+ years in growth and product.",
+    "og_image": "assets/og-image.png",
+    "og_image_alt": "Bahar Ay, Co-founder of Baachee.ai and Mentor at SaaS Bridge, with a rising growth line",
+    "theme_color": "#f7f4ee",
+    "updated": "2026-12-20"
+  },
+
+  "person": {
+    "name": "Bahar Ay",
+    "also_known_as": ["Bahar Faraji"],
+    "job_title": "Co-founder, Baachee.ai",
+    "photo": "avatar.jpg",
+    "photo_alt": "Portrait of Bahar Ay",
+    "knows_about": ["AI-native growth", "Growth marketing", "Product management", "Consumer brands", "Startups", "Mentoring founders"]
+  },
+
+  "booking_url": "",
+  "cv_pdf": "",
+
+  "nav": [
+    {"label": "Approach", "href": "#approach"},
+    {"label": "Work", "href": "#work"},
+    {"label": "Writing", "href": "#writing"},
+    {"label": "CV", "href": "#cv"},
+    {"label": "Contact", "href": "#contact"}
+  ],
+
+  "hero": {
+    "eyebrow": "AI-native growth",
+    "roles": ["Co-founder, Baachee.ai", "Mentor, SaaS Bridge"],
+    "lead": "I help consumer brands grow with AI. Ten years and more in growth and product, now building an AI-native agency and mentoring the founders who come next.",
+    "book_label": "Book a call",
+    "cv_label": "View CV",
+    "growth_steps": ["Signal", "Experiment", "Learn", "Scale"]
+  },
+
+  "approach": {
+    "label": "Approach",
+    "heading": "AI-native growth",
+    "intro": "Growth used to run on quarterly plans. Now it runs as a loop: AI does the volume, people make the calls, and every turn makes the next one faster.",
+    "steps": [
+      {"title": "Signal", "text": "AI reads customers, markets and data every day, not once a quarter."},
+      {"title": "Experiment", "text": "Many small tests, shipped fast, instead of one big bet."},
+      {"title": "Learn", "text": "People judge what worked and why. AI keeps the record."},
+      {"title": "Scale", "text": "Put the budget behind what is proven, then start the loop again."}
+    ],
+    "motto_plain": "AI drafts.",
+    "motto_accent": "A person decides.",
+    "motto_end": "That is the whole difference."
+  },
+
+  "affiliations": {
+    "label": "Where I build and mentor",
+    "items": [
+      {"name": "Baachee.ai", "role": "Co-founder", "url": "https://www.baachee.ai", "logo": "assets/logos/baachee-on-dark.svg", "logo_height": 26, "schema": "founder"},
+      {"name": "SaaS Bridge", "role": "Mentor", "url": "https://saasbridge.co", "logo": "assets/logos/saasbridge.svg", "logo_height": 40, "schema": "affiliation"},
+      {"name": "Özyeğin University", "role": "Startup programs", "url": "https://www.ozyegin.edu.tr/en", "logo": "assets/logos/ozyegin-university.png", "logo_height": 38, "schema": "affiliation"},
+      {"name": "Founder Institute", "role": "Alum, 2021", "url": "https://fi.co", "logo": "assets/logos/founder-institute.png", "logo_height": 34, "show_name": true, "schema": "alumniOf"}
+    ]
+  },
+
+  "work": {
+    "label": "Work",
+    "heading": "What I do",
+    "intro": "Building, mentoring and growing, with one question at the centre: how do consumer brands grow in the age of AI?",
+    "items": [
+      {"kicker": "Co-founder", "title": "Baachee.ai", "text": "The AI-native agency that builds and grows consumer brands.", "link_label": "baachee.ai", "link": "https://www.baachee.ai"},
+      {"kicker": "Mentor", "title": "SaaS Bridge", "text": "Mentoring founders on growth and product.", "link_label": "", "link": ""},
+      {"kicker": "10+ years", "title": "Growth and product", "text": "Founder Institute alum (2021).", "link_label": "", "link": ""}
+    ]
+  },
+
+  "writing": {
+    "label": "Writing",
+    "heading": "Notes and essays",
+    "intro": "Short pieces on growth, AI and building companies.",
+    "posts": [
+      {"kind": "Essay", "year": "2026", "title": "Why the AI-native agency matters in 2026", "summary": "What changes when an agency is built around AI from day one, and what it means for consumer brands deciding how to grow.", "url": "", "status": "Coming soon"}
+    ]
+  },
+
+  "cv": {
+    "label": "CV",
+    "heading": "Experience",
+    "intro": "My full CV is being updated and will be here shortly, on the page and as a PDF.",
+    "box_text": "In the meantime, my experience is on LinkedIn.",
+    "linkedin_label": "View on LinkedIn",
+    "pdf_label": "Download PDF",
+    "pdf_soon_label": "Download PDF · soon",
+    "entries": []
+  },
+
+  "faq": {
+    "label": "Questions",
+    "heading": "In short",
+    "items": [
+      {"q": "Who is Bahar Ay?", "a": "Bahar Ay is the co-founder of Baachee.ai, an AI-native agency that builds and grows consumer brands, and a mentor at SaaS Bridge. Bahar has more than 10 years of experience in growth and product, and is a Founder Institute alum (2021)."},
+      {"q": "What is Baachee.ai?", "a": "Baachee.ai is an AI-native agency that builds and grows consumer brands. AI does the volume of the work and people make the decisions."},
+      {"q": "What does AI-native growth mean?", "a": "Growth that runs as a loop instead of a quarterly plan: AI reads signals every day, the team runs many small experiments, people judge what worked, and the budget goes behind what is proven."},
+      {"q": "How can I work with Bahar Ay?", "a": "Book a call through this site, or reach Bahar on LinkedIn."}
+    ]
+  },
+
+  "contact": {
+    "label": "Contact",
+    "heading": "Let’s talk about growth, AI or your next step.",
+    "note": "Pick a time that suits you. The call goes straight into my calendar.",
+    "linkedin_fallback_label": "Message me on LinkedIn"
+  },
+
+  "social": [
+    {"name": "LinkedIn", "url": "https://www.linkedin.com/in/bvahidian/", "icon": "linkedin"},
+    {"name": "Medium", "url": "https://medium.com/@bvahidian", "icon": "medium"},
+    {"name": "X", "url": "https://x.com/bvahidian", "icon": "x"},
+    {"name": "Instagram", "url": "https://www.instagram.com/bvahidian/", "icon": "instagram"},
+    {"name": "All links", "url": "https://bvahidian.github.io/business-card/", "icon": "links"}
+  ],
+
+  "footer": {
+    "copyright": "© 2026 Bahar Ay",
+    "back_to_top": "Back to top"
+  }
+}
