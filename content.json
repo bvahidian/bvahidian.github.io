@@ -816,6 +816,7 @@
     ]
   },
   "analytics": {
-    "gtm_id": "GTM-NSFVJL7L"
+    "gtm_id": "GTM-NSFVJL7L",
+    "ga4_id": "G-SJH45ERNG3"
   }
 }

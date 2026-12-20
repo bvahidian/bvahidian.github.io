@@ -63,18 +63,22 @@ def avatar_svg():
 
 def analytics_head(c):
     """Google Tag Manager with Consent Mode v2: nothing is stored until the visitor accepts."""
-    gid = c.get("analytics", {}).get("gtm_id")
-    if not gid:
+    an = c.get("analytics", {})
+    gid, ga = an.get("gtm_id"), an.get("ga4_id")
+    if not (gid or ga):
         return ""
     return ("<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
             "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});"
             "try{if(localStorage.getItem('ba-consent')==='granted')gtag('consent','update',{analytics_storage:'granted'})}catch(e){}"
-            "gtag('js',new Date());dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});</script>\n"
-            f'<script async src="https://www.googletagmanager.com/gtm.js?id={html.escape(gid)}"></script>')
+            "gtag('js',new Date());"
+            + (f"gtag('config','{html.escape(ga)}');" if ga else "")
+            + ("dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});" if gid else "") + "</script>\n"
+            + (f'<script async src="https://www.googletagmanager.com/gtag/js?id={html.escape(ga)}"></script>\n' if ga else "")
+            + (f'<script async src="https://www.googletagmanager.com/gtm.js?id={html.escape(gid)}"></script>' if gid else ""))
 
 
 def consent_banner(c):
-    if not c.get("analytics", {}).get("gtm_id"):
+    if not (c.get("analytics", {}).get("gtm_id") or c.get("analytics", {}).get("ga4_id")):
         return ""
     ui = c["ui"]
     return (f'<div class="consent" id="consent" role="region" aria-label="Cookies" hidden><p>{e(ui["consent_text"])}</p>'
