@@ -39,16 +39,35 @@ def e(s):
     return html.escape(str(s), quote=True)
 
 
+def merge(base, over):
+    """Language file over the English base: dicts merge, lists of dicts merge item by item."""
+    if isinstance(base, dict) and isinstance(over, dict):
+        out = dict(base)
+        for k, v in over.items():
+            out[k] = merge(base[k], v) if k in base else v
+        return out
+    if isinstance(base, list) and isinstance(over, list) and all(isinstance(x, dict) for x in base):
+        return [merge(base[i], over[i]) if i < len(over) else base[i] for i in range(len(base))]
+    return over
+
+
+def logo_mark():
+    svg = open(os.path.join(ROOT, "icons", "logo", "mark-tight.svg"), encoding="utf-8").read()
+    return svg.replace("<svg ", '<svg class="mark" aria-hidden="true" ', 1)
+
+
 def icon(name, cls="ico"):
-    return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>'
+    body = re.sub(r"<(path|circle|rect|ellipse|line|polyline)\b", r'<\1 pathLength="1"', ICONS[name])
+    return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{body}</svg>'
 
 
 def ext(url):
     return ' target="_blank" rel="noopener"' if url.startswith("http") else ""
 
 
-def jsonld(c):
+def jsonld(c, lang):
     site = c["site"]["url"]
+    here = site + lang["path"]
     p = c["person"]
     same_as = [s["url"] for s in c["social"] if "github.io" not in s["url"]]
     person = {
@@ -60,6 +79,9 @@ def jsonld(c):
     orgs = {"founder": [], "affiliation": [], "alumniOf": []}
     for a in c["affiliations"]["items"]:
         org = {"@type": "Organization", "name": a["name"], "url": a["url"]}
+        if a.get("locality"):
+            org["address"] = {"@type": "PostalAddress", "addressLocality": a["locality"],
+                              "addressRegion": a.get("region", ""), "addressCountry": a.get("country", "")}
         if a["schema"] == "alumniOf":
             org["@type"] = ["Organization", "EducationalOrganization"]
         orgs[a["schema"]].append(org)
@@ -72,24 +94,38 @@ def jsonld(c):
     graph = [
         person,
         {"@type": "WebSite", "@id": site + "#website", "url": site, "name": p["name"],
-         "inLanguage": c["site"]["lang"], "publisher": {"@id": site + "#person"}},
-        {"@type": "ProfilePage", "@id": site + "#profile", "url": site, "name": c["site"]["title"],
+         "inLanguage": [l["code"] for l in c["languages"]], "publisher": {"@id": site + "#person"}},
+        {"@type": "ProfilePage", "@id": here + "#profile", "url": here, "name": c["site"]["title"],
+         "inLanguage": lang["code"], "description": c["site"]["description"],
          "dateModified": c["site"]["updated"], "mainEntity": {"@id": site + "#person"},
          "isPartOf": {"@id": site + "#website"}},
     ]
     for a in c["affiliations"]["items"]:
         if a["schema"] == "founder":
-            graph.append({"@type": "Organization", "name": a["name"], "url": a["url"],
-                          "founder": {"@id": site + "#person"}})
+            org = {"@type": "Organization", "name": a["name"], "url": a["url"], "founder": {"@id": site + "#person"}}
+            if a.get("locality"):
+                org["address"] = {"@type": "PostalAddress", "addressLocality": a["locality"],
+                                  "addressRegion": a.get("region", ""), "addressCountry": a.get("country", "")}
+            graph.append(org)
     if c["faq"]["items"]:
-        graph.append({"@type": "FAQPage", "@id": site + "#faq", "mainEntity": [
+        graph.append({"@type": "FAQPage", "@id": here + "#faq", "inLanguage": lang["code"], "mainEntity": [
             {"@type": "Question", "name": q["q"], "acceptedAnswer": {"@type": "Answer", "text": q["a"]}}
             for q in c["faq"]["items"]]})
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
 
 
-def page(c, css):
-    s, p, h = c["site"], c["person"], c["hero"]
+def page(c, css, lang):
+    s, p, h, ui = c["site"], c["person"], c["hero"], c["ui"]
+    pre = "../" * lang["path"].count("/")
+    here = s["url"] + lang["path"]
+    css = css.replace("url(fonts/", f"url({pre}fonts/")
+    alternates = "".join(f'<link rel="alternate" hreflang="{l["code"]}" href="{e(s["url"] + l["path"])}">' for l in c["languages"])
+    alternates += f'<link rel="alternate" hreflang="x-default" href="{e(s["url"])}">'
+    og_alt = "".join(f'<meta property="og:locale:alternate" content="{l["locale"]}">' for l in c["languages"] if l["code"] != lang["code"])
+    switch = "".join(
+        f'<li><a href="{pre}{l["path"]}" hreflang="{l["code"]}" lang="{l["code"]}" title="{e(l["name"])}"'
+        + (' aria-current="true"' if l["code"] == lang["code"] else "") + f'>{e(l["label"])}</a></li>'
+        for l in c["languages"])
     book = c["booking_url"]
     book_href = book or "#contact"
     book_attr = ext(book) if book else ""
@@ -101,41 +137,60 @@ def page(c, css):
     roles = '<span>/</span>'.join(f"<b>{e(r)}</b>" for r in h["roles"])
 
     a = c["approach"]
-    loop = "".join(f'<article>{icon(st["icon"], "step-ico") if st.get("icon") else ""}<h3>{e(st["title"])}</h3><p>{e(st["text"])}</p></article>' for st in a["steps"])
+    loop = "".join(f'<article>{icon(st["icon"], "step-ico draw") if st.get("icon") else ""}<h3>{e(st["title"])}</h3><p>{e(st["text"])}</p></article>' for st in a["steps"])
 
     aff = c["affiliations"]
     aff_items = ""
     for it in aff["items"]:
         name = f'<span>{e(it["name"])}</span>' if it.get("show_name") else ""
         alt = "" if it.get("show_name") else e(it["name"])
-        aff_items += (f'<li><a href="{e(it["url"])}"{ext(it["url"])}><span class="logo">'
-                      f'<img src="{e(it["logo"])}" alt="{alt}" style="height:{int(it["logo_height"])}px" loading="lazy">{name}</span>'
+        aff_items += (f'<li><a href="{e(it["url"])}"{ext(it["url"])}><span class="logo sk">'
+                      f'<img src="{pre}{e(it["logo"])}" alt="{alt}" style="height:{int(it["logo_height"])}px" loading="lazy">{name}</span>'
                       f'<span class="role">{e(it["role"])}</span></a></li>')
 
     w = c["work"]
     work = ""
     for it in w["items"]:
         link = f' <a href="{e(it["link"])}"{ext(it["link"])}>{e(it["link_label"])}</a>' if it["link"] else ""
-        ico = icon(it["icon"], "role-ico") if it.get("icon") else ""
+        ico = icon(it["icon"], "role-ico draw") if it.get("icon") else ""
         work += f'<article class="role">{ico}<p class="when">{e(it["kicker"])}</p><h3>{e(it["title"])}</h3><p>{e(it["text"])}{link}</p></article>'
 
     wr = c["writing"]
     posts = ""
-    for po in wr["posts"]:
+    for i, po in enumerate(wr["posts"]):
         title = f'<a href="{e(po["url"])}"{ext(po["url"])}>{e(po["title"])}</a>' if po["url"] else e(po["title"])
         status = f'<span class="soon-tag">{e(po["status"])}</span>' if po["status"] else ""
-        posts += (f'<article class="post"><p class="meta">{icon("writing")}{e(po["kind"])} · {e(po["year"])}</p>'
-                  f'<div><h3>{title}</h3><p>{e(po["summary"])}</p>{status}</div></article>')
+        if po.get("image"):
+            cover = f'<span class="sk" style="position:absolute;inset:0"><img src="{pre}{e(po["image"])}" alt="{e(po.get("image_alt", ""))}" loading="lazy"></span>'
+        else:  # designed placeholder until a cover image is set in content.json
+            cover = (f'<div class="cover-ph" aria-hidden="true"><span class="cp-grid"></span><span class="cp-ring r1"></span>'
+                     f'<span class="cp-ring r2"></span><span class="cp-ring r3"></span>{icon("spark", "cp-ico")}'
+                     f'<span class="cp-kicker">{e(po["kind"])} · {e(po["year"])}</span></div>')
+        tags = "".join(f"<li>{e(t)}</li>" for t in po.get("tags", []))
+        posts += (f'<article class="post-card{" featured" if i == 0 else ""}"><figure class="cover">{cover}</figure>'
+                  f'<div class="post-body"><p class="meta">{icon("writing")}{e(po["kind"])} · {e(po["year"])}'
+                  + (f' · {e(po["read"])}' if po.get("read") else "") + f'</p><h3>{title}</h3><p>{e(po["summary"])}</p>'
+                  f'<ul class="tags">{tags}</ul>{status}</div></article>')
+    mo = wr.get("more")
+    if mo:
+        posts += (f'<a class="post-more" href="{e(mo["url"])}" target="_blank" rel="noopener">{icon("medium", "pm-ico")}'
+                  f'<span><b>{e(mo["title"])}</b><small>{e(mo["text"])}</small></span><em>{e(mo["label"])}{icon("arrow-up-right")}</em></a>')
 
-    cv = c["cv"]
-    entries = ""
-    if cv["entries"]:
-        entries = '<ol class="cv-list">' + "".join(
-            f'<li><p class="when">{e(x.get("when", ""))}</p><div><h3>{e(x.get("role", ""))}</h3>'
-            f'<p class="org">{e(x.get("org", ""))}</p><p>{e(x.get("text", ""))}</p></div></li>'
-            for x in cv["entries"]) + "</ol>"
-    pdf = (f'<a class="btn solid" href="{e(c["cv_pdf"])}" download>{icon("file")}{e(cv["pdf_label"])}</a>'
-           if c["cv_pdf"] else f'<a class="btn solid" aria-disabled="true" role="link">{e(cv["pdf_soon_label"])}</a>')
+    import card as cardmod
+    k = c["card"]
+    card_block = f'''<div class="card-stage sk">
+    <button class="card-flip" type="button" aria-pressed="false" aria-label="{e(k["flip_label"])}">
+     <span class="bc card-face card-front">{cardmod.front(c)}</span>
+     <span class="bc card-face card-back">{cardmod.back(c, ICONS)}</span>
+    </button>
+    <p class="card-hint">{icon("loop")}{e(k["flip_label"])}</p>
+   </div>
+   <div class="card-actions">
+    <a class="btn solid big" href="{pre}assets/card/bahar-ay.vcf" download>{icon("user")}{e(k["save_label"])}</a>
+    <a class="btn ghost" href="{pre}assets/card/bahar-ay-business-card.pdf" download>{icon("download")}{e(k["pdf_label"])}</a>
+    <a class="btn ghost" href="{pre}assets/card/card-front.png" download>{icon("download")}{e(k["png_label"])} · {e(k["front_label"])}</a>
+    <a class="btn ghost" href="{pre}assets/card/card-back.png" download>{icon("download")}{e(k["png_label"])} · {e(k["back_label"])}</a>
+   </div>'''
 
     fq = c["faq"]
     faq = "".join(f'<details><summary>{e(q["q"])}</summary><p>{e(q["a"])}</p></details>' for q in fq["items"])
@@ -148,30 +203,40 @@ def page(c, css):
     social = "".join(
         f'<li><a href="{e(x["url"])}" target="_blank" rel="me noopener">{icon(x["icon"])}{e(x["name"])}</a></li>'
         for x in c["social"])
+    hero_social = "".join(
+        f'<li><a href="{e(x["url"])}" target="_blank" rel="me noopener" aria-label="{e(x["name"])}" title="{e(x["name"])}">{icon(x["icon"])}</a></li>'
+        for x in c["social"])
     rel_me = "".join(f'<link rel="me" href="{e(x["url"])}">' for x in c["social"] if "github.io" not in x["url"])
 
     return f"""<!DOCTYPE html>
-<html lang="{e(s["lang"])}">
+<html lang="{e(lang["code"])}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
 <title>{e(s["title"])}</title>
 <meta name="description" content="{e(s["description"])}">
 <meta name="author" content="{e(p["name"])}">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
-<link rel="canonical" href="{e(s["url"])}">
+<link rel="canonical" href="{e(here)}">
+{alternates}
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="{e(p["name"])}">
 <meta property="og:title" content="{e(s["title"])}">
 <meta property="og:description" content="{e(s["description"])}">
-<meta property="og:url" content="{e(s["url"])}">
+<meta property="og:url" content="{e(here)}">
+<meta property="og:locale" content="{lang["locale"]}">
+{og_alt}
 <meta property="og:image" content="{e(s["url"] + s["og_image"])}">
+<meta property="og:image:secure_url" content="{e(s["url"] + s["og_image"])}">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{e(s["og_image_alt"])}">
 <meta property="profile:first_name" content="{e(p["name"].split()[0])}">
 <meta property="profile:last_name" content="{e(p["name"].split()[-1])}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="{e(here)}">
 <meta name="twitter:site" content="@bvahidian">
 <meta name="twitter:creator" content="@bvahidian">
 <meta name="twitter:title" content="{e(s["title"])}">
@@ -179,25 +244,28 @@ def page(c, css):
 <meta name="twitter:image" content="{e(s["url"] + s["og_image"])}">
 <meta name="twitter:image:alt" content="{e(s["og_image_alt"])}">
 <meta name="theme-color" content="{e(s["theme_color"])}">
-<link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
-<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<link rel="icon" href="{pre}favicon.ico" sizes="48x48">
+<link rel="icon" href="{pre}icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{pre}icons/apple-touch-icon.png">
+<link rel="manifest" href="{pre}site.webmanifest">
+<link rel="alternate" type="text/plain" href="{pre}llms.txt" title="llms.txt">
 {rel_me}
-<link rel="preload" href="fonts/BaacheeGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{pre}fonts/BaacheeGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-{css}</style>
+{css}{cardmod.CSS}</style>
 <script type="application/ld+json">
-{jsonld(c)}
+{jsonld(c, lang)}
 </script>
 </head>
 <body>
 <header class="top" id="top">
  <div class="wrap">
-  <a class="brand" href="#">{e(p["name"])}</a>
-  <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span></button>
-  <ul class="nav" id="nav">{nav}</ul>
+  <a class="brand" href="#top" aria-label="{e(p["name"])}">{logo_mark()}<span>{e(p["name"])}</span></a>
+  <div class="top-right">
+   <ul class="nav" id="nav">{nav}</ul>
+   <ul class="lang" aria-label="{e(ui["language"])}">{switch}</ul>
+   <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="{e(ui["menu_open"])}"><span></span></button>
+  </div>
  </div>
 </header>
 
@@ -205,16 +273,17 @@ def page(c, css):
  <div class="hero">
   <div class="wrap">
    <div>
-    <p class="label rise">{e(h["eyebrow"])}</p>
+    <p class="label">{e(h["eyebrow"])}</p>
     <h1 class="rise">{e(p["name"])}</h1>
-    <p class="roles rise">{roles}</p>
-    <p class="lead rise">{e(h["lead"])}</p>
-    <div class="actions rise">
-     <a class="btn solid book" href="{e(book_href)}"{book_attr}>{icon("calendar")}{e(h["book_label"])}{icon("arrow-right")}</a>
-     <a class="btn ghost" href="#cv">{icon("file")}{e(h["cv_label"])}</a>
+    <p class="roles">{roles}</p>
+    <p class="lead">{e(h["lead"])}</p>
+    <div class="actions">
+     <a class="btn solid book big" href="{e(book_href)}"{book_attr}>{icon("calendar")}<span>{e(h["book_label"])}<small>{e(h["book_note"])}</small></span>{icon("arrow-right")}</a>
+     <a class="btn ghost big" href="#card">{icon("user")}{e(h["card_label"])}</a>
     </div>
+    <ul class="hero-social" aria-label="{e(ui["profiles"])}">{hero_social}</ul>
    </div>
-   <figure class="portrait rise"><div class="frame"><img src="{e(p["photo"])}" alt="{e(p["photo_alt"])}" width="480" height="600"></div><figcaption>{e(h["portrait_caption"])}</figcaption></figure>
+   <figure class="portrait"><div class="frame sk"><img src="{pre}{e(p["photo"])}" alt="{e(p["photo_alt"])}" width="480" height="600"></div><figcaption>{e(h["portrait_caption"])}</figcaption></figure>
   </div>
   <div class="wrap"><div class="orn" aria-hidden="true"><i></i></div></div>
  </div>
@@ -253,24 +322,17 @@ def page(c, css):
     <div><p class="label">{e(wr["label"])}</p><h2 id="writing-h">{e(wr["heading"])}</h2></div>
     <p class="intro">{e(wr["intro"])}</p>
    </div>
-   {posts}
+   <div class="blog">{posts}</div>
   </div>
  </section>
 
- <section id="cv" aria-labelledby="cv-h">
+ <section id="card" aria-labelledby="card-h">
   <div class="wrap">
    <div class="sec-head">
-    <div><p class="label">{e(cv["label"])}</p><h2 id="cv-h">{e(cv["heading"])}</h2></div>
-    <p class="intro">{e(cv["intro"])}</p>
+    <div><p class="label">{e(k["label"])}</p><h2 id="card-h">{e(k["heading"])}</h2></div>
+    <p class="intro">{e(k["intro"])}</p>
    </div>
-   {entries}
-   <div class="cv-box">
-    <p>{e(cv["box_text"])}</p>
-    <div class="actions">
-     <a class="btn ghost" href="{e(linkedin)}" target="_blank" rel="noopener">{icon("linkedin")}{e(cv["linkedin_label"])}</a>
-     {pdf}
-    </div>
-   </div>
+   {card_block}
   </div>
  </section>
 
@@ -291,22 +353,31 @@ def page(c, css):
   <p class="f-note">{e(ct["note"]) if book else ""}</p>
   <div class="actions f-actions">
    {contact_btn}
-   <a class="btn ghost-light" href="#cv">{icon("file")}{e(h["cv_label"])}</a>
+   <a class="btn ghost-light" href="#card">{icon("user")}{e(h["card_label"])}</a>
   </div>
   <ul class="f-links">{social}</ul>
-  <div class="fine"><span>{e(c["footer"]["copyright"])}</span><span class="fine-links"><a href="kit/">{e(c["footer"]["kit"])}</a><a href="#top">{e(c["footer"]["back_to_top"])}</a></span></div>
+  <div class="fine"><span>{e(c["footer"]["copyright"])}</span><span class="fine-links"><a href="{pre}kit/">{e(c["footer"]["kit"])}</a><a href="#top">{e(c["footer"]["back_to_top"])}</a></span></div>
  </div>
 </footer>
 
 <script>
 (function(){{
  var top=document.getElementById('top'),btn=top.querySelector('.menu-btn'),nav=document.getElementById('nav');
- function set(o){{top.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Close menu':'Open menu')}}
+ function set(o){{top.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?{json.dumps(ui["menu_close"])}:{json.dumps(ui["menu_open"])})}}
  btn.addEventListener('click',function(){{top.classList.add('anim');set(!top.classList.contains('open'))}});
- matchMedia('(max-width:760px)').addEventListener('change',function(){{top.classList.remove('anim')}});
+ matchMedia('(max-width:1080px)').addEventListener('change',function(){{top.classList.remove('anim')}});
  nav.addEventListener('click',function(ev){{if(ev.target.closest('a'))set(false)}});
  document.addEventListener('keydown',function(ev){{if(ev.key==='Escape'&&top.classList.contains('open')){{set(false);btn.focus()}}}});
- matchMedia('(min-width:761px)').addEventListener('change',function(){{set(false)}});
+ matchMedia('(min-width:1081px)').addEventListener('change',function(){{set(false)}});
+ var fl=document.querySelector('.card-flip');if(fl)fl.addEventListener('click',function(){{var on=fl.getAttribute('aria-pressed')!=='true';fl.setAttribute('aria-pressed',on)}});
+ document.querySelectorAll('.sk').forEach(function(el){{
+  var img=el.querySelector('img'),done=function(){{el.classList.add('loaded')}};
+  if(!img){{(document.fonts?document.fonts.ready:Promise.resolve()).then(done);return}}
+  if(img.complete&&img.naturalWidth)done();else{{img.addEventListener('load',done);img.addEventListener('error',done)}}
+ }});
+ if('IntersectionObserver' in window){{var io=new IntersectionObserver(function(es){{es.forEach(function(x){{if(x.isIntersecting){{x.target.classList.add('in');io.unobserve(x.target)}}}})}},{{threshold:.25}});
+  document.querySelectorAll('.loop,.roles-grid').forEach(function(el){{el.querySelectorAll('.draw').forEach(function(d,i){{d.style.setProperty('--d',(i*.15)+'s')}});io.observe(el)}})}}
+ else document.querySelectorAll('.loop,.roles-grid').forEach(function(el){{el.classList.add('in')}});
  function sc(){{top.classList.toggle('scrolled',scrollY>8)}}addEventListener('scroll',sc,{{passive:true}});sc();
 }})();
 </script>
@@ -338,7 +409,9 @@ def llms(c):
         lines.append(f"- [{x['name']}]({x['url']})")
     if c["booking_url"]:
         lines += ["", f"Book a call: {c['booking_url']}"]
-    lines += ["", f"Website: {s['url']}", f"Last updated: {s['updated']}", ""]
+    lines += ["", f"Website: {s['url']}"]
+    lines += [f"Also in {l['name']}: {s['url'] + l['path']}" for l in c["languages"] if l["path"]]
+    lines += [f"Last updated: {s['updated']}", ""]
     return "\n".join(l for l in lines if l is not None)
 
 
@@ -352,9 +425,13 @@ def robots(c):
 
 def sitemap(c):
     u, d = c["site"]["url"], c["site"]["updated"]
-    urls = [(u, "1.0"), (u + "business-card/", "0.6"), (u + "llms.txt", "0.3")]
-    body = "".join(f"<url><loc>{html.escape(x)}</loc><lastmod>{d}</lastmod><priority>{pr}</priority></url>" for x, pr in urls)
-    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}</urlset>\n'
+    alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l["code"]}" href="{html.escape(u + l["path"])}"/>' for l in c["languages"])
+    alt += f'<xhtml:link rel="alternate" hreflang="x-default" href="{html.escape(u)}"/>'
+    body = "".join(f"<url><loc>{html.escape(u + l['path'])}</loc><lastmod>{d}</lastmod><priority>{'1.0' if not l['path'] else '0.9'}</priority>{alt}</url>" for l in c["languages"])
+    for x, pr in [(u + "business-card/", "0.6"), (u + "llms.txt", "0.3")]:
+        body += f"<url><loc>{html.escape(x)}</loc><lastmod>{d}</lastmod><priority>{pr}</priority></url>"
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            f'xmlns:xhtml="http://www.w3.org/1999/xhtml">{body}</urlset>\n')
 
 
 def manifest(c):
@@ -370,7 +447,7 @@ def manifest(c):
 
 def check(c):
     errors = []
-    for k in ["site", "person", "hero", "approach", "affiliations", "work", "writing", "cv", "faq", "contact", "social", "footer"]:
+    for k in ["site", "person", "hero", "approach", "affiliations", "work", "writing", "card", "faq", "contact", "social", "footer"]:
         if k not in c:
             errors.append(f"content.json is missing the '{k}' section")
     for a in c.get("affiliations", {}).get("items", []):
@@ -378,8 +455,9 @@ def check(c):
             errors.append(f"logo file not found: {a['logo']}")
         if a.get("schema") not in ("founder", "affiliation", "alumniOf"):
             errors.append(f"{a['name']}: schema must be founder, affiliation or alumniOf")
-    if c.get("cv_pdf") and not os.path.exists(os.path.join(ROOT, c["cv_pdf"])):
-        errors.append(f"cv_pdf file not found: {c['cv_pdf']}")
+    for po in c.get("writing", {}).get("posts", []):
+        if po.get("image") and not os.path.exists(os.path.join(ROOT, po["image"])):
+            errors.append(f"post image not found: {po['image']}")
     used = [s.get("icon") for s in c.get("approach", {}).get("steps", [])] + [w.get("icon") for w in c.get("work", {}).get("items", [])]
     for name in [u for u in used if u]:
         if name not in ICONS:
@@ -407,11 +485,21 @@ def main():
         elif os.path.exists(src):
             shutil.copy2(src, OUT)
     files = {
-        "index.html": page(c, css), "llms.txt": llms(c), "llm.txt": llms(c),
+        "llms.txt": llms(c), "llm.txt": llms(c),
         "robots.txt": robots(c), "sitemap.xml": sitemap(c), "site.webmanifest": manifest(c),
         ".nojekyll": "",
     }
     sys.path.insert(0, os.path.join(ROOT, "src"))
+    for lang in c["languages"]:
+        lc = c
+        if lang["path"]:
+            over = json.load(open(os.path.join(ROOT, "i18n", lang["code"] + ".json"), encoding="utf-8"))
+            lc = merge(c, {k: v for k, v in over.items() if not k.startswith("_")})
+            os.makedirs(os.path.join(OUT, lang["path"]), exist_ok=True)
+        files[lang["path"] + "index.html"] = page(lc, css, lang)
+    import card as cardmod
+    os.makedirs(os.path.join(OUT, "assets", "card"), exist_ok=True)
+    files["assets/card/bahar-ay.vcf"] = cardmod.vcard(c)
     import kit
     os.makedirs(os.path.join(OUT, "kit"))
     files["kit/index.html"] = kit.build(c, css, ICONS, ROOT)

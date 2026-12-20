@@ -1,0 +1,189 @@
+{
+  "_readme": "Nederlandse tekst. Alleen de vertaalde woorden staan hier; wat ontbreekt komt uit het Engels in content.json. Lijsten worden op volgorde gekoppeld.",
+  "site": {
+    "title": "Bahar Ay · Medeoprichter, Baachee.ai · Mentor",
+    "description": "Bahar Ay helpt consumentenmerken groeien met AI. Medeoprichter en verantwoordelijk voor groei bij Baachee.ai, het AI-native bureau in Heerlen, en mentor bij SaaS Bridge, met meer dan 10 jaar ervaring in groei en product.",
+    "og_image_alt": "Bahar Ay, medeoprichter van Baachee.ai en mentor bij SaaS Bridge"
+  },
+  "ui": {
+    "language": "Taal",
+    "menu_open": "Menu openen",
+    "menu_close": "Menu sluiten",
+    "profiles": "Profielen"
+  },
+  "person": {
+    "job_title": "Co-Founder & Growth, Baachee.ai",
+    "photo_alt": "Portret van Bahar Ay"
+  },
+  "nav": [
+    {
+      "label": "Aanpak"
+    },
+    {
+      "label": "Werk"
+    },
+    {
+      "label": "Schrijven"
+    },
+    {
+      "label": "Kaart"
+    },
+    {
+      "label": "Contact"
+    }
+  ],
+  "hero": {
+    "eyebrow": "AI-native groei",
+    "roles": [
+      "Co-Founder & Growth, Baachee.ai",
+      "Mentor, SaaS Bridge"
+    ],
+    "lead": "Ik help consumentenmerken groeien met AI. Ruim tien jaar in groei en product, nu bouw ik een AI-native bureau en begeleid ik de oprichters van morgen.",
+    "book_label": "Plan een gesprek",
+    "book_note": "20 minuten, gratis",
+    "portrait_caption": "Medeoprichter & Mentor",
+    "card_label": "Visitekaartje"
+  },
+  "approach": {
+    "label": "Aanpak",
+    "heading": "AI-native groei",
+    "intro": "Groei draaide vroeger op kwartaalplannen. Nu is het een cyclus: AI doet het volume, mensen nemen de beslissingen, en elke ronde maakt de volgende sneller.",
+    "steps": [
+      {
+        "title": "Signaal",
+        "text": "AI leest klanten, markten en data elke dag, niet één keer per kwartaal."
+      },
+      {
+        "title": "Experiment",
+        "text": "Veel kleine tests, snel live, in plaats van één grote gok."
+      },
+      {
+        "title": "Leren",
+        "text": "Mensen beoordelen wat werkte en waarom. AI houdt het bij."
+      },
+      {
+        "title": "Opschalen",
+        "text": "Zet het budget op wat bewezen is en begin de cyclus opnieuw."
+      }
+    ],
+    "motto_plain": "AI maakt het concept.",
+    "motto_accent": "Een mens beslist.",
+    "motto_end": "Daar zit het hele verschil."
+  },
+  "affiliations": {
+    "label": "Waar ik bouw en begeleid",
+    "items": [
+      {
+        "role": "Co-Founder & Growth"
+      },
+      {
+        "role": "Mentor"
+      },
+      {
+        "role": "Startupprogramma's"
+      },
+      {
+        "role": "Alumna, 2021"
+      }
+    ]
+  },
+  "work": {
+    "label": "Werk",
+    "heading": "Wat ik doe",
+    "intro": "Bouwen, begeleiden en laten groeien, met één vraag centraal: hoe groeien consumentenmerken in het tijdperk van AI?",
+    "items": [
+      {
+        "kicker": "Co-Founder & Growth",
+        "text": "Een AI-native bureau voor consumentenmerken. Ik leid partnerships en groei."
+      },
+      {
+        "kicker": "Mentor",
+        "text": "Ik begeleid oprichters op groei en product."
+      },
+      {
+        "kicker": "10+ jaar",
+        "title": "Groei en product",
+        "text": "Alumna van Founder Institute (2021)."
+      }
+    ]
+  },
+  "writing": {
+    "label": "Schrijven",
+    "heading": "Notities en essays",
+    "intro": "Korte stukken over groei, AI en bedrijven bouwen.",
+    "posts": [
+      {
+        "kind": "Essay",
+        "title": "Waarom het AI-native bureau ertoe doet in 2026",
+        "summary": "Wat er verandert als een bureau vanaf dag één rond AI is gebouwd, en wat dat betekent voor consumentenmerken die bepalen hoe ze groeien.",
+        "status": "Binnenkort",
+        "tags": [
+          "AI-native",
+          "Bureaus",
+          "Consumentenmerken"
+        ],
+        "read": "6 min lezen"
+      }
+    ],
+    "more": {
+      "title": "Meer notities op Medium",
+      "text": "Eerdere stukken en nieuwe notities zodra ze verschijnen.",
+      "label": "Lees op Medium"
+    }
+  },
+  "card": {
+    "label": "Visitekaartje",
+    "heading": "Laten we in contact blijven",
+    "intro": "Draai het kaartje om, sla mijn contact op in je telefoon of download het om te printen.",
+    "tagline": "AI-native bureau voor consumentenmerken",
+    "location": "Heerlen, Nederland",
+    "qr_label": "Scan om kennis te maken",
+    "flip_label": "Kaart omdraaien",
+    "save_label": "Contact opslaan",
+    "pdf_label": "Printklare pdf",
+    "front_label": "Voorkant",
+    "back_label": "Achterkant"
+  },
+  "faq": {
+    "label": "Vragen",
+    "heading": "In het kort",
+    "items": [
+      {
+        "q": "Wie is Bahar Ay?",
+        "a": "Bahar Ay is medeoprichter van Baachee.ai, een AI-native bureau voor consumentenmerken in Heerlen, waar Bahar partnerships en groei leidt, en mentor bij SaaS Bridge. Bahar heeft meer dan 10 jaar ervaring in groei en product en is alumna van Founder Institute (2021)."
+      },
+      {
+        "q": "Wat is Baachee.ai?",
+        "a": "Baachee.ai is een AI-native bureau voor consumentenmerken, gevestigd in Heerlen. Het bouwt webshops, beheerpanelen en productconfigurators als pakketten met vaste scope, automatiseert repetitief werk met AI-tools en laat klantwerving en -behoud groeien. AI doet het repetitieve werk en een echte expert keurt goed wat ertoe doet."
+      },
+      {
+        "q": "Wat betekent AI-native groei?",
+        "a": "Groei die als cyclus draait in plaats van als kwartaalplan: AI leest elke dag signalen, het team draait veel kleine experimenten, mensen beoordelen wat werkte en het budget gaat naar wat bewezen is."
+      },
+      {
+        "q": "Hoe kan ik met Bahar Ay werken?",
+        "a": "Plan een gesprek via deze site of neem contact op met Bahar via LinkedIn."
+      }
+    ]
+  },
+  "contact": {
+    "label": "Contact",
+    "heading": "Laten we praten over groei, AI of je volgende stap.",
+    "note": "Kies een moment dat je uitkomt. Het gesprek komt direct in mijn agenda.",
+    "linkedin_fallback_label": "Stuur een bericht op LinkedIn"
+  },
+  "social": [
+    {},
+    {},
+    {},
+    {},
+    {
+      "name": "Alle links"
+    }
+  ],
+  "footer": {
+    "copyright": "© 2026 Bahar Ay",
+    "kit": "Merkkit",
+    "back_to_top": "Naar boven"
+  }
+}

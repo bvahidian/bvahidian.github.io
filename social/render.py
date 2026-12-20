@@ -94,7 +94,7 @@ body{{background:#f7f4ee}}
 h1{font-size:300px;font-weight:600;color:var(--on-deep);position:relative}
 h1 b{position:absolute;right:-46px;top:34px;width:40px;height:40px;border-radius:50%;background:var(--brass-light)}
 .ring{position:absolute;inset:40px;border-radius:50%;border:1.5px solid rgba(201,169,106,.45)}
-""", '<div class="ring"></div><div class="c"><h1>BA<b></b></h1></div>'))
+""", f'<div class="ring"></div><div class="c"><img src="{url("icons/logo/mark-on-dark.svg")}" style="width:520px"></div>'))
 
     # Quote post (LinkedIn / Instagram 4:5)
     out.append(("post-quote", 1080, 1350, False, """
@@ -195,8 +195,47 @@ def main():
                         "--virtual-time-budget=3000", f"--screenshot={target}", "file://" + f],
                        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         done.append(f"{name} {w * scale}x{h * scale}")
+    done += render_card(tmp, profile)
     shutil.rmtree(tmp, ignore_errors=True)
     print("Rendered:\n- " + "\n- ".join(done))
+
+
+def render_card(tmp, profile):
+    """Business card: PNG front/back (1004 x 650 = 85 x 55 mm at 300 dpi, saved at 2x) and a
+    two-page print PDF at 91 x 61 mm (3 mm bleed on every side)."""
+    sys.path.insert(0, os.path.join(ROOT, "src"))
+    import card
+    site = json.load(open(os.path.join(ROOT, "content.json"), encoding="utf-8"))
+    out = os.path.join(ROOT, "assets", "card")
+    os.makedirs(out, exist_ok=True)
+    font = f'@font-face{{font-family:"Baachee Grotesk";src:url({url("fonts/BaacheeGrotesk.woff2")}) format("woff2");font-weight:400 700;font-stretch:87.5% 100%}}'
+    done = []
+    for side, bg in [("front", "#1c1b19"), ("back", "#f7f4ee")]:
+        inner = card.front(site) if side == "front" else card.back(site, ICONS)
+        f = os.path.join(tmp, f"card-{side}.html")
+        open(f, "w", encoding="utf-8").write(
+            f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{font}{card.CSS}html,body{{margin:0;width:1004px;height:650px;overflow:hidden;background:{bg}}}'
+            f'.bc-side{{border-radius:0}}</style></head><body><div class="bc" style="width:1004px">{inner}</div></body></html>')
+        subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run", f"--user-data-dir={profile}",
+                        "--allow-file-access-from-files", "--force-device-scale-factor=2", "--window-size=1004,650",
+                        "--virtual-time-budget=3000", f"--screenshot={os.path.join(out, f'card-{side}.png')}", "file://" + f],
+                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        done.append(f"card-{side} 2008x1300")
+    pages = "".join(
+        f'<section style="background:{bg}"><div class="bc">{inner}</div></section>'
+        for bg, inner in [("#1c1b19", card.front(site)), ("#f7f4ee", card.back(site, ICONS))])
+    f = os.path.join(tmp, "card-print.html")
+    open(f, "w", encoding="utf-8").write(
+        f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{font}{card.CSS}'
+        '@page{size:91mm 61mm;margin:0}html,body{margin:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+        'section{width:91mm;height:61mm;display:grid;place-items:center;break-after:page;overflow:hidden}'
+        '.bc{width:85mm}.bc-side{border-radius:0}</style></head><body>' + pages + '</body></html>')
+    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-first-run", f"--user-data-dir={profile}",
+                    "--allow-file-access-from-files", "--no-pdf-header-footer", "--virtual-time-budget=3000",
+                    f"--print-to-pdf={os.path.join(out, 'bahar-ay-business-card.pdf')}", "file://" + f],
+                   check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    done.append("business card PDF 91x61 mm, 2 pages")
+    return done
 
 
 if __name__ == "__main__":

@@ -50,3 +50,15 @@ The page at https://bvahidian.github.io/kit/ shows the colours, type, icons, UI 
 
 - **Icons:** `icons/line/*.svg` (24 × 24, 1.5 stroke, `currentColor`). Add or edit an SVG there; the site and the kit pick it up on the next build. In `content.json`, `approach.steps[].icon` and `work.items[].icon` name the icon to show.
 - **Social media images:** text is in `social/social.json`. Run `python3 social/render.py` (needs Google Chrome on this Mac) to remake every PNG in `social/out/` and the share card `assets/og-image.png`. Commit the new images with your change.
+
+## Languages (EN, TR, NL)
+
+English is in `content.json`. Turkish and Dutch are in `i18n/tr.json` and `i18n/nl.json`: they hold only the translated words, and anything missing falls back to English. The build writes `/`, `/tr/` and `/nl/` with a language switch, `hreflang` links, per-language share tags (Open Graph, X) and a sitemap that lists all three.
+
+## Business card
+
+The `card` block in `content.json` holds the card text (title, email, links, QR target). The site shows it as a flip card with a "Save contact" vCard. `python3 social/render.py` also remakes `assets/card/` (PNG front and back at 600 dpi, and a two-page print PDF at 91 × 61 mm: 85 × 55 mm plus 3 mm bleed). The QR code is drawn by `src/qr.py`.
+
+## Logo and favicon
+
+`icons/logo/` holds the BA mark with two gold shadow steps (light and dark) and the lockup with the name. `icons/favicon.svg` is the cartoon of Bahar with the pearl earring and Baachee's orange dot; the PNG app icons and `favicon.ico` are exported from it.
