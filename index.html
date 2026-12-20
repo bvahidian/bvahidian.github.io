@@ -57,9 +57,9 @@ h1,h2,h3{font-stretch:87.5%;letter-spacing:-0.02em;font-weight:500;margin:0}
 }
 
 /* Hero */
-.hero{padding:96px 0 112px}
+.hero{padding:96px 0 96px}
 .hero .wrap{display:grid;grid-template-columns:1fr 280px;gap:72px;align-items:end}
-.hero h1{font-size:72px;line-height:1}
+.hero h1{font-size:88px;line-height:.98}
 .hero .roles{margin:24px 0 0;font-size:17px;color:var(--body)}
 .hero .roles span{color:var(--line);margin:0 10px}
 .hero .roles b{font-weight:400}
@@ -72,6 +72,41 @@ h1,h2,h3{font-stretch:87.5%;letter-spacing:-0.02em;font-weight:500;margin:0}
 .btn.ghost:hover{background:var(--ink);color:var(--bg)}
 .portrait{margin:0;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:var(--deep)}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;filter:saturate(.85)}
+
+
+/* Hero grid + growth line */
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.8;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 70% 40%,#000 0%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 70% 40%,#000 0%,transparent 75%);pointer-events:none}
+.hero .wrap{position:relative}
+.hero .gwrap{display:block}
+.growth{position:relative;margin:72px 0 0}
+.growth .plot{position:relative;height:200px}
+.growth svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.growth .base{stroke:var(--line);stroke-width:1;fill:none;vector-effect:non-scaling-stroke}
+.growth .curve{stroke:var(--brass);stroke-width:1.5;fill:none;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:0;animation:draw 2.4s var(--ease) .3s backwards}
+.growth .area{fill:url(#fade);stroke:none;animation:fadein 1.6s var(--ease) 1.4s backwards}
+.node{position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:var(--bg);border:1.5px solid var(--brass);animation:pop .6s var(--ease) backwards}
+.node.now{background:var(--brass)}
+.node.now::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid var(--brass);animation:ring 2.4s var(--ease) 2.8s infinite;opacity:0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:16px 0 0;list-style:none;border-top:1px solid var(--line)}
+.steps li{font-size:14px;color:var(--body);display:flex;gap:10px;align-items:baseline;justify-content:flex-end;padding-right:12px}
+.steps li:last-child{padding-right:0}
+.steps li b{font-weight:500;font-size:11px;letter-spacing:.12em;color:var(--brass)}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes fadein{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(.3)}}
+@keyframes ring{0%{opacity:.8;transform:scale(.6)}100%{opacity:0;transform:scale(1.8)}}
+
+/* Approach */
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;counter-reset:step}
+.loop article{padding:28px 28px 8px 0;border-top:1px solid var(--ink);position:relative}
+.loop article+article{padding-left:28px}
+.loop .n{font-size:12px;letter-spacing:.14em;color:var(--brass);margin:0 0 40px}
+.loop h3{font-size:26px;line-height:1.1;margin-bottom:12px}
+.loop p{margin:0;color:var(--body);font-size:15px}
+.loop article:last-child::after{content:"↺";position:absolute;top:-13px;right:0;background:var(--bg);padding-left:10px;color:var(--brass);font-size:18px;line-height:24px}
+.motto{margin:56px 0 0;font-size:28px;line-height:1.25;font-stretch:87.5%;letter-spacing:-0.01em;max-width:22em}
+.motto em{font-style:normal;color:var(--brass)}
 
 /* Sections */
 section{padding:104px 0;border-top:1px solid var(--line)}
@@ -120,6 +155,9 @@ footer a:focus-visible{outline-color:var(--brass-light)}
 @media(max-width:900px){
  .hero .wrap,.sec-head,.post{grid-template-columns:1fr;gap:40px}
  .portrait{max-width:260px;order:-1}
+ .roles-grid,.loop{grid-template-columns:1fr 1fr}
+ .loop article:nth-child(3){padding-left:0}
+ .loop article{padding-bottom:28px}
  .roles-grid{grid-template-columns:1fr}
  .role,.role+.role{padding:28px 0;border-left:0}
  .role+.role{border-top:1px solid var(--line)}
@@ -128,7 +166,15 @@ footer a:focus-visible{outline-color:var(--brass-light)}
  .wrap{padding:0 22px}
  .nav{padding-left:22px;padding-right:22px}
  .hero{padding:48px 0 72px}
- .hero h1{font-size:48px}
+ .hero h1{font-size:52px}
+ .growth{margin-top:48px}
+ .growth .plot{height:130px}
+ .steps li{flex-direction:column;align-items:flex-end;gap:2px;font-size:11px;padding-right:6px}
+ .steps li:first-child{padding-right:10px}
+ .loop{grid-template-columns:1fr}
+ .loop article,.loop article+article{padding:24px 0}
+ .loop .n{margin-bottom:16px}
+ .motto{font-size:22px}
  .hero .lead{font-size:18px}
  .hero .roles span{display:none}
  .hero .roles b{display:block;font-weight:400}
@@ -150,6 +196,7 @@ footer a:focus-visible{outline-color:var(--brass-light)}
   <a class="brand" href="#">Bahar Ay</a>
   <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span></button>
   <ul class="nav" id="nav">
+   <li><a href="#approach">Approach</a></li>
    <li><a href="#work">Work</a></li>
    <li><a href="#writing">Writing</a></li>
    <li><a href="#cv">CV</a></li>
@@ -163,7 +210,7 @@ footer a:focus-visible{outline-color:var(--brass-light)}
  <div class="hero">
   <div class="wrap">
    <div>
-    <p class="label">Growth · Product · AI</p>
+    <p class="label">AI-native growth</p>
     <h1>Bahar Ay</h1>
     <p class="roles"><b>Co-founder, Baachee.ai</b><span>/</span><b>Mentor, SaaS Bridge</b></p>
     <p class="lead">I help consumer brands grow with AI. Ten years and more in growth and product, now building an AI-native agency and mentoring the founders who come next.</p>
@@ -174,12 +221,49 @@ footer a:focus-visible{outline-color:var(--brass-light)}
    </div>
    <figure class="portrait"><img src="avatar.jpg" alt="Portrait of Bahar Ay" width="480" height="600"></figure>
   </div>
+  <div class="wrap gwrap">
+   <figure class="growth" aria-label="The AI-native growth loop: signal, experiment, learn, scale">
+    <div class="plot">
+     <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86672f" stop-opacity=".14"/><stop offset="1" stop-color="#86672f" stop-opacity="0"/></linearGradient></defs>
+      <path class="area" d="M0,262 C42,256 167,243 250,228 C333,213 417,192 500,170 C583,148 667,120 750,96 C833,72 958,36 1000,24 L1000,300 L0,300 Z"/>
+      <path class="curve" pathLength="1" d="M0,262 C42,256 167,243 250,228 C333,213 417,192 500,170 C583,148 667,120 750,96 C833,72 958,36 1000,24"/>
+     </svg>
+     <i class="node" style="left:25%;top:76%;animation-delay:.9s"></i>
+     <i class="node" style="left:50%;top:56.7%;animation-delay:1.3s"></i>
+     <i class="node" style="left:75%;top:32%;animation-delay:1.7s"></i>
+     <i class="node now" style="left:100%;top:8%;animation-delay:2.1s"></i>
+    </div>
+    <ol class="steps">
+     <li><b>01</b>Signal</li>
+     <li><b>02</b>Experiment</li>
+     <li><b>03</b>Learn</li>
+     <li><b>04</b>Scale</li>
+    </ol>
+   </figure>
+  </div>
  </div>
+
+ <section id="approach" aria-labelledby="approach-h">
+  <div class="wrap">
+   <div class="sec-head">
+    <div><p class="label">01 · Approach</p><h2 id="approach-h">AI-native growth</h2></div>
+    <p class="intro">Growth used to run on quarterly plans. Now it runs as a loop: AI does the volume, people make the calls, and every turn makes the next one faster.</p>
+   </div>
+   <div class="loop">
+    <article><p class="n">01</p><h3>Signal</h3><p>AI reads customers, markets and data every day, not once a quarter.</p></article>
+    <article><p class="n">02</p><h3>Experiment</h3><p>Many small tests, shipped fast, instead of one big bet.</p></article>
+    <article><p class="n">03</p><h3>Learn</h3><p>People judge what worked and why. AI keeps the record.</p></article>
+    <article><p class="n">04</p><h3>Scale</h3><p>Put the budget behind what is proven, then start the loop again.</p></article>
+   </div>
+   <p class="motto">AI drafts. <em>A person decides.</em> That is the whole difference.</p>
+  </div>
+ </section>
 
  <section id="work" aria-labelledby="work-h">
   <div class="wrap">
    <div class="sec-head">
-    <div><p class="label">Work</p><h2 id="work-h">What I do</h2></div>
+    <div><p class="label">02 · Work</p><h2 id="work-h">What I do</h2></div>
     <p class="intro">Building, mentoring and growing, with one question at the centre: how do consumer brands grow in the age of AI?</p>
    </div>
    <div class="roles-grid">
@@ -205,7 +289,7 @@ footer a:focus-visible{outline-color:var(--brass-light)}
  <section id="writing" aria-labelledby="writing-h">
   <div class="wrap">
    <div class="sec-head">
-    <div><p class="label">Writing</p><h2 id="writing-h">Notes and essays</h2></div>
+    <div><p class="label">03 · Writing</p><h2 id="writing-h">Notes and essays</h2></div>
     <p class="intro">Short pieces on growth, AI and building companies.</p>
    </div>
    <article class="post">
@@ -222,7 +306,7 @@ footer a:focus-visible{outline-color:var(--brass-light)}
  <section id="cv" aria-labelledby="cv-h">
   <div class="wrap">
    <div class="sec-head">
-    <div><p class="label">CV</p><h2 id="cv-h">Experience</h2></div>
+    <div><p class="label">04 · CV</p><h2 id="cv-h">Experience</h2></div>
     <p class="intro">My full CV is being updated and will be here shortly, on the page and as a PDF.</p>
    </div>
    <div class="cv-box">
