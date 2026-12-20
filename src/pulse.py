@@ -46,41 +46,44 @@ def page(c, css, lang, h):
             nav += f'<li><a href="{home}{e(href)}">{e(n["label"])}</a></li>'
     nav += f'<li class="cta"><a class="book" href="{e(book)}"{ext(book)}>{e(c["hero"]["book_label"])}</a></li>'
     ids = ["providers", "disrupted", "deepdive", "future", "response", "concepts"]
-    jump = "".join(f'<li><a href="#{i}">{e(t)}</a></li>' for i, t in zip(ids, pu["jump"]))
-    src = lambda name, url: f'<a class="sig-src" href="{e(url)}" target="_blank" rel="noopener">{e(pu["source"])}: {e(name)}{icon("arrow-up-right")}</a>'
+    roman = ["I", "II", "III", "IV", "V", "VI"]
+    index = "".join(f'<li><a href="#{i}"><span>{r}</span>{e(t)}</a></li>' for i, r, t in zip(ids, roman, pu["jump"]))
+    src = lambda name, url: f'<a class="pz-src" href="{e(url)}" target="_blank" rel="noopener">{e(name)}{icon("arrow-up-right")}</a>'
+    kick = lambda r, label: f'<p class="pz-kick"><span>{r}</span>{e(label)}</p>'
 
-    prov = "".join(
-        f'<li class="pv"><p class="pv-top"><span class="pv-name">{e(x["name"])}</span><span class="pv-tag">{e(x["tag"])}</span></p>'
-        f'<b class="sig-val">{e(x["value"])}</b><p class="pv-text">{e(x["text"])}</p>'
-        f'<p class="pv-dis"><span>{e(pu["disrupts"])}</span>{e(x["disrupts"])}</p>{src(x["source"], x["url"])}</li>'
-        for x in pu["providers"])
-    sig = "".join(
-        f'<li class="sig sig-{e(x["topic"])}"><span class="sig-topic">{e(pu["topics"][x["topic"]])}</span>'
-        f'<b class="sig-val">{e(x["value"])}</b><p>{e(x["text"])}</p>{src(x["source"], x["url"])}</li>'
-        for x in pu["signals"])
-    dis = "".join(
-        f'<li><span class="ico-tile">{icon(x["icon"], "step-ico")}</span><h3>{e(x["area"])}</h3>'
-        f'<div class="ds-row"><p class="ds-b"><span>{e(pu["before"])}</span>{e(x["before"])}</p>{icon("arrow-right")}'
-        f'<p class="ds-n"><span>{e(pu["now"])}</span>{e(x["now"])}</p></div></li>'
+    strips = "".join(
+        f'<li class="pz-strip rv"><span class="pz-i">0{n+1}</span>'
+        f'<p class="pz-who"><b>{e(x["name"])}</b><span>{e(x["tag"])}</span></p>'
+        f'<b class="pz-num sk-t">{e(x["value"])}</b>'
+        f'<p class="pz-what">{e(x["text"])}</p>'
+        f'<p class="pz-hit"><span>{e(pu["disrupts"])}</span>{e(x["disrupts"])}</p>{src(x["source"], x["url"])}</li>'
+        for n, x in enumerate(pu["providers"]))
+    ticker = '<i aria-hidden="true"></i>'.join(
+        f'<a href="{e(x["url"])}" target="_blank" rel="noopener"><b>{e(x["value"])}</b>{e(x["text"])}</a>' for x in pu["signals"])
+    board = "".join(
+        f'<li class="rv"><p class="pz-area">{icon(x["icon"])}{e(x["area"])}</p>'
+        f'<p class="pz-was"><s>{e(x["before"])}</s></p><span class="pz-arrow" aria-hidden="true"></span>'
+        f'<p class="pz-is">{e(x["now"])}</p></li>'
         for x in pu["disrupted"])
     dd = ""
     for g in pu["deepdive"]:
-        rows = "".join(
-            f'<li><b class="dd-val">{e(x["value"])}</b><div><p class="dd-text">{e(x["text"])}</p>'
-            f'<p class="dd-means"><span>{e(pu["means"])}</span>{e(x["means"])}</p>{src(x["source"], x["url"])}</div></li>'
+        figs = "".join(
+            f'<figure class="pz-fig rv"><b class="pz-big sk-t">{e(x["value"])}</b><figcaption><p>{e(x["text"])}</p>'
+            f'<p class="pz-means"><span>{e(pu["means"])}</span>{e(x["means"])}</p>{src(x["source"], x["url"])}</figcaption></figure>'
             for x in g["items"])
-        dd += f'<div class="dd-col"><h3>{e(g["group"])}</h3><ul>{rows}</ul></div>'
+        dd += f'<div class="pz-group"><h3 class="pz-gh"><span>{e(g["group"])}</span></h3><div class="pz-figs n{len(g["items"])}">{figs}</div></div>'
     fut = ""
     for i, o in enumerate(pu["outlook"]):
         ev = "".join(f'<li><a href="{e(v["url"])}" target="_blank" rel="noopener">{icon("check")}<span>{e(v["text"])}</span></a></li>' for v in o["evidence"])
-        fut += (f'<li class="ft"><span class="ft-node" aria-hidden="true"></span><p class="ft-when">{e(o["when"])}</p>'
+        fut += (f'<li class="ft rv"><span class="ft-node" aria-hidden="true"></span><p class="ft-when">{e(o["when"])}</p>'
                 f'<div class="ft-view"><span class="ft-tag">{e(pu["legend_view"])}</span><h3>{e(o["title"])}</h3><p>{e(o["text"])}</p></div>'
                 f'<div class="ft-ev"><p class="ft-k">{e(pu["evidence"])}</p><ul>{ev}</ul></div>'
                 f'<p class="ft-watch"><span>{e(pu["watch"])}</span>{e(o["watch"])}</p></li>')
-    resp = "".join(
-        f'<li><span class="ico-tile">{icon(x["icon"], "step-ico")}</span><h3>{e(x["title"])}</h3><p>{e(x["text"])}</p></li>'
+    words = "".join(
+        f'<li class="rv"><b class="pz-word">{e(x["title"])}<i aria-hidden="true">.</i></b><p>{e(x["text"])}</p></li>'
         for x in pu["response"])
-    concepts = "".join(f'<div><dt>{e(x["term"])}</dt><dd>{e(x["text"])}</dd></div>' for x in pu["concepts"])
+    concepts = "".join(
+        f'<div class="rv"><dt><span>{n+1:02d}</span>{e(x["term"])}</dt><dd>{e(x["text"])}</dd></div>' for n, x in enumerate(pu["concepts"]))
     social = "".join(f'<li><a href="{e(x["url"])}" target="_blank" rel="me noopener">{icon(x["icon"])}<span>{e(x["name"])}</span></a></li>' for x in c["social"])
 
     ld = {"@context": "https://schema.org", "@graph": [
@@ -150,58 +153,71 @@ def page(c, css, lang, h):
  </div>
 </header>
 
-<main>
- <section class="pu-hero" aria-labelledby="pu-h">
+<main class="pz">
+ <section class="pz-mast" aria-labelledby="pu-h">
   <div class="wrap">
-   <nav class="crumbs" aria-label="Breadcrumb"><a href="{home}">{e(pu["back"])}</a><span aria-hidden="true">/</span><span aria-current="page">{e(pu["label"])}</span></nav>
-   <p class="pt-label"><span class="pt-dot" aria-hidden="true"></span>{e(pu["label"])} · {e(pu["updated"])}</p>
-   <h1 id="pu-h">{e(pu["heading"])}</h1>
-   <p class="pu-lead">{e(pu["lead"])}</p>
-   <ul class="pu-jump">{jump}</ul>
+   <div class="pz-mast-top">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{home}">{e(pu["back"])}</a><span aria-hidden="true">/</span><span aria-current="page">{e(pu["label"])}</span></nav>
+    <p class="pz-issue"><span class="pt-dot" aria-hidden="true"></span>{e(pu["label"])} · {e(pu["updated"])}</p>
+   </div>
+   <h1 id="pu-h" class="pz-title">{e(pu["heading"])}</h1>
+   <div class="pz-mast-foot">
+    <p class="pz-lead">{e(pu["lead"])}</p>
+    <ol class="pz-index">{index}</ol>
+   </div>
+  </div>
+  <div class="pz-ruler" aria-hidden="true"></div>
+ </section>
+
+ <section id="providers" class="pz-band pz-light obs" aria-labelledby="providers-h">
+  <div class="wrap">
+   {kick("I", pu["pv_label"])}
+   <div class="pz-head"><h2 id="providers-h">{e(pu["pv_heading"])}</h2><p>{e(pu["pv_intro"])}</p></div>
+   <ol class="pz-strips">{strips}</ol>
   </div>
  </section>
 
- <section id="providers" class="pu-sec obs" aria-labelledby="providers-h">
+ <div class="pz-ticker" role="note" aria-label="{e(pu["sig_heading"])}"><div class="wrap"><p class="pz-tk-label">{e(pu["sig_label"])}</p><div class="pz-tk">{ticker}</div></div></div>
+
+ <section id="disrupted" class="pz-band pz-paper" aria-labelledby="disrupted-h">
   <div class="wrap">
-   <div class="sec-head"><div><p class="label">{e(pu["pv_label"])}</p><h2 id="providers-h">{e(pu["pv_heading"])}</h2></div><p class="sec-intro">{e(pu["pv_intro"])}</p></div>
-   <ul class="pv-grid">{prov}</ul>
-   <div class="mk"><p class="mk-label">{e(pu["sig_label"])} · {e(pu["sig_heading"])}</p><ul class="sig-grid three">{sig}</ul></div>
+   {kick("II", pu["ds_label"])}
+   <div class="pz-head"><h2 id="disrupted-h">{e(pu["ds_heading"])}</h2><p>{e(pu["ds_intro"])}</p></div>
+   <div class="pz-board-h" aria-hidden="true"><span></span><span>{e(pu["before"])}</span><span></span><span>{e(pu["now"])}</span></div>
+   <ul class="pz-board">{board}</ul>
   </div>
  </section>
 
- <section id="disrupted" class="pu-sec obs" aria-labelledby="disrupted-h">
+ <section id="deepdive" class="pz-band pz-light" aria-labelledby="deepdive-h">
   <div class="wrap">
-   <div class="sec-head"><div><p class="label">{e(pu["ds_label"])}</p><h2 id="disrupted-h">{e(pu["ds_heading"])}</h2></div><p class="sec-intro">{e(pu["ds_intro"])}</p></div>
-   <ul class="ds-grid">{dis}</ul>
+   {kick("III", pu["dd_label"])}
+   <div class="pz-head"><h2 id="deepdive-h">{e(pu["dd_heading"])}</h2><p>{e(pu["dd_intro"])}</p></div>
+   {dd}
   </div>
  </section>
 
- <section id="deepdive" class="pu-sec" aria-labelledby="deepdive-h">
+ <section id="future" class="pz-band pu-dark obs" aria-labelledby="future-h">
   <div class="wrap">
-   <div class="sec-head"><div><p class="label">{e(pu["dd_label"])}</p><h2 id="deepdive-h">{e(pu["dd_heading"])}</h2></div><p class="sec-intro">{e(pu["dd_intro"])}</p></div>
-   <div class="dd-grid">{dd}</div>
-  </div>
- </section>
-
- <section id="future" class="pu-sec pu-dark" aria-labelledby="future-h">
-  <div class="wrap">
-   <div class="sec-head"><div><p class="label">{e(pu["ol_label"])}</p><h2 id="future-h">{e(pu["ol_heading"])}</h2></div><div><p class="sec-intro">{e(pu["ol_intro"])}</p>
+   {kick("IV", pu["ol_label"])}
+   <div class="pz-head"><h2 id="future-h">{e(pu["ol_heading"])}</h2><div><p>{e(pu["ol_intro"])}</p>
    <p class="ft-legend"><span class="lg-fact">{icon("check")}{e(pu["legend_fact"])}</span><span class="lg-view"><i aria-hidden="true"></i>{e(pu["legend_view"])}</span></p></div></div>
    <ol class="ft-track">{fut}</ol>
   </div>
  </section>
 
- <section id="response" class="pu-sec obs" aria-labelledby="response-h">
+ <section id="response" class="pz-band pz-paper" aria-labelledby="response-h">
   <div class="wrap">
-   <div class="sec-head"><div><p class="label">{e(pu["rs_label"])}</p><h2 id="response-h">{e(pu["rs_heading"])}</h2></div><p class="sec-intro">{e(pu["rs_intro"])}</p></div>
-   <ul class="rs-grid">{resp}</ul>
+   {kick("V", pu["rs_label"])}
+   <div class="pz-head"><h2 id="response-h">{e(pu["rs_heading"])}</h2><p>{e(pu["rs_intro"])}</p></div>
+   <ol class="pz-words">{words}</ol>
   </div>
  </section>
 
- <section id="concepts" class="pu-sec" aria-labelledby="concepts-h">
+ <section id="concepts" class="pz-band pz-light" aria-labelledby="concepts-h">
   <div class="wrap">
-   <div class="sec-head"><div><p class="label">{e(pu["cn_label"])}</p><h2 id="concepts-h">{e(pu["cn_heading"])}</h2></div></div>
-   <dl class="concepts">{concepts}</dl>
+   {kick("VI", pu["cn_label"])}
+   <div class="pz-head"><h2 id="concepts-h">{e(pu["cn_heading"])}</h2></div>
+   <dl class="pz-dict">{concepts}</dl>
   </div>
  </section>
 </main>
@@ -226,6 +242,12 @@ def page(c, css, lang, h):
  matchMedia('(min-width:1081px)').addEventListener('change',function(){{set(false)}});
  if('IntersectionObserver' in window){{var io=new IntersectionObserver(function(es){{es.forEach(function(x){{if(x.isIntersecting){{x.target.classList.add('in');io.unobserve(x.target)}}}})}},{{threshold:.2}});
   document.querySelectorAll('.obs').forEach(function(el){{el.querySelectorAll('svg[data-i]').forEach(function(d,i){{d.style.setProperty('--d',(i*.12)+'s')}});io.observe(el)}})}}
+ var rvs=document.querySelectorAll('.rv');
+ if('IntersectionObserver' in window){{var ro=new IntersectionObserver(function(es){{es.forEach(function(x){{if(x.isIntersecting){{x.target.classList.add('on');ro.unobserve(x.target)}}}})}},{{rootMargin:'0px 0px -8% 0px',threshold:.08}});
+  rvs.forEach(function(el,i){{var sib=el.parentNode?[].indexOf.call(el.parentNode.children,el):0;el.style.setProperty('--rd',Math.min(sib,6)*70+'ms');ro.observe(el)}})}}
+ else rvs.forEach(function(el){{el.classList.add('on')}});
+ (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){{document.documentElement.classList.add('ready')}});
+ setTimeout(function(){{document.documentElement.classList.add('ready')}},2500);
  function sc(){{top.classList.toggle('scrolled',scrollY>8)}}addEventListener('scroll',sc,{{passive:true}});sc();
 }})();
 </script>
