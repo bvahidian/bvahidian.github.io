@@ -13,7 +13,12 @@ html,body{margin:0;height:100%}
 *{box-sizing:border-box}
 main{background:linear-gradient(165deg,#f5efe3,#ebe2cf);color:#221f20;font-family:"Baachee Grotesk",system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:48px 20px;text-align:center}
 h1{font-size:24px;line-height:1.15;margin:0 0 16px;font-weight:600;font-stretch:87.5%;letter-spacing:-0.02em}
-.soon{display:inline-block;padding:8px 18px;border:2px solid #221f20;border-radius:999px;font-size:15px;font-weight:600;line-height:1}
+.soon{display:inline-flex;align-items:center;gap:10px;padding:9px 18px 9px 14px;border:2px solid #221f20;border-radius:999px;font-size:15px;font-weight:600;line-height:1}
+.soon .sq{width:10px;height:10px;border-radius:2px;background:#fc6132;animation:pulse 1.6s cubic-bezier(.22,1,.36,1) infinite}
+.soon .caret{width:2px;height:1.05em;margin-left:-6px;background:#221f20;animation:blink 1s steps(1) infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.6);opacity:.45}}
+@keyframes blink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.soon .sq,.soon .caret{animation:none}}
 .more{display:block;margin-top:28px;color:inherit;font-size:15px;opacity:.86;text-underline-offset:3px}
 a:focus-visible{outline:3px solid #fc6132;outline-offset:3px}
 </style>
@@ -21,7 +26,7 @@ a:focus-visible{outline:3px solid #fc6132;outline-offset:3px}
 <body>
 <main><div>
  <h1>Bahar Ay</h1>
- <span class="soon">Soon</span>
+ <span class="soon" role="status" aria-label="Coming soon"><i class="sq" aria-hidden="true"></i>Soon<i class="caret" aria-hidden="true"></i></span>
  <a class="more" href="https://bvahidian.github.io/business-card/">My links</a>
 </div></main>
 </body>
