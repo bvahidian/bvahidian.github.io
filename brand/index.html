@@ -838,6 +838,20 @@ svg[data-i=arrow-right] .dm,svg[data-i=arrow-up-right] .dm{transition:transform 
 @media(max-width:560px){.hq{padding:26px 22px 22px;margin:24px 0 32px}.hq-sign{flex-wrap:wrap}}
 .hq-sign i{font-style:normal}
 
+/* Hero: balanced columns, no empty patches */
+.hero{padding:56px 0 0}
+.hero .wrap{grid-template-columns:minmax(0,1fr) 380px;gap:24px 80px;align-items:center}
+.hero .hq{margin:24px 0 28px}
+.hero .chips{margin-top:0}
+.hero .actions{margin-top:24px}
+.portrait{align-self:center}
+.hero-sub{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:end;margin-top:24px;padding:28px 0 8px;border-top:1px solid var(--line)}
+.hero-sub .hero-tool{margin:0;max-width:none}
+.hero-sub .profiles{margin:0;padding:0;border:0;max-width:none}
+.hero-sub .hero-social{flex-wrap:wrap}
+@media(max-width:1080px){.hero .wrap{grid-template-columns:1fr}.hero-sub{grid-template-columns:1fr;gap:28px}}
+.hero .hq{max-width:none}
+
 /* Kit page */
 .kit-hero{padding-top:96px;padding-bottom:72px}
 .kit-hero h1{font-size:80px;line-height:.98;letter-spacing:-0.03em}

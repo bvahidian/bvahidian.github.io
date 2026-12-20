@@ -343,10 +343,12 @@ def page(c, css, lang):
      <a class="btn solid book big" href="{e(book_href)}"{book_attr}>{icon("calendar")}<span>{e(h["book_label"])}<small>{e(h["book_note"])}</small></span>{icon("arrow-right")}</a>
      <a class="btn ghost big" href="#card">{icon("user")}{e(h["card_label"])}</a>
     </div>
+   </div>
+   <figure class="portrait"><div class="frame sk"><img src="{pre}{e(p["photo"])}" alt="{e(p["photo_alt"])}" width="480" height="600"></div><figcaption>{e(h["portrait_caption"])}</figcaption></figure>
+   <div class="hero-sub">
     <a class="hero-tool" href="{e(h["tool"]["href"])}"><span class="ico-tile">{icon("signal", "step-ico")}</span><span class="ht-copy"><b>{e(h["tool"]["label"])}<span class="pt-dot" aria-hidden="true"></span></b><span>{e(h["tool"]["text"])}</span></span>{icon("arrow-right")}</a>
     <div class="profiles"><p class="profiles-label">{e(ui["find_me"])}</p><ul class="hero-social" aria-label="{e(ui["profiles"])}">{hero_social}</ul></div>
    </div>
-   <figure class="portrait"><div class="frame sk"><img src="{pre}{e(p["photo"])}" alt="{e(p["photo_alt"])}" width="480" height="600"></div><figcaption>{e(h["portrait_caption"])}</figcaption></figure>
   </div>
   <div class="wrap facts-wrap"><dl class="facts" aria-label="{e(h["facts_label"])}">{facts}</dl></div>
  </div>
