@@ -11,9 +11,9 @@
     "menu_close": "Menüyü kapat",
     "profiles": "Profiller",
     "find_me": "Beni burada bulun",
-    "consent_text": "Hangi sayfaların ziyaretçilere yardımcı olduğunu görmek için çerez kullanıyorum. Yalnızca onayınızla.",
-    "consent_yes": "Kabul et",
-    "consent_no": "Reddet"
+    "consent_text": "Site istatistikleri için çerez?",
+    "consent_yes": "Tamam",
+    "consent_no": "Hayır"
   },
   "person": {
     "job_title": "Kurucu Ortak & CEO, Baachee.ai",

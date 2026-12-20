@@ -40,9 +40,9 @@
     "menu_close": "Close menu",
     "profiles": "Profiles",
     "find_me": "Find me on",
-    "consent_text": "I use cookies to see which pages help visitors. Only with your OK.",
-    "consent_yes": "Accept",
-    "consent_no": "Decline"
+    "consent_text": "Cookies for site stats?",
+    "consent_yes": "OK",
+    "consent_no": "No"
   },
   "person": {
     "name": "Bahar Ay",
