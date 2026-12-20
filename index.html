@@ -3,67 +3,257 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bahar Ay</title>
-<meta name="description" content="How consumer brands grow with AI | 10+ yrs in growth &amp; product | Founder Institute Alum (2021) | Co-founder @Baachee.ai">
+<title>Bahar Ay · Co-founder, Baachee.ai · Mentor</title>
+<meta name="description" content="Bahar Ay helps consumer brands grow with AI. Co-founder of Baachee.ai, mentor at SaaS Bridge, 10+ years in growth and product.">
 <meta property="og:title" content="Bahar Ay">
-<meta property="og:description" content="How consumer brands grow with AI. Co-founder of Baachee.ai.">
+<meta property="og:description" content="Co-founder of Baachee.ai. Mentor at SaaS Bridge. 10+ years in growth and product.">
 <meta property="og:image" content="https://bvahidian.github.io/avatar.jpg">
-<meta name="theme-color" content="#f5efe3">
+<meta name="theme-color" content="#f7f4ee">
 <link rel="icon" href="avatar.jpg">
 <link rel="preload" href="fonts/BaacheeGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Baachee Grotesk";src:url(fonts/BaacheeGrotesk.woff2) format("woff2");font-weight:400 700;font-stretch:87.5% 100%;font-style:normal;font-display:swap}
+:root{
+ --bg:#f7f4ee;--card:#fbf9f5;--ink:#1c1b19;--body:#4a453f;--muted:#6e675d;--line:#e4ddd0;
+ --brass:#86672f;--deep:#1c1b19;--on-deep:#efe9dd;--muted-deep:#b3aa9b;--brass-light:#c9a96a;
+ --ease:cubic-bezier(.22,1,.36,1);--wrap:1080px
+}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
 html,body{margin:0}
 *{box-sizing:border-box}
-body{background:linear-gradient(165deg,#f5efe3,#ebe2cf) fixed;color:#221f20;font-family:"Baachee Grotesk",system-ui,sans-serif;font-size:16px;line-height:1.55}
-.wrap{max-width:640px;margin:0 auto;padding:72px 20px 88px}
-a{color:inherit;text-underline-offset:3px}
-a:focus-visible{outline:3px solid #fc6132;outline-offset:3px}
-.ph{width:88px;height:110px;border-radius:18px;overflow:hidden;background:#221f20;margin-bottom:24px}
-.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
-h1{font-size:40px;line-height:1.02;margin:0 0 12px;font-weight:600;font-stretch:87.5%;letter-spacing:-0.02em}
-.lead{font-size:18px;line-height:1.5;margin:0 0 20px;color:#4f473f;max-width:34ch}
-.now{display:inline-flex;align-items:center;gap:10px;padding:9px 18px 9px 14px;border:2px solid #221f20;border-radius:999px;font-size:15px;font-weight:600;line-height:1;text-decoration:none}
-.now:hover{background:#221f20;color:#f5efe3}
-.sq{width:10px;height:10px;border-radius:2px;background:#fc6132;flex:none;animation:pulse 1.6s cubic-bezier(.22,1,.36,1) infinite}
-@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.6);opacity:.45}}
-.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:22px 0 0;padding:0;list-style:none;font-size:15px}
-section{margin-top:64px}
-h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#6b6259;margin:0 0 14px;display:flex;align-items:center;gap:8px}
-h2::before{content:"";width:8px;height:8px;background:#fc6132;border-radius:1px}
-.list{list-style:none;margin:0;padding:0;border-top:1px solid #d9cfbd}
-.list li{border-bottom:1px solid #d9cfbd}
-.list a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;text-decoration:none}
-.list a:hover .t{text-decoration:underline}
-.t{font-size:17px;font-weight:600;line-height:1.35}
-.d{font-size:14px;color:#6b6259;white-space:nowrap}
-@media(max-width:480px){.wrap{padding-top:48px}h1{font-size:34px}.list a{flex-direction:column;gap:4px}}
-@media(prefers-reduced-motion:reduce){.sq{animation:none}}
+body{background:var(--bg);color:var(--ink);font-family:"Baachee Grotesk",system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+.label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--brass);margin:0 0 20px}
+h1,h2,h3{font-stretch:87.5%;letter-spacing:-0.02em;font-weight:500;margin:0}
+
+/* Header + mobile menu */
+.top{position:sticky;top:0;z-index:10;background:rgba(247,244,238,.9);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid transparent;transition:border-color .3s var(--ease)}
+.top.scrolled{border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font-weight:600;font-stretch:87.5%;letter-spacing:-0.01em;font-size:18px;text-decoration:none}
+.nav{display:flex;gap:32px;list-style:none;margin:0;padding:0;font-size:14px}
+.nav a{text-decoration:none;color:var(--body);transition:color .2s var(--ease)}
+.nav a:hover{color:var(--ink)}
+.nav .cta a{color:var(--ink);border-bottom:1px solid var(--brass);padding-bottom:2px}
+.menu-btn{display:none;width:44px;height:44px;margin-right:-10px;border:0;background:none;cursor:pointer;color:var(--ink);place-items:center}
+.menu-btn span{display:block;width:22px;height:1.5px;background:currentColor;position:relative;transition:background .2s}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:22px;height:1.5px;background:currentColor;transition:transform .3s var(--ease)}
+.menu-btn span::before{top:-7px}.menu-btn span::after{top:7px}
+.open .menu-btn span{background:transparent}
+.open .menu-btn span::before{transform:translateY(7px) rotate(45deg)}
+.open .menu-btn span::after{transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:760px){
+ .menu-btn{display:grid}
+ .nav{position:fixed;inset:68px 0 auto 0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 32px 28px;font-size:22px;font-stretch:87.5%;opacity:0;visibility:hidden;transform:translateY(-8px)}
+ .anim .nav{transition:opacity .3s var(--ease),transform .3s var(--ease),visibility 0s .3s}
+ .nav li{border-bottom:1px solid var(--line)}
+ .nav li:last-child{border:0}
+ .nav a{display:block;padding:16px 0;color:var(--ink)}
+ .nav .cta a{border:0;color:var(--brass)}
+ .open .nav{opacity:1;visibility:visible;transform:none}
+ .anim.open .nav{transition:opacity .3s var(--ease),transform .3s var(--ease)}
+}
+
+/* Hero */
+.hero{padding:96px 0 112px}
+.hero .wrap{display:grid;grid-template-columns:1fr 280px;gap:72px;align-items:end}
+.hero h1{font-size:72px;line-height:1}
+.hero .roles{margin:24px 0 0;font-size:17px;color:var(--body)}
+.hero .roles span{color:var(--line);margin:0 10px}
+.hero .roles b{font-weight:400}
+.hero .lead{font-size:20px;line-height:1.55;color:var(--body);max-width:30em;margin:28px 0 40px}
+.actions{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;font-size:15px;font-weight:500;text-decoration:none;transition:background .25s var(--ease),color .25s var(--ease),transform .25s var(--ease)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.solid:hover{background:#000;transform:translateY(-1px)}
+.btn.ghost{border:1px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.portrait{margin:0;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:var(--deep)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;filter:saturate(.85)}
+
+/* Sections */
+section{padding:104px 0;border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:280px 1fr;gap:72px}
+.sec-head h2{font-size:40px;line-height:1.05}
+.intro{font-size:18px;color:var(--body);margin:0;max-width:34em}
+
+/* Roles */
+.roles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border-top:1px solid var(--line)}
+.role{padding:32px 32px 8px 0}
+.role+.role{padding-left:32px;border-left:1px solid var(--line)}
+.role .when{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.role h3{font-size:24px;line-height:1.15;margin-bottom:10px}
+.role p{margin:0;color:var(--body);font-size:15px}
+
+/* Writing */
+.post{display:grid;grid-template-columns:280px 1fr;gap:72px;margin-top:56px;padding-top:32px;border-top:1px solid var(--line)}
+.post .meta{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.post h3{font-size:32px;line-height:1.1;margin-bottom:16px}
+.post p{margin:0 0 24px;color:var(--body);font-size:17px;max-width:34em}
+.soon-tag{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--brass)}
+.soon-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brass);animation:breathe 2.4s var(--ease) infinite}
+@keyframes breathe{50%{opacity:.25}}
+
+/* CV */
+.cv-box{margin-top:56px;padding:40px;background:var(--card);border:1px solid var(--line);border-radius:4px;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.cv-box p{margin:0;color:var(--body);max-width:30em}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+
+/* Footer */
+footer{background:var(--deep);color:var(--on-deep);padding:96px 0 48px}
+footer .label{color:var(--brass-light)}
+footer h2{font-size:48px;line-height:1.05;max-width:12em;margin-bottom:40px}
+.f-links{display:flex;flex-wrap:wrap;gap:12px 32px;list-style:none;margin:0 0 80px;padding:0;font-size:16px}
+.f-links a{text-decoration:none;border-bottom:1px solid #4a453f;padding-bottom:3px;transition:border-color .2s var(--ease)}
+.f-links a:hover{border-color:var(--brass-light)}
+.fine{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted-deep);border-top:1px solid #33302c;padding-top:28px}
+
+@media(max-width:900px){
+ .hero .wrap,.sec-head,.post{grid-template-columns:1fr;gap:40px}
+ .portrait{max-width:260px;order:-1}
+ .roles-grid{grid-template-columns:1fr}
+ .role,.role+.role{padding:28px 0;border-left:0}
+ .role+.role{border-top:1px solid var(--line)}
+}
+@media(max-width:560px){
+ .wrap{padding:0 22px}
+ .nav{padding-left:22px;padding-right:22px}
+ .hero{padding:48px 0 72px}
+ .hero h1{font-size:48px}
+ .hero .lead{font-size:18px}
+ .hero .roles span{display:none}
+ .hero .roles b{display:block;font-weight:400}
+ .portrait{max-width:200px}
+ section{padding:72px 0}
+ .sec-head h2{font-size:32px}
+ .post h3{font-size:26px}
+ .cv-box{padding:28px}
+ footer{padding:72px 0 40px}
+ footer h2{font-size:34px}
+}
+@media(min-width:1800px){body{zoom:1.15}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<main class="wrap">
- <header>
-  <div class="ph"><img src="avatar.jpg" alt="Bahar Ay" width="480" height="600"></div>
-  <h1>Bahar Ay</h1>
-  <p class="lead">How consumer brands grow with AI. 10+ years in growth and product. Founder Institute alum (2021).</p>
-  <a class="now" href="https://www.baachee.ai" target="_blank" rel="noopener"><i class="sq" aria-hidden="true"></i>Now: co-founding Baachee.ai</a>
-  <ul class="links" aria-label="Elsewhere">
-   <li><a href="https://www.linkedin.com/in/bvahidian/" target="_blank" rel="noopener">LinkedIn</a></li>
-   <li><a href="https://medium.com/@bvahidian" target="_blank" rel="noopener">Medium</a></li>
-   <li><a href="https://www.instagram.com/bvahidian/" target="_blank" rel="noopener">Instagram</a></li>
-   <li><a href="https://x.com/bvahidian" target="_blank" rel="noopener">X</a></li>
-   <li><a href="business-card/">All links</a></li>
+<header class="top" id="top">
+ <div class="wrap">
+  <a class="brand" href="#">Bahar Ay</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span></button>
+  <ul class="nav" id="nav">
+   <li><a href="#work">Work</a></li>
+   <li><a href="#writing">Writing</a></li>
+   <li><a href="#cv">CV</a></li>
+   <li class="cta"><a href="#contact">Contact</a></li>
   </ul>
- </header>
+ </div>
+</header>
 
- <section aria-labelledby="writing">
-  <h2 id="writing">Writing</h2>
-  <ul class="list">
-   <li><a href="https://medium.com/@bvahidian/designing-my-first-growth-experiment-ea80c466919c" target="_blank" rel="noopener"><span class="t">Designing my first growth experiment</span><span class="d">Oct 2024</span></a></li>
-   <li><a href="https://medium.com/@bvahidian/building-in-public-a-year-long-journey-of-exploration-and-development-dcf33047d490" target="_blank" rel="noopener"><span class="t">Building in public: a year-long journey of exploration and development</span><span class="d">Oct 2024</span></a></li>
-  </ul>
+<main>
+ <div class="hero">
+  <div class="wrap">
+   <div>
+    <p class="label">Growth · Product · AI</p>
+    <h1>Bahar Ay</h1>
+    <p class="roles"><b>Co-founder, Baachee.ai</b><span>/</span><b>Mentor, SaaS Bridge</b></p>
+    <p class="lead">I help consumer brands grow with AI. Ten years and more in growth and product, now building an AI-native agency and mentoring the founders who come next.</p>
+    <div class="actions">
+     <a class="btn solid" href="#contact">Get in touch</a>
+     <a class="btn ghost" href="#work">See my work</a>
+    </div>
+   </div>
+   <figure class="portrait"><img src="avatar.jpg" alt="Portrait of Bahar Ay" width="480" height="600"></figure>
+  </div>
+ </div>
+
+ <section id="work" aria-labelledby="work-h">
+  <div class="wrap">
+   <div class="sec-head">
+    <div><p class="label">Work</p><h2 id="work-h">What I do</h2></div>
+    <p class="intro">Building, mentoring and growing, with one question at the centre: how do consumer brands grow in the age of AI?</p>
+   </div>
+   <div class="roles-grid">
+    <article class="role">
+     <p class="when">Co-founder</p>
+     <h3>Baachee.ai</h3>
+     <p>The AI-native agency that builds and grows consumer brands. <a href="https://www.baachee.ai" target="_blank" rel="noopener">baachee.ai</a></p>
+    </article>
+    <article class="role">
+     <p class="when">Mentor</p>
+     <h3>SaaS Bridge</h3>
+     <p>Mentoring founders on growth and product.</p>
+    </article>
+    <article class="role">
+     <p class="when">10+ years</p>
+     <h3>Growth and product</h3>
+     <p>Founder Institute alum (2021).</p>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <section id="writing" aria-labelledby="writing-h">
+  <div class="wrap">
+   <div class="sec-head">
+    <div><p class="label">Writing</p><h2 id="writing-h">Notes and essays</h2></div>
+    <p class="intro">Short pieces on growth, AI and building companies.</p>
+   </div>
+   <article class="post">
+    <p class="meta">Essay · 2026</p>
+    <div>
+     <h3>Why the AI-native agency matters in 2026</h3>
+     <p>What changes when an agency is built around AI from day one, and what it means for consumer brands deciding how to grow.</p>
+     <span class="soon-tag">Coming soon</span>
+    </div>
+   </article>
+  </div>
+ </section>
+
+ <section id="cv" aria-labelledby="cv-h">
+  <div class="wrap">
+   <div class="sec-head">
+    <div><p class="label">CV</p><h2 id="cv-h">Experience</h2></div>
+    <p class="intro">My full CV is being updated and will be here shortly, on the page and as a PDF.</p>
+   </div>
+   <div class="cv-box">
+    <p>In the meantime, my experience is on LinkedIn.</p>
+    <div class="actions">
+     <a class="btn ghost" href="https://www.linkedin.com/in/bvahidian/" target="_blank" rel="noopener">View on LinkedIn</a>
+     <a class="btn solid" aria-disabled="true" role="link">Download PDF · soon</a>
+    </div>
+   </div>
+  </div>
  </section>
 </main>
+
+<footer id="contact">
+ <div class="wrap">
+  <p class="label">Contact</p>
+  <h2>Let’s talk about growth, AI or your next step.</h2>
+  <ul class="f-links">
+   <li><a href="https://www.linkedin.com/in/bvahidian/" target="_blank" rel="noopener">LinkedIn</a></li>
+   <li><a href="https://medium.com/@bvahidian" target="_blank" rel="noopener">Medium</a></li>
+   <li><a href="https://x.com/bvahidian" target="_blank" rel="noopener">X</a></li>
+   <li><a href="https://www.instagram.com/bvahidian/" target="_blank" rel="noopener">Instagram</a></li>
+   <li><a href="business-card/">All links</a></li>
+  </ul>
+  <div class="fine"><span>© 2026 Bahar Ay</span><a href="#top">Back to top</a></div>
+ </div>
+</footer>
+
+<script>
+(function(){
+ var top=document.getElementById('top'),btn=top.querySelector('.menu-btn'),nav=document.getElementById('nav');
+ function set(o){top.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Close menu':'Open menu')}
+ btn.addEventListener('click',function(){top.classList.add('anim');set(!top.classList.contains('open'))});
+ matchMedia('(max-width:760px)').addEventListener('change',function(){top.classList.remove('anim')});
+ nav.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&top.classList.contains('open')){set(false);btn.focus()}});
+ matchMedia('(min-width:761px)').addEventListener('change',function(){set(false)});
+ function sc(){top.classList.toggle('scrolled',scrollY>8)}addEventListener('scroll',sc,{passive:true});sc();
+})();
+</script>
 </body>
 </html>
