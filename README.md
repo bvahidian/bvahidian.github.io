@@ -44,9 +44,9 @@ open _site/index.html
 - Share preview on LinkedIn: https://www.linkedin.com/post-inspector/
 - Schema validator: https://validator.schema.org/
 
-## Brand kit (`brand/index.html (in the repo only, not published; open it locally)`)
+## Brand kit (`brand/index.html`)
 
-The page at https://bvahidian.github.iobrand/index.html (in the repo only, not published; open it locally) shows the colours, type, icons, UI components and social media images. It is built from the same files as the site, so it never drifts.
+`brand/index.html` is kept in the repo only (not published). Open it locally; it shows the colours, type, icons, UI components and social media images. It is built from the same files as the site, so it never drifts.
 
 - **Icons:** `icons/line/*.svg` (24 × 24, 1.5 stroke, `currentColor`). Add or edit an SVG there; the site and the kit pick it up on the next build. In `content.json`, `approach.steps[].icon` and `work.items[].icon` name the icon to show.
 - **Social media images:** text is in `social/social.json`. Run `python3 social/render.py` (needs Google Chrome on this Mac) to remake every PNG in `social/out/` and the share card `assets/og-image.png`. Commit the new images with your change.
@@ -62,3 +62,11 @@ The `card` block in `content.json` holds the card text (title, email, links, QR 
 ## Logo and favicon
 
 `icons/logo/` holds the BA mark with two gold shadow steps (light and dark) and the lockup with the name. `icons/favicon.svg` is the cartoon of Bahar with the pearl earring and Baachee's orange dot; the PNG app icons and `favicon.ico` are exported from it.
+
+## Pulse (`/pulse/`)
+
+A sourced trend page on AI-native agencies and growth, in EN, TR and NL, with a teaser on the home page. Text and numbers live in `content.json` under `pulse` (translations in `i18n/`). Every signal needs a `source` and a public `url`; update `updated` when you refresh it.
+
+## Analytics
+
+Google Tag Manager (`analytics.gtm_id` in `content.json`) loads with Consent Mode v2: analytics storage stays denied until a visitor clicks Accept in the cookie notice. Set up the GA4 tag inside the GTM container.

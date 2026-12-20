@@ -10,7 +10,10 @@
     "menu_open": "Menu openen",
     "menu_close": "Menu sluiten",
     "profiles": "Profielen",
-    "find_me": "Vind me op"
+    "find_me": "Vind me op",
+    "consent_text": "Ik gebruik cookies om te zien welke pagina's bezoekers helpen. Alleen met je toestemming.",
+    "consent_yes": "Accepteren",
+    "consent_no": "Weigeren"
   },
   "person": {
     "job_title": "Co-Founder & CEO, Baachee.ai",
@@ -25,6 +28,9 @@
     },
     {
       "label": "Schrijven"
+    },
+    {
+      "label": "Pulse"
     },
     {
       "label": "Kaart"
@@ -215,5 +221,152 @@
   "footer": {
     "copyright": "© 2026 Bahar Ay",
     "back_to_top": "Naar boven"
+  },
+  "pulse": {
+    "title": "Pulse · AI-native bureaus en groei · Bahar Ay",
+    "description": "Een onderbouwd overzicht van hoe AI groeiwerk en bureaus verandert: adoptie, budgetten, zoeken, de tools die teams gebruiken en de begrippen die ertoe doen. Door Bahar Ay, Co-Founder & CEO van Baachee.ai.",
+    "label": "Pulse",
+    "heading": "AI-native bureaus en groei, in één overzicht.",
+    "lead": "Hoe AI groeiwerk verandert, en de bureaus die dat werk doen. De cijfers komen uit openbaar onderzoek en elk cijfer linkt naar de bron. De duiding is van mij.",
+    "updated": "Bijgewerkt december 2026",
+    "source": "Bron",
+    "jump": [
+      "Signalen",
+      "Verschuivingen",
+      "Toolkit",
+      "Begrippen"
+    ],
+    "topics": {
+      "adoption": "Adoptie",
+      "marketing": "Marketing",
+      "budget": "Budgetten",
+      "agencies": "Bureaus",
+      "search": "Zoeken"
+    },
+    "sig_label": "Signalen",
+    "sig_heading": "Wat de data zegt",
+    "sig_intro": "Acht cijfers uit grote enquêtes en officiële statistieken. Lees de methode bij elke bron voordat je ze citeert.",
+    "sh_label": "Verschuivingen",
+    "sh_heading": "Wat er verschuift",
+    "sh_intro": "Mijn lezing van de cijfers, vanuit het werk bij Baachee en met oprichters.",
+    "tk_label": "Toolkit",
+    "tk_heading": "De toolkit, per taak",
+    "tk_intro": "Voorbeelden van tools die teams per taak gebruiken. Geen aanbevelingen: de juiste stack hangt af van het merk.",
+    "cn_label": "Begrippen",
+    "cn_heading": "Begrippen om te kennen",
+    "cta_heading": "Wil je zien waar je merk staat?",
+    "cta_text": "Een gesprek van 20 minuten over je groeiloop en waar AI past.",
+    "cta_book": "Plan een gesprek",
+    "back": "Home",
+    "teaser": {
+      "label": "Pulse",
+      "heading": "De hartslag van AI-native groei",
+      "text": "Data, tools en begrippen over hoe AI groeiwerk en bureaus verandert, met elk cijfer onderbouwd.",
+      "link": "Lees de Pulse"
+    },
+    "signals": [
+      {
+        "text": "van de EU-bedrijven met 10 of meer werknemers gebruikte AI in 2025, tegen 13,5% in 2024."
+      },
+      {
+        "text": "van de EU-bedrijven die AI gebruiken, zet het in voor marketing of verkoop."
+      },
+      {
+        "text": "van de respondenten zegt dat hun organisatie AI regelmatig gebruikt in minstens één bedrijfsfunctie."
+      },
+      {
+        "text": "van de marketeers wereldwijd zegt AI te gebruiken in hun werk."
+      },
+      {
+        "text": "van het marketingbudget gaat gemiddeld naar AI, maar slechts 30% van de marketingteams zegt klaar te zijn om het op te schalen."
+      },
+      {
+        "text": "van de bedrijfsomzet gaat in 2026 naar marketing, tegen 7,7% een jaar eerder. Budgetten staan stil; AI wordt betaald door geld te verschuiven."
+      },
+      {
+        "text": "van de CMO's zegt dat generatieve AI hen minder afhankelijk maakte van externe bureaus voor creativiteit en strategie."
+      },
+      {
+        "text": "van de Google-bezoeken met een AI-samenvatting leidde tot een klik op een resultaat, tegen 15% zonder samenvatting."
+      }
+    ],
+    "shifts": [
+      {
+        "title": "Van campagnes naar loops",
+        "text": "Groei is geen kwartaalplan meer. Het wordt een wekelijkse loop van signaal, test, leren en opschalen, en AI doet het volume."
+      },
+      {
+        "title": "Van rankings naar antwoorden",
+        "text": "Als een AI-samenvatting de vraag beantwoordt, klikken minder mensen. Merken moeten de bron zijn die het antwoord citeert."
+      },
+      {
+        "title": "Van uren naar systemen",
+        "text": "Klanten halen werk in huis met AI. Een bureau verdient zijn plek met systemen die blijven draaien, niet met uren."
+      },
+      {
+        "title": "Van grote gokken naar veel kleine tests",
+        "text": "Een variant maken kost bijna niets meer. Het verschil zit in weten welke tests je draait en ze eerlijk lezen."
+      },
+      {
+        "title": "Oordeel is wat schaars is",
+        "text": "AI maakt concepten en sorteert. Mensen beslissen wat waar is, wat bij het merk past en wat de moeite waard is."
+      }
+    ],
+    "tools": [
+      {
+        "title": "Assistenten en modellen",
+        "text": "Concepten, onderzoek, analyse en code."
+      },
+      {
+        "title": "Antwoordmachines",
+        "text": "Waar kopers nu vragen voordat ze zoeken."
+      },
+      {
+        "title": "Automatisering en agents",
+        "text": "Tools koppelen zodat werk doorloopt zonder overdrachten."
+      },
+      {
+        "title": "Creatieve productie",
+        "text": "Beeld, video en opmaak in testvolume."
+      },
+      {
+        "title": "Data en meten",
+        "text": "Weten wat werkte, met je eigen data."
+      },
+      {
+        "title": "CRM en lifecycle",
+        "text": "Van eerste klanten terugkerende klanten maken."
+      }
+    ],
+    "concepts": [
+      {
+        "term": "AI-native bureau",
+        "text": "Een bureau dat vanaf dag één rond AI is gebouwd: kleine senior teams, geautomatiseerde productie en systemen die de klant overneemt."
+      },
+      {
+        "term": "GEO / AEO",
+        "text": "Optimalisatie voor generatieve en antwoordmachines: content zo maken dat AI-assistenten haar vinden, vertrouwen en citeren."
+      },
+      {
+        "term": "Zero-click zoeken",
+        "text": "Een zoekopdracht die eindigt op de resultatenpagina, omdat het antwoord er al staat."
+      },
+      {
+        "term": "Agentische workflow",
+        "text": "Een keten van AI-stappen die plant en handelt over tools heen, met een mens die de belangrijke stappen goedkeurt."
+      },
+      {
+        "term": "Human in the loop",
+        "text": "Op vaste momenten controleert of beslist een mens, zodat snelheid nooit oordeel vervangt."
+      },
+      {
+        "term": "First-party data",
+        "text": "Wat klanten direct met je delen. Het wordt waardevoller nu tracking door anderen afneemt."
+      },
+      {
+        "term": "Creatief testen op schaal",
+        "text": "Veel advertentie- en contentvarianten goedkoop maken en de resultaten de winnaars laten kiezen."
+      }
+    ]
   }
 }

@@ -61,6 +61,30 @@ def avatar_svg():
     return svg.replace("<svg ", '<svg aria-hidden="true" ', 1)
 
 
+def analytics_head(c):
+    """Google Tag Manager with Consent Mode v2: nothing is stored until the visitor accepts."""
+    gid = c.get("analytics", {}).get("gtm_id")
+    if not gid:
+        return ""
+    return ("<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+            "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});"
+            "try{if(localStorage.getItem('ba-consent')==='granted')gtag('consent','update',{analytics_storage:'granted'})}catch(e){}"
+            "gtag('js',new Date());dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});</script>\n"
+            f'<script async src="https://www.googletagmanager.com/gtm.js?id={html.escape(gid)}"></script>')
+
+
+def consent_banner(c):
+    if not c.get("analytics", {}).get("gtm_id"):
+        return ""
+    ui = c["ui"]
+    return (f'<div class="consent" id="consent" role="region" aria-label="Cookies" hidden><p>{e(ui["consent_text"])}</p>'
+            f'<div><button class="btn ghost" data-c="denied">{e(ui["consent_no"])}</button>'
+            f'<button class="btn solid" data-c="granted">{e(ui["consent_yes"])}</button></div></div>\n'
+            "<script>(function(){var b=document.getElementById('consent'),v;try{v=localStorage.getItem('ba-consent')}catch(e){}"
+            "if(!v)b.hidden=false;b.addEventListener('click',function(ev){var t=ev.target.closest('[data-c]');if(!t)return;var c=t.getAttribute('data-c');"
+            "try{localStorage.setItem('ba-consent',c)}catch(e){}if(c==='granted')gtag('consent','update',{analytics_storage:'granted'});b.hidden=true})})();</script>")
+
+
 def logo_mark():
     svg = open(os.path.join(ROOT, "icons", "logo", "mark-tight.svg"), encoding="utf-8").read()
     return svg.replace("<svg ", '<svg class="mark" aria-hidden="true" ', 1)
@@ -127,6 +151,7 @@ def jsonld(c, lang):
 
 
 def page(c, css, lang):
+    import pulse as pulsemod
     s, p, h, ui = c["site"], c["person"], c["hero"], c["ui"]
     pre = "../" * lang["path"].count("/")
     here = s["url"] + lang["path"]
@@ -228,6 +253,7 @@ def page(c, css, lang):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>document.documentElement.classList.add('js')</script>
+{analytics_head(c)}
 <title>{e(s["title"])}</title>
 <meta name="description" content="{e(s["description"])}">
 <meta name="author" content="{e(p["name"])}">
@@ -332,6 +358,7 @@ def page(c, css, lang):
   </div>
  </section>
 
+ {pulsemod.teaser(c, e, icon)}
  <section id="writing" aria-labelledby="writing-h">
   <div class="wrap">
    <div class="sec-head">
@@ -397,6 +424,7 @@ def page(c, css, lang):
  function sc(){{top.classList.toggle('scrolled',scrollY>8)}}addEventListener('scroll',sc,{{passive:true}});sc();
 }})();
 </script>
+{consent_banner(c)}
 </body>
 </html>
 """
@@ -420,6 +448,10 @@ def llms(c):
     for po in c["writing"]["posts"]:
         state = f" ({po['status']})" if po["status"] else ""
         lines.append(f"- {po['title']}, {po['year']}{state}" + (f": {po['url']}" if po["url"] else ""))
+    pu = c["pulse"]
+    lines += ["", f"## {pu['label']}: {pu['heading']}", "", f"{s['url']}pulse/", ""]
+    for x in pu["signals"]:
+        lines.append(f"- {x['value']} {x['text']} Source: {x['source']}, {x['url']}")
     lines += ["", "## Profiles", ""]
     for x in c["social"]:
         lines.append(f"- [{x['name']}]({x['url']})")
@@ -444,6 +476,9 @@ def sitemap(c):
     alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l["code"]}" href="{html.escape(u + l["path"])}"/>' for l in c["languages"])
     alt += f'<xhtml:link rel="alternate" hreflang="x-default" href="{html.escape(u)}"/>'
     body = "".join(f"<url><loc>{html.escape(u + l['path'])}</loc><lastmod>{d}</lastmod><priority>{'1.0' if not l['path'] else '0.9'}</priority>{alt}</url>" for l in c["languages"])
+    palt = "".join(f'<xhtml:link rel="alternate" hreflang="{l["code"]}" href="{html.escape(u + l["path"] + "pulse/")}"/>' for l in c["languages"])
+    palt += f'<xhtml:link rel="alternate" hreflang="x-default" href="{html.escape(u + "pulse/")}"/>'
+    body += "".join(f"<url><loc>{html.escape(u + l['path'] + 'pulse/')}</loc><lastmod>{d}</lastmod><priority>0.8</priority>{palt}</url>" for l in c["languages"])
     for x, pr in [(u + "business-card/", "0.6"), (u + "llms.txt", "0.3")]:
         body += f"<url><loc>{html.escape(x)}</loc><lastmod>{d}</lastmod><priority>{pr}</priority></url>"
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -513,6 +548,11 @@ def main():
             lc = merge(c, {k: v for k, v in over.items() if not k.startswith("_")})
             os.makedirs(os.path.join(OUT, lang["path"]), exist_ok=True)
         files[lang["path"] + "index.html"] = page(lc, css, lang)
+        import pulse as pulsemod
+        os.makedirs(os.path.join(OUT, lang["path"], "pulse"), exist_ok=True)
+        files[lang["path"] + "pulse/index.html"] = pulsemod.page(lc, css, lang, {
+            "e": e, "icon": icon, "ext": ext, "avatar": avatar_svg(), "analytics": analytics_head(lc)}).replace(
+            "</body>", consent_banner(lc) + "\n</body>")
     import card as cardmod
     os.makedirs(os.path.join(OUT, "assets", "card"), exist_ok=True)
     files["assets/card/bahar-ay.vcf"] = cardmod.vcard(c)

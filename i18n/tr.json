@@ -10,7 +10,10 @@
     "menu_open": "Menüyü aç",
     "menu_close": "Menüyü kapat",
     "profiles": "Profiller",
-    "find_me": "Beni burada bulun"
+    "find_me": "Beni burada bulun",
+    "consent_text": "Hangi sayfaların ziyaretçilere yardımcı olduğunu görmek için çerez kullanıyorum. Yalnızca onayınızla.",
+    "consent_yes": "Kabul et",
+    "consent_no": "Reddet"
   },
   "person": {
     "job_title": "Kurucu Ortak & CEO, Baachee.ai",
@@ -25,6 +28,9 @@
     },
     {
       "label": "Yazılar"
+    },
+    {
+      "label": "Pulse"
     },
     {
       "label": "Kartvizit"
@@ -216,5 +222,152 @@
   "footer": {
     "copyright": "© 2026 Bahar Ay",
     "back_to_top": "Başa dön"
+  },
+  "pulse": {
+    "title": "Pulse · Yapay zekâ odaklı ajanslar ve büyüme · Bahar Ay",
+    "description": "Yapay zekânın büyüme işini ve ajansları nasıl değiştirdiğine kaynaklı bir bakış: benimseme, bütçeler, arama, kullanılan araçlar ve önemli kavramlar. Baachee.ai Kurucu Ortak & CEO Bahar Ay.",
+    "label": "Pulse",
+    "heading": "Yapay zekâ odaklı ajanslar ve büyüme, tek bir okumada.",
+    "lead": "Yapay zekâ büyüme işini ve bu işi yapan ajansları nasıl değiştiriyor. Rakamlar kamuya açık araştırmalardan geliyor ve her biri kaynağına bağlanıyor. Yorum bana ait.",
+    "updated": "Güncelleme: Aralık 2026",
+    "source": "Kaynak",
+    "jump": [
+      "Sinyaller",
+      "Değişimler",
+      "Araçlar",
+      "Kavramlar"
+    ],
+    "topics": {
+      "adoption": "Benimseme",
+      "marketing": "Pazarlama",
+      "budget": "Bütçeler",
+      "agencies": "Ajanslar",
+      "search": "Arama"
+    },
+    "sig_label": "Sinyaller",
+    "sig_heading": "Veriler ne söylüyor",
+    "sig_intro": "Büyük anketlerden ve resmi istatistiklerden sekiz rakam. Alıntılamadan önce her kaynağın yöntem notlarını okuyun.",
+    "sh_label": "Değişimler",
+    "sh_heading": "Neler değişiyor",
+    "sh_intro": "Rakamlara benim bakışım; Baachee'deki işten ve kurucularla çalışmalardan.",
+    "tk_label": "Araçlar",
+    "tk_heading": "İşe göre araç seti",
+    "tk_intro": "Ekiplerin her iş için kullandığı araçlardan örnekler. Tavsiye değildir: doğru set markaya göre değişir.",
+    "cn_label": "Kavramlar",
+    "cn_heading": "Bilinmesi gereken kavramlar",
+    "cta_heading": "Markanızın nerede durduğunu görmek ister misiniz?",
+    "cta_text": "Büyüme döngünüze ve yapay zekânın nereye oturduğuna bakmak için 20 dakikalık bir görüşme.",
+    "cta_book": "Görüşme planla",
+    "back": "Ana sayfa",
+    "teaser": {
+      "label": "Pulse",
+      "heading": "Yapay zekâ odaklı büyümenin nabzı",
+      "text": "Yapay zekânın büyüme işini ve ajansları nasıl değiştirdiğine dair veriler, araçlar ve kavramlar; her rakam kaynaklı.",
+      "link": "Pulse'u oku"
+    },
+    "signals": [
+      {
+        "text": "10 ve üzeri çalışanı olan AB işletmelerinin oranı; 2025'te yapay zekâ kullandılar (2024'te %13,5)."
+      },
+      {
+        "text": "yapay zekâ kullanan AB işletmeleri arasında onu pazarlama veya satışta kullananların oranı."
+      },
+      {
+        "text": "kurumunun en az bir iş biriminde yapay zekâyı düzenli kullandığını söyleyen katılımcıların oranı."
+      },
+      {
+        "text": "dünya genelinde işinde yapay zekâ kullandığını söyleyen pazarlamacıların oranı."
+      },
+      {
+        "text": "pazarlama bütçelerinin ortalamada yapay zekâya ayrılan payı; yine de ekiplerin yalnızca %30'u ölçeklemeye hazır olduğunu söylüyor."
+      },
+      {
+        "text": "2026'da şirket gelirinden pazarlamaya ayrılan pay (bir önceki yıl %7,7). Bütçeler sabit; yapay zekâ, para kaydırılarak finanse ediliyor."
+      },
+      {
+        "text": "üretken yapay zekâ sayesinde yaratıcılık ve strateji için dış ajanslara daha az bağımlı olduğunu söyleyen CMO'ların oranı."
+      },
+      {
+        "text": "yapay zekâ özeti görünen Google ziyaretlerinde bir sonuca tıklanma oranı; özet olmadığında %15."
+      }
+    ],
+    "shifts": [
+      {
+        "title": "Kampanyalardan döngülere",
+        "text": "Büyüme üç aylık bir plan olmaktan çıkıyor. Sinyal, test, öğren ve ölçekle döngüsü haftalık dönüyor; hacmi yapay zekâ üstleniyor."
+      },
+      {
+        "title": "Sıralamalardan yanıtlara",
+        "text": "Soruyu bir yapay zekâ özeti yanıtladığında daha az kişi tıklıyor. Markaların, yanıtın alıntıladığı kaynak olması gerekiyor."
+      },
+      {
+        "title": "Saatlerden sistemlere",
+        "text": "Müşteriler yapay zekâ ile işi içeri alıyor. Ajans, saat satarak değil, çalışmaya devam eden sistemler kurarak yerini hak ediyor."
+      },
+      {
+        "title": "Büyük bahislerden çok sayıda küçük teste",
+        "text": "Bir varyant üretmek artık neredeyse bedava. Fark, hangi testlerin yapılacağını bilmekte ve sonuçları dürüstçe okumakta."
+      },
+      {
+        "title": "Kıt olan şey muhakeme",
+        "text": "Yapay zekâ taslak hazırlar ve sıralar. Neyin doğru olduğuna, markaya neyin uyduğuna ve neyin yapmaya değer olduğuna insanlar karar verir."
+      }
+    ],
+    "tools": [
+      {
+        "title": "Asistanlar ve modeller",
+        "text": "Taslak, araştırma, analiz ve kod."
+      },
+      {
+        "title": "Yanıt motorları",
+        "text": "Alıcıların artık aramadan önce sorduğu yer."
+      },
+      {
+        "title": "Otomasyon ve ajanlar",
+        "text": "İşin el değiştirmeden akması için araçları bağlamak."
+      },
+      {
+        "title": "Kreatif üretim",
+        "text": "Test hacminde görsel, video ve tasarım."
+      },
+      {
+        "title": "Veri ve ölçüm",
+        "text": "Neyin işe yaradığını kendi verinizle bilmek."
+      },
+      {
+        "title": "CRM ve yaşam döngüsü",
+        "text": "İlk müşterileri tekrar eden müşterilere dönüştürmek."
+      }
+    ],
+    "concepts": [
+      {
+        "term": "Yapay zekâ odaklı ajans",
+        "text": "İlk günden yapay zekâ etrafında kurulan ajans: küçük ve kıdemli ekipler, otomatik üretim ve müşteriye devredilen sistemler."
+      },
+      {
+        "term": "GEO / AEO",
+        "text": "Üretken ve yanıt motoru optimizasyonu: içeriği yapay zekâ asistanlarının bulup güveneceği ve alıntılayacağı şekilde hazırlamak."
+      },
+      {
+        "term": "Tıklamasız arama",
+        "text": "Yanıt zaten sonuç sayfasında olduğu için orada biten arama."
+      },
+      {
+        "term": "Ajan tabanlı iş akışı",
+        "text": "Araçlar arasında planlayan ve harekete geçen yapay zekâ adımları zinciri; önemli adımları bir insan onaylar."
+      },
+      {
+        "term": "Döngüdeki insan",
+        "text": "Belirli noktalarda bir insan kontrol eder veya karar verir; hız, muhakemenin yerini almaz."
+      },
+      {
+        "term": "Birinci taraf veri",
+        "text": "Müşterilerin doğrudan sizinle paylaştığı veri. Başkalarının takibi azaldıkça değeri artar."
+      },
+      {
+        "term": "Ölçekli kreatif test",
+        "text": "Çok sayıda reklam ve içerik varyantını ucuza üretip kazananı sonuçlara seçtirmek."
+      }
+    ]
   }
 }
