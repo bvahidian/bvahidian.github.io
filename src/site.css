@@ -224,10 +224,6 @@ footer a:focus-visible{outline-color:var(--brass-light)}
 
 /* Icon motion: the only things that move */
 .ico,.step-ico,.role-ico,.pm-ico,.cp-ico{transition:transform .45s var(--ease),stroke .3s var(--ease),color .3s var(--ease)}
-.js .draw *{stroke-dasharray:1;stroke-dashoffset:1}
-.js .in .draw *{animation:draw 1.4s var(--ease) forwards}
-.js .in .draw:nth-of-type(n) *{animation-delay:var(--d,0s)}
-@keyframes draw{to{stroke-dashoffset:0}}
 
 /* Loading skeleton */
 .sk{position:relative;background:linear-gradient(100deg,var(--line) 30%,#efe9de 50%,var(--line) 70%) 0 0/300% 100%;animation:shimmer 1.6s linear infinite}
@@ -282,7 +278,7 @@ footer a:focus-visible{outline-color:var(--brass-light)}
 .card-hint .ico{width:15px;height:15px;stroke:var(--brass)}
 .card-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:36px}
 @media(max-width:560px){.card-actions{flex-direction:column;align-items:stretch}.card-actions .btn{justify-content:center}}
-@media(prefers-reduced-motion:reduce){.card-flip{transition:none}.sk{animation:none}.js .draw *{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.card-flip{transition:none}.sk{animation:none}}
 
 /* Icon signature: a champagne echo behind every stroke, like the gold shadow on the BA logo */
 svg .sh{stroke:var(--brass-light);opacity:.55;transform:translate(1.1px,1.1px);transition:transform .45s var(--ease),opacity .45s var(--ease)}
@@ -302,45 +298,6 @@ a:hover svg .sh,.btn:hover svg .sh,.role:hover svg .sh,.loop article:hover svg .
 
 /* Hero profile buttons: soft lift by shadow, the circle stays still */
 .hero-social a{background:linear-gradient(150deg,#fffdf9,var(--card));box-shadow:0 10px 20px -16px rgba(134,103,47,.6)}
-
-/* Icons act out what they mean, on hover and once when they scroll in */
-svg .fg{transform-origin:12px 12px}
-svg .x{opacity:0}
-:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage):hover svg[data-i=signal] .fg,.in svg[data-i=signal] .fg{animation:i-pulse 1.1s var(--ease)}
-:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage):hover svg[data-i=experiment] .bub,.in svg[data-i=experiment] .bub{animation:i-bubble 1.2s var(--ease)}
-svg[data-i=experiment] .b2{animation-delay:.18s!important}svg[data-i=experiment] .b3{animation-delay:.36s!important}
-:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage):hover svg[data-i=learn] .ray{opacity:1;transition:opacity .3s var(--ease)}
-:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage):hover svg[data-i=learn] .fg{stroke:var(--brass);transition:stroke .3s var(--ease)}
-.in svg[data-i=learn] .ray{animation:i-flash 1.4s var(--ease)}
-:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage):hover svg[data-i=scale] .fg,.in svg[data-i=scale] .fg{animation:i-climb .9s var(--ease)}
-:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage):hover svg[data-i=growth] .fg,.in svg[data-i=growth] .fg{transform-origin:12px 20px;animation:i-grow .9s var(--ease)}
-:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage):hover svg[data-i=cofounder] .fg,.in svg[data-i=cofounder] .fg{animation:i-launch 1.1s var(--ease)}
-:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage):hover svg[data-i=mentor] .fg,.in svg[data-i=mentor] .fg{animation:i-lift .9s var(--ease)}
-:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage):hover svg[data-i=loop] .fg{animation:i-spin 1s var(--ease)}
-:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage):hover svg[data-i=spark] .fg{animation:i-twinkle .9s var(--ease)}
-:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage):hover svg[data-i=calendar] .fg{animation:i-bounce .8s var(--ease)}
-:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage):hover svg[data-i=download] .fg{animation:i-drop .8s var(--ease)}
-:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage):hover svg[data-i=writing] .fg{animation:i-write .9s var(--ease)}
-svg[data-i=arrow-right] .fg,svg[data-i=arrow-up-right] .fg{transition:transform .35s var(--ease)}
-:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage):hover svg[data-i=arrow-right] .fg{transform:translateX(4px)}
-:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage):hover svg[data-i=arrow-up-right] .fg{transform:translate(2.5px,-2.5px)}
-:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage):hover :is(svg[data-i=linkedin],svg[data-i=instagram],svg[data-i=x],svg[data-i=medium],svg[data-i=links],svg[data-i=globe],svg[data-i=user],svg[data-i=briefcase],svg[data-i=mail],svg[data-i=file],svg[data-i=quote],svg[data-i=question]) .fg>:not(.x){animation:i-draw .8s var(--ease)}
-.in .draw{--d2:calc(var(--d,0s) + 1.1s)}
-.in .draw .fg,.in .draw .x{animation-delay:var(--d2)!important}
-@keyframes i-pulse{0%{transform:scale(.78);opacity:.4}55%{transform:scale(1.1);opacity:1}100%{transform:none}}
-@keyframes i-bubble{0%{opacity:0;transform:none}25%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
-@keyframes i-flash{0%,100%{opacity:0}35%,65%{opacity:1}}
-@keyframes i-climb{0%{transform:none}45%{transform:translate(2.5px,-2.5px)}100%{transform:none}}
-@keyframes i-grow{0%{transform:scaleY(.35)}100%{transform:none}}
-@keyframes i-launch{0%{transform:none}40%{transform:translate(4px,-4px);opacity:0}41%{transform:translate(-3px,3px);opacity:0}100%{transform:none;opacity:1}}
-@keyframes i-lift{0%,100%{transform:none}40%{transform:translateY(-2.5px)}}
-@keyframes i-spin{to{transform:rotate(360deg)}}
-@keyframes i-twinkle{0%,100%{transform:none}45%{transform:scale(1.22);opacity:.7}}
-@keyframes i-bounce{0%,100%{transform:none}30%{transform:translateY(-2.5px)}60%{transform:translateY(.5px)}}
-@keyframes i-drop{0%,100%{transform:none}45%{transform:translateY(3px)}}
-@keyframes i-write{0%,100%{transform:none}25%{transform:translate(-1.5px,.5px)}50%{transform:translate(1.5px,-.5px)}75%{transform:translate(-1px,.5px)}}
-@keyframes i-draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
-@media(prefers-reduced-motion:reduce){svg .fg,svg .x{animation:none!important}}
 
 /* Hero, sectionized */
 .hero{padding:72px 0 0}
@@ -370,3 +327,174 @@ svg[data-i=arrow-right] .fg,svg[data-i=arrow-up-right] .fg{transition:transform 
  .facts dt{font-size:34px}.facts dd{margin:0}
 }
 .hero .wrap.facts-wrap{display:block}
+
+/* Icon motion: each icon acts out its meaning; its gold diamond leads */
+:root{--spring:cubic-bezier(.34,1.56,.64,1)}
+svg .fg *{transform-box:fill-box;transform-origin:center}
+svg .fg .bars{transform-origin:center bottom}svg .fg .flame{transform-origin:center top}svg .fg .lp{transform-box:view-box;transform-origin:12px 12px}
+svg .x{opacity:0}
+svg .fg .dm{fill:var(--brass)}svg .sh .dm{fill:var(--brass-light)}
+.btn.solid svg .fg .dm,footer svg .fg .dm,.status a svg .fg .dm,.aff svg .fg .dm{fill:var(--brass-light)}
+svg[data-i=arrow-right] .arr,svg[data-i=arrow-up-right] .arr{transition:transform .45s var(--spring)}
+svg[data-i=arrow-right] .dm,svg[data-i=arrow-up-right] .dm{transition:transform .45s var(--spring) .05s}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=arrow-right] .arr{transform:translateX(3px)}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=arrow-right] .dm{transform:translateX(5px) scale(.8)}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=arrow-up-right] .arr{transform:translate(2px,-2px)}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=arrow-up-right] .dm{transform:translate(4px,-4px) scale(.8)}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=learn] .ray{opacity:1;transition:opacity .35s var(--ease)}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=signal] .fg .w1{animation:m-ripple .9s var(--ease) both}
+.in svg[data-i=signal] .fg .w1{animation:m-ripple-in .9s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=signal] .fg .w2{animation:m-ripple .9s var(--ease) .14s both}
+.in svg[data-i=signal] .fg .w2{animation:m-ripple-in .9s var(--ease) calc(var(--d,0s) + .14s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=signal] .fg .dm{animation:m-beat .9s var(--ease) both}
+.in svg[data-i=signal] .fg .dm{animation:m-beat-in .9s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=experiment] .fg .bub{animation:m-bubble 1.3s var(--ease) both}
+.in svg[data-i=experiment] .fg .bub{animation:m-bubble-in 1.3s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=experiment] .fg .dm{animation:m-float 1.3s var(--ease) both}
+.in svg[data-i=experiment] .fg .dm{animation:m-float-in 1.3s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=learn] .fg .ray{animation:m-flash 1.3s var(--ease) both}
+.in svg[data-i=learn] .fg .ray{animation:m-flash-in 1.3s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=learn] .fg .dm{animation:m-glow 1.3s var(--ease) both}
+.in svg[data-i=learn] .fg .dm{animation:m-glow-in 1.3s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=scale] .fg .trend{animation:m-draw .8s var(--ease) both}
+.in svg[data-i=scale] .fg .trend{animation:m-draw-in .8s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=scale] .fg .arr{animation:m-tip .9s var(--spring) both}
+.in svg[data-i=scale] .fg .arr{animation:m-tip-in .9s var(--spring) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=growth] .fg .bars{animation:m-grow .8s var(--spring) both}
+.in svg[data-i=growth] .fg .bars{animation:m-grow-in .8s var(--spring) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=growth] .fg .dm{animation:m-drop .9s var(--spring) both}
+.in svg[data-i=growth] .fg .dm{animation:m-drop-in .9s var(--spring) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=cofounder] .fg .rk{animation:m-launch 1.1s var(--ease) both}
+.in svg[data-i=cofounder] .fg .rk{animation:m-launch-in 1.1s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=cofounder] .fg .flame{animation:m-flicker 1.1s var(--ease) both}
+.in svg[data-i=cofounder] .fg .flame{animation:m-flicker-in 1.1s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=mentor] .fg .p2{animation:m-join .8s var(--spring) both}
+.in svg[data-i=mentor] .fg .p2{animation:m-join-in .8s var(--spring) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=mentor] .fg .dm{animation:m-twinkle .8s var(--spring) .15s both}
+.in svg[data-i=mentor] .fg .dm{animation:m-twinkle-in .8s var(--spring) calc(var(--d,0s) + .15s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=loop] .fg .lp{animation:m-spin 1s var(--spring) both}
+.in svg[data-i=loop] .fg .lp{animation:m-spin-in 1s var(--spring) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=loop] .fg .dm{animation:m-beat 1s var(--ease) both}
+.in svg[data-i=loop] .fg .dm{animation:m-beat-in 1s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=spark] .fg .star{animation:m-shine .8s var(--spring) both}
+.in svg[data-i=spark] .fg .star{animation:m-shine-in .8s var(--spring) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=spark] .fg .dm{animation:m-twinkle .8s var(--spring) .2s both}
+.in svg[data-i=spark] .fg .dm{animation:m-twinkle-in .8s var(--spring) calc(var(--d,0s) + .2s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=calendar] .fg .dm{animation:m-hop 1s var(--ease) both}
+.in svg[data-i=calendar] .fg .dm{animation:m-hop-in 1s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=mail] .fg .flap{animation:m-draw .7s var(--ease) both}
+.in svg[data-i=mail] .fg .flap{animation:m-draw-in .7s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=mail] .fg .dm{animation:m-seal .9s var(--ease) both}
+.in svg[data-i=mail] .fg .dm{animation:m-seal-in .9s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=user] .fg .dm{animation:m-swing .8s var(--ease) both}
+.in svg[data-i=user] .fg .dm{animation:m-swing-in .8s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=links] .fg .l1{animation:m-link1 .7s var(--spring) both}
+.in svg[data-i=links] .fg .l1{animation:m-link1-in .7s var(--spring) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=links] .fg .l2{animation:m-link2 .7s var(--spring) both}
+.in svg[data-i=links] .fg .l2{animation:m-link2-in .7s var(--spring) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=links] .fg .dm{animation:m-seal .7s var(--ease) both}
+.in svg[data-i=links] .fg .dm{animation:m-seal-in .7s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=globe] .fg .mer{animation:m-turn 1.1s var(--ease) both}
+.in svg[data-i=globe] .fg .mer{animation:m-turn-in 1.1s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=briefcase] .fg .hd{animation:m-lift .7s var(--spring) both}
+.in svg[data-i=briefcase] .fg .hd{animation:m-lift-in .7s var(--spring) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=briefcase] .fg .dm{animation:m-seal .7s var(--ease) both}
+.in svg[data-i=briefcase] .fg .dm{animation:m-seal-in .7s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=file] .fg .lines{animation:m-draw .7s var(--ease) both}
+.in svg[data-i=file] .fg .lines{animation:m-draw-in .7s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=file] .fg .dm{animation:m-seal .8s var(--ease) both}
+.in svg[data-i=file] .fg .dm{animation:m-seal-in .8s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=download] .fg .arr{animation:m-fall .7s var(--spring) both}
+.in svg[data-i=download] .fg .arr{animation:m-fall-in .7s var(--spring) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=writing] .fg .pen{animation:m-write .9s var(--ease) both}
+.in svg[data-i=writing] .fg .pen{animation:m-write-in .9s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=writing] .fg .ink{animation:m-draw .9s var(--ease) both}
+.in svg[data-i=writing] .fg .ink{animation:m-draw-in .9s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=writing] .fg .dm{animation:m-seal .9s var(--ease) .3s both}
+.in svg[data-i=writing] .fg .dm{animation:m-seal-in .9s var(--ease) calc(var(--d,0s) + .3s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=question] .fg .dm{animation:m-bounce .8s var(--ease) both}
+.in svg[data-i=question] .fg .dm{animation:m-bounce-in .8s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=menu] .fg .dm{animation:m-slide .6s var(--spring) both}
+.in svg[data-i=menu] .fg .dm{animation:m-slide-in .6s var(--spring) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=linkedin] .fg >:not(.dm){animation:m-draw .8s var(--ease) both}
+.in svg[data-i=linkedin] .fg >:not(.dm){animation:m-draw-in .8s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=instagram] .fg >:not(.dm){animation:m-draw .8s var(--ease) both}
+.in svg[data-i=instagram] .fg >:not(.dm){animation:m-draw-in .8s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=x] .fg >:not(.dm){animation:m-draw .8s var(--ease) both}
+.in svg[data-i=x] .fg >:not(.dm){animation:m-draw-in .8s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=medium] .fg >:not(.dm){animation:m-draw .8s var(--ease) both}
+.in svg[data-i=medium] .fg >:not(.dm){animation:m-draw-in .8s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=quote] .fg >:not(.dm){animation:m-draw .8s var(--ease) both}
+.in svg[data-i=quote] .fg >:not(.dm){animation:m-draw-in .8s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=check] .fg >:not(.dm){animation:m-draw .8s var(--ease) both}
+.in svg[data-i=check] .fg >:not(.dm){animation:m-draw-in .8s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=plus] .fg >:not(.dm){animation:m-draw .8s var(--ease) both}
+.in svg[data-i=plus] .fg >:not(.dm){animation:m-draw-in .8s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=close] .fg >:not(.dm){animation:m-draw .8s var(--ease) both}
+.in svg[data-i=close] .fg >:not(.dm){animation:m-draw-in .8s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=linkedin] .fg .dm{animation:m-seal .8s var(--ease) .25s both}
+.in svg[data-i=linkedin] .fg .dm{animation:m-seal-in .8s var(--ease) calc(var(--d,0s) + .25s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=instagram] .fg .dm{animation:m-seal .8s var(--ease) .25s both}
+.in svg[data-i=instagram] .fg .dm{animation:m-seal-in .8s var(--ease) calc(var(--d,0s) + .25s) both}
+@keyframes m-ripple{0%{opacity:0;transform:scale(.55)}55%{opacity:1;transform:scale(1.1)}100%{transform:none}}@keyframes m-ripple-in{0%{opacity:0;transform:scale(.55)}55%{opacity:1;transform:scale(1.1)}100%{transform:none}}
+@keyframes m-beat{0%,100%{transform:none}35%{transform:scale(1.7)}60%{transform:scale(.9)}}@keyframes m-beat-in{0%,100%{transform:none}35%{transform:scale(1.7)}60%{transform:scale(.9)}}
+@keyframes m-bubble{0%{opacity:0;transform:none}25%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}@keyframes m-bubble-in{0%{opacity:0;transform:none}25%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+@keyframes m-float{0%,100%{transform:none}50%{transform:translateY(-3.5px)}}@keyframes m-float-in{0%,100%{transform:none}50%{transform:translateY(-3.5px)}}
+@keyframes m-flash{0%,100%{opacity:0}30%,70%{opacity:1}}@keyframes m-flash-in{0%,100%{opacity:0}30%,70%{opacity:1}}
+@keyframes m-glow{0%,100%{transform:none}40%{transform:scale(1.6);fill:var(--brass-light)}}@keyframes m-glow-in{0%,100%{transform:none}40%{transform:scale(1.6);fill:var(--brass-light)}}
+@keyframes m-draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}@keyframes m-draw-in{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes m-tip{0%{opacity:0;transform:translate(-3px,3px)}60%{opacity:0}100%{opacity:1;transform:none}}@keyframes m-tip-in{0%{opacity:0;transform:translate(-3px,3px)}60%{opacity:0}100%{opacity:1;transform:none}}
+@keyframes m-grow{0%{transform:scaleY(.2)}100%{transform:none}}@keyframes m-grow-in{0%{transform:scaleY(.2)}100%{transform:none}}
+@keyframes m-drop{0%,30%{opacity:0;transform:translateY(-5px)}100%{opacity:1;transform:none}}@keyframes m-drop-in{0%,30%{opacity:0;transform:translateY(-5px)}100%{opacity:1;transform:none}}
+@keyframes m-launch{0%{transform:none}40%{transform:translateY(-6px);opacity:0}41%{transform:translateY(5px);opacity:0}100%{transform:none;opacity:1}}@keyframes m-launch-in{0%{transform:none}40%{transform:translateY(-6px);opacity:0}41%{transform:translateY(5px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes m-flicker{0%,100%{transform:none}25%{transform:scaleY(1.8)}50%{transform:scaleY(.8)}75%{transform:scaleY(1.4)}}@keyframes m-flicker-in{0%,100%{transform:none}25%{transform:scaleY(1.8)}50%{transform:scaleY(.8)}75%{transform:scaleY(1.4)}}
+@keyframes m-join{0%{opacity:0;transform:translateY(3px)}100%{opacity:1;transform:none}}@keyframes m-join-in{0%{opacity:0;transform:translateY(3px)}100%{opacity:1;transform:none}}
+@keyframes m-twinkle{0%{transform:scale(0)}60%{transform:scale(1.6)}100%{transform:none}}@keyframes m-twinkle-in{0%{transform:scale(0)}60%{transform:scale(1.6)}100%{transform:none}}
+@keyframes m-spin{to{transform:rotate(360deg)}}@keyframes m-spin-in{to{transform:rotate(360deg)}}
+@keyframes m-shine{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:none}}@keyframes m-shine-in{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:none}}
+@keyframes m-hop{0%{transform:translate(-7.7px,0)}15%{transform:translate(-7.7px,-2.5px)}30%{transform:translate(-3.7px,0)}45%{transform:translate(-3.7px,-2.5px)}65%,100%{transform:none}}@keyframes m-hop-in{0%{transform:translate(-7.7px,0)}15%{transform:translate(-7.7px,-2.5px)}30%{transform:translate(-3.7px,0)}45%{transform:translate(-3.7px,-2.5px)}65%,100%{transform:none}}
+@keyframes m-seal{0%,40%{transform:scale(0)}75%{transform:scale(1.5)}100%{transform:none}}@keyframes m-seal-in{0%,40%{transform:scale(0)}75%{transform:scale(1.5)}100%{transform:none}}
+@keyframes m-swing{0%,100%{transform:none}30%{transform:translateY(1.6px)}60%{transform:translateY(-.8px)}}@keyframes m-swing-in{0%,100%{transform:none}30%{transform:translateY(1.6px)}60%{transform:translateY(-.8px)}}
+@keyframes m-link1{0%{transform:translate(2px,-2px)}100%{transform:none}}@keyframes m-link1-in{0%{transform:translate(2px,-2px)}100%{transform:none}}
+@keyframes m-link2{0%{transform:translate(-2px,2px)}100%{transform:none}}@keyframes m-link2-in{0%{transform:translate(-2px,2px)}100%{transform:none}}
+@keyframes m-turn{0%,100%{transform:none}50%{transform:scaleX(-1)}}@keyframes m-turn-in{0%,100%{transform:none}50%{transform:scaleX(-1)}}
+@keyframes m-lift{0%,100%{transform:none}40%{transform:translateY(-2px)}}@keyframes m-lift-in{0%,100%{transform:none}40%{transform:translateY(-2px)}}
+@keyframes m-fall{0%{transform:translateY(-4px);opacity:0}100%{transform:none;opacity:1}}@keyframes m-fall-in{0%{transform:translateY(-4px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes m-write{0%,100%{transform:none}25%{transform:translate(-1.5px,.6px)}50%{transform:translate(1.2px,-.4px)}75%{transform:translate(-.8px,.4px)}}@keyframes m-write-in{0%,100%{transform:none}25%{transform:translate(-1.5px,.6px)}50%{transform:translate(1.2px,-.4px)}75%{transform:translate(-.8px,.4px)}}
+@keyframes m-bounce{0%,100%{transform:none}30%{transform:translateY(-2.6px)}55%{transform:translateY(.6px)}}@keyframes m-bounce-in{0%,100%{transform:none}30%{transform:translateY(-2.6px)}55%{transform:translateY(.6px)}}
+@keyframes m-slide{0%{transform:translateX(-4px);opacity:0}100%{transform:none;opacity:1}}@keyframes m-slide-in{0%{transform:translateX(-4px);opacity:0}100%{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){svg .fg *,svg .x{animation:none!important;transition:none!important}}
+
+/* Profiles under the two hero buttons: large, labelled, easy to see */
+.profiles{margin-top:32px;padding-top:24px;border-top:1px solid var(--line);max-width:560px}
+.profiles-label{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.profiles-label::before{content:"";width:6px;height:6px;background:var(--brass);transform:rotate(45deg)}
+.hero-social{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.hero-social a{display:inline-flex;align-items:center;gap:10px;width:auto;height:auto;min-height:48px;padding:0 18px 0 14px;border-radius:999px;font-size:15px;font-weight:500;color:var(--ink);text-decoration:none}
+.hero-social .ico{width:20px;height:20px}
+.hero-social a:hover{border-color:var(--brass);color:var(--ink)}
+@media(max-width:560px){.hero-social{display:grid;grid-template-columns:1fr 1fr}.hero-social li:last-child{grid-column:1/-1}.hero-social a{width:100%;justify-content:center}}
+
+/* Personal theme: diamond labels, alternating grounds, the offset gold frame */
+.sec-head .label{display:flex;align-items:center;gap:12px}
+.sec-head .label::before{content:"";width:7px;height:7px;background:var(--brass);transform:rotate(45deg);box-shadow:2px 2px 0 var(--brass-light)}
+#work,#card{background:var(--card)}
+.sec-head h2{position:relative;padding-bottom:22px}
+.sec-head h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height:1px;background:var(--brass)}
+.post-card.featured,.card-stage{position:relative;isolation:isolate}
+.post-card.featured{overflow:visible}
+.post-card.featured::before,.card-stage::before{content:"";position:absolute;inset:0;transform:translate(14px,14px);border:1px solid var(--brass);opacity:.38;z-index:-1;pointer-events:none}
+.card-stage::before{border-radius:14px}
+.post-card.featured .cover{overflow:hidden}
+.f-sign{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.f-sign .label{margin:0}
+.f-avatar{width:56px;height:56px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 1px var(--brass-light),4px 4px 0 -1px rgba(201,169,106,.45)}
+.f-avatar svg{width:100%;height:100%;display:block}
+@media(max-width:700px){.post-card.featured::before,.card-stage::before{transform:translate(8px,8px)}}
+
+/* Footer profiles: large pills, easy to see on the dark band */
+.f-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.f-links a{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px 0 16px;border:1px solid rgba(201,169,106,.4);border-radius:999px;font-size:16px;font-weight:500;color:var(--on-deep);text-decoration:none;background:rgba(239,233,221,.04);transition:border-color .3s var(--ease),background .3s var(--ease)}
+.f-links a:hover{border-color:var(--brass-light);background:rgba(201,169,106,.1);color:var(--on-deep)}
+.f-links .ico{width:20px;height:20px}
+@media(max-width:560px){.f-links{display:grid;grid-template-columns:1fr 1fr}.f-links li:last-child{grid-column:1/-1}.f-links a{width:100%;justify-content:center}}

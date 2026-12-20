@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brand kit · Bahar Ay</title>
+<meta name="description" content="Bahar Ay's personal brand kit: colours, type, line icons, UI components and social media templates.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://bvahidian.github.io/kit/">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f4ee">
+<style>
+@font-face{font-family:"Baachee Grotesk";src:url(../fonts/BaacheeGrotesk.woff2) format("woff2");font-weight:400 700;font-stretch:87.5% 100%;font-style:normal;font-display:swap}
+:root{
+ --bg:#f7f4ee;--card:#fbf9f5;--ink:#1c1b19;--body:#4a453f;--muted:#6e675d;--line:#e4ddd0;
+ --brass:#86672f;--deep:#1c1b19;--on-deep:#efe9dd;--muted-deep:#b3aa9b;--brass-light:#c9a96a;
+ --ease:cubic-bezier(.22,1,.36,1);--wrap:1080px
+}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+html,body{margin:0}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:"Baachee Grotesk",system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+.label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--brass);margin:0 0 20px}
+h1,h2,h3{font-stretch:87.5%;letter-spacing:-0.02em;font-weight:500;margin:0}
+
+/* Header + mobile menu */
+.top{position:sticky;top:0;z-index:10;background:rgba(247,244,238,.9);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid transparent;transition:border-color .3s var(--ease)}
+.top.scrolled{border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{white-space:nowrap;font-weight:600;font-stretch:87.5%;letter-spacing:-0.01em;font-size:18px;text-decoration:none}
+.nav{display:flex;gap:32px;list-style:none;margin:0;padding:0;font-size:14px}
+.nav a{text-decoration:none;color:var(--body)}
+.nav a:hover{color:var(--ink)}
+.nav .cta a{color:var(--ink);border-bottom:1px solid var(--brass);padding-bottom:2px}
+.menu-btn{display:none;width:44px;height:44px;margin-right:-10px;border:0;background:none;cursor:pointer;color:var(--ink);place-items:center}
+.menu-btn span{display:block;width:22px;height:1.5px;background:currentColor;position:relative;transition:background .2s}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:22px;height:1.5px;background:currentColor;transition:transform .3s var(--ease)}
+.menu-btn span::before{top:-7px}.menu-btn span::after{top:7px}
+.open .menu-btn span{background:transparent}
+.open .menu-btn span::before{transform:translateY(7px) rotate(45deg)}
+.open .menu-btn span::after{transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:1080px){
+ .menu-btn{display:grid}
+ .nav{position:fixed;inset:68px 0 auto 0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 32px 28px;font-size:22px;font-stretch:87.5%;opacity:0;visibility:hidden}
+ .nav li{border-bottom:1px solid var(--line)}
+ .nav li:last-child{border:0}
+ .nav a{display:block;padding:16px 0;color:var(--ink)}
+ .nav .cta a{border:0;color:var(--brass)}
+ .open .nav{opacity:1;visibility:visible;transform:none}
+}
+
+/* Hero */
+.hero{padding:112px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1fr 300px;gap:96px;align-items:center}
+.hero h1{font-size:96px;line-height:.96;letter-spacing:-0.03em}
+.hero .roles{margin:24px 0 0;font-size:17px;color:var(--body)}
+.hero .roles b{font-weight:400}
+.hero .lead{font-size:20px;line-height:1.55;color:var(--body);max-width:30em;margin:28px 0 40px}
+.actions{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;font-size:15px;font-weight:500;text-decoration:none}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.solid:hover{background:#000}
+.btn.ghost{border:1px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.portrait{margin:0}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;filter:saturate(.85)}
+
+
+/* Hero: quiet luxury */
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 70% at 78% 35%,#fcfaf6 0%,rgba(252,250,246,0) 70%)}
+.hero .wrap{position:relative}
+.hero .label{display:flex;align-items:center;gap:14px}
+.hero .label::before{content:"";width:40px;height:1px;background:var(--brass)}
+.hero .roles b+span{display:inline-block;vertical-align:middle;position:relative;top:-2px;width:5px;height:5px;margin:0 14px;background:var(--brass);transform:rotate(45deg);font-size:0;color:transparent}
+.portrait{position:relative;overflow:visible;background:none;border-radius:0}
+.portrait .frame{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:2px;background:var(--deep)}
+.portrait::before{content:"";position:absolute;top:-14px;left:14px;right:-14px;aspect-ratio:4/5;border:1px solid var(--brass);opacity:.5;pointer-events:none}
+.portrait figcaption{margin-top:28px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px;white-space:nowrap}
+.portrait figcaption::before{content:"";width:18px;height:1px;background:var(--brass)}
+.orn{display:flex;align-items:center;gap:18px;margin-top:96px}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line) 30%,var(--line) 70%,transparent)}
+.orn i{width:7px;height:7px;border:1px solid var(--brass);transform:rotate(45deg)}
+.btn.solid{box-shadow:inset 0 0 0 1px transparent}
+.btn.solid:hover{box-shadow:inset 0 0 0 1px var(--brass-light)}
+
+/* Approach */
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;counter-reset:step}
+.loop article{padding:28px 28px 8px 0;border-top:1px solid var(--ink);position:relative}
+.loop article+article{padding-left:28px}
+.loop h3{font-size:26px;line-height:1.1;margin:8px 0 12px}
+.loop p{margin:0;color:var(--body);font-size:15px}
+.loop article:last-child::after{content:"↺";position:absolute;top:-13px;right:0;background:var(--bg);padding-left:10px;color:var(--brass);font-size:18px;line-height:24px}
+.motto{margin:56px 0 0;font-size:28px;line-height:1.25;font-stretch:87.5%;letter-spacing:-0.01em;max-width:22em}
+.motto em{font-style:normal;color:var(--brass)}
+
+/* Sections */
+section{padding:104px 0;border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:280px 1fr;gap:72px}
+.sec-head h2{font-size:40px;line-height:1.05}
+.intro{font-size:18px;color:var(--body);margin:0;max-width:34em}
+
+/* Roles */
+.roles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border-top:1px solid var(--line)}
+.role{padding:32px 32px 8px 0}
+.role+.role{padding-left:32px;border-left:1px solid var(--line)}
+.role .when{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.role h3{font-size:24px;line-height:1.15;margin-bottom:10px}
+.role p{margin:0;color:var(--body);font-size:15px}
+
+/* Writing */
+.post{display:grid;grid-template-columns:280px 1fr;gap:72px;margin-top:56px;padding-top:32px;border-top:1px solid var(--line)}
+.post .meta{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.post h3{font-size:32px;line-height:1.1;margin-bottom:16px}
+.post p{margin:0 0 24px;color:var(--body);font-size:17px;max-width:34em}
+.soon-tag{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--brass)}
+.soon-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brass)}
+
+/* CV */
+.cv-box{margin-top:56px;padding:40px;background:var(--card);border:1px solid var(--line);border-radius:4px;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.cv-box p{margin:0;color:var(--body);max-width:30em}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+
+/* Footer */
+footer{background:var(--deep);color:var(--on-deep);padding:96px 0 48px}
+footer .label{color:var(--brass-light)}
+footer h2{font-size:48px;line-height:1.05;max-width:12em;margin-bottom:20px}
+.f-note{color:var(--muted-deep);font-size:17px;margin:0 0 32px;max-width:32em}
+.f-actions{margin-bottom:56px}
+.btn.light{background:var(--on-deep);color:var(--deep)}
+.btn.light:hover{background:#fff}
+.btn.ghost-light{border:1px solid #5a554e;color:var(--on-deep)}
+.btn.ghost-light:hover{border-color:var(--brass-light)}
+footer a:focus-visible{outline-color:var(--brass-light)}
+.f-links{display:flex;flex-wrap:wrap;gap:12px 32px;list-style:none;margin:0 0 64px;padding:0;font-size:16px}
+.f-links a{text-decoration:none;border-bottom:1px solid #4a453f;padding-bottom:3px}
+.f-links a:hover{border-color:var(--brass-light)}
+.fine{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted-deep);border-top:1px solid #33302c;padding-top:28px}
+
+@media(max-width:900px){
+ .hero .wrap,.sec-head,.post{grid-template-columns:1fr;gap:40px}
+ .portrait{max-width:250px;order:-1;margin-left:4px}
+ .roles-grid,.loop{grid-template-columns:1fr 1fr}
+ .loop article:nth-child(3){padding-left:0}
+ .loop article{padding-bottom:28px}
+ .roles-grid{grid-template-columns:1fr}
+ .role,.role+.role{padding:28px 0;border-left:0}
+ .role+.role{border-top:1px solid var(--line)}
+}
+@media(max-width:560px){
+ .wrap{padding:0 22px}
+ .nav{padding-left:22px;padding-right:22px}
+ .hero{padding:48px 0 40px}
+ .hero h1{font-size:56px}
+ .orn{margin-top:64px}
+ .portrait::before{top:-10px;left:10px;right:-10px}
+ .portrait figcaption{margin-top:20px}
+ .loop{grid-template-columns:1fr}
+ .loop article,.loop article+article{padding:24px 0}
+ .motto{font-size:22px}
+ .hero .lead{font-size:18px}
+ .hero .roles b+span{display:none}
+ .hero .roles b{display:block;font-weight:400}
+ .portrait{max-width:200px}
+ section{padding:72px 0}
+ .sec-head h2{font-size:32px}
+ .post h3{font-size:26px}
+ .cv-box{padding:28px}
+ footer{padding:72px 0 40px}
+ footer h2{font-size:34px}
+}
+
+/* Affiliations band */
+.aff{background:var(--deep);color:var(--on-deep);padding:56px 0;border:0}
+.aff .label{color:var(--brass-light);margin-bottom:28px}
+.aff ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.aff li{padding:0 28px;border-left:1px solid #33302c}
+.aff li:first-child{padding-left:0;border-left:0}
+.aff a{display:flex;flex-direction:column;gap:14px;text-decoration:none;height:100%}
+.aff .logo{display:flex;align-items:center;gap:10px;height:40px;opacity:.92}
+.aff a:hover .logo{opacity:1}
+.aff .logo img{display:block;width:auto;max-width:100%}
+.aff .logo span{font-size:16px;font-weight:500;font-stretch:87.5%}
+.aff .role{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-deep)}
+
+/* Questions */
+.faq{margin-top:48px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:22px 0;font-size:19px;font-weight:500;font-stretch:87.5%}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--brass);font-size:22px;font-weight:400;transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 24px;color:var(--body);max-width:40em}
+
+/* Icons */
+.btn .ico{width:17px;height:17px;stroke-width:1.5}
+.btn .ico:last-child:not(:first-child){transition:transform .25s var(--ease)}
+.btn:hover .ico:last-child:not(:first-child){transform:translateX(3px)}
+.step-ico,.role-ico{width:28px;height:28px;fill:none;stroke:var(--brass);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;display:block;margin-bottom:18px}
+.post .meta{display:flex;align-items:center;gap:8px}
+.post .meta .ico{width:15px;height:15px;stroke:var(--brass)}
+
+/* Social icons */
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.f-links a{display:inline-flex;align-items:center;gap:8px}
+
+@media(max-width:900px){.aff ul{grid-template-columns:1fr 1fr;row-gap:36px}.aff li:nth-child(3){padding-left:0;border-left:0}}
+@media(max-width:560px){.aff{padding:48px 0}.aff ul{grid-template-columns:1fr 1fr;row-gap:32px}.aff li{padding:0 16px}.aff li:nth-child(odd){padding-left:0;border-left:0}.faq summary{font-size:17px}}
+
+@media(min-width:1800px){body{zoom:1.15}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+.fine-links{display:flex;gap:24px}
+
+/* Header right: nav + language */
+.top-right{display:flex;align-items:center;gap:28px}
+.lang{display:flex;list-style:none;margin:0;padding:0;font-size:12px;letter-spacing:.08em;border:1px solid var(--line);border-radius:999px}
+.lang a{display:block;padding:5px 9px;text-decoration:none;color:var(--muted);border-radius:999px}
+.lang a:hover{color:var(--ink)}
+.lang a[aria-current]{color:var(--ink);background:var(--card);box-shadow:inset 0 0 0 1px var(--brass)}
+@media(max-width:1080px){.top-right{gap:6px}.lang a{padding:6px 8px}}
+
+/* Big CTA + hero profiles */
+.btn.big{min-height:60px;padding:0 30px;font-size:16px;gap:12px}
+.btn.big .ico{width:19px;height:19px}
+.btn.big span{display:flex;flex-direction:column;line-height:1.15;text-align:left}
+.btn.big small{font-size:12px;opacity:.72;font-weight:400;letter-spacing:.01em}
+.btn.solid.big{padding-left:26px}
+.hero-social{display:flex;gap:8px;list-style:none;margin:28px 0 0;padding:0}
+.hero-social a{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;color:var(--body)}
+.hero-social a:hover{border-color:var(--brass);color:var(--brass)}
+.hero-social .ico{width:18px;height:18px}
+@media(max-width:560px){.btn.big{min-height:56px;padding:0 22px}.hero .actions{flex-direction:column;align-items:stretch}.hero .actions .btn{justify-content:center}}
+
+
+/* Icon motion: the only things that move */
+.ico,.step-ico,.role-ico,.pm-ico,.cp-ico{transition:transform .45s var(--ease),stroke .3s var(--ease),color .3s var(--ease)}
+
+/* Loading skeleton */
+.sk{position:relative;background:linear-gradient(100deg,var(--line) 30%,#efe9de 50%,var(--line) 70%) 0 0/300% 100%;animation:shimmer 1.6s linear infinite}
+.aff .sk{background-image:linear-gradient(100deg,#2a2723 30%,#3a362f 50%,#2a2723 70%);border-radius:3px;min-width:96px}
+.sk.loaded{background:none;animation:none}
+.aff .sk.loaded{min-width:0}
+.sk img{opacity:0;transition:opacity .5s var(--ease)}
+.sk.loaded img{opacity:1}
+.card-stage.sk{border-radius:12px}
+.card-stage.sk .card-flip{opacity:0}
+.card-stage.sk.loaded .card-flip{opacity:1;transition:opacity .5s var(--ease)}
+@keyframes shimmer{to{background-position:-300% 0}}
+
+/* Blog */
+.blog{display:grid;grid-template-columns:2fr 1fr;gap:28px;margin-top:56px;align-items:stretch}
+.post-card{display:grid;grid-template-columns:1.1fr 1fr;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.post-card .cover{margin:0;min-height:320px;position:relative}
+.post-card .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.post-body{padding:36px 36px 32px;display:flex;flex-direction:column}
+.post-body .meta{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+.post-body .meta .ico{width:15px;height:15px;stroke:var(--brass)}
+.post-body h3{font-size:30px;line-height:1.1;margin-bottom:14px}
+.post-body h3 a{text-decoration:none}
+.post-body>p{margin:0 0 20px;color:var(--body)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 24px;padding:0}
+.tags li{font-size:12px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;color:var(--body)}
+.post-body .soon-tag{margin-top:auto}
+.cover-ph{position:absolute;inset:0;background:var(--deep);overflow:hidden}
+.cp-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:32px 32px}
+.cp-ring{position:absolute;border:1px solid var(--brass-light);border-radius:50%;opacity:.5;left:62%;top:46%;transform:translate(-50%,-50%)}
+.cp-ring.r1{width:120px;height:120px}.cp-ring.r2{width:240px;height:240px;opacity:.32}.cp-ring.r3{width:380px;height:380px;opacity:.18}
+.cp-ico{position:absolute;left:62%;top:46%;width:44px;height:44px;margin:-22px 0 0 -22px;fill:none;stroke:var(--brass-light);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.cp-kicker{position:absolute;left:28px;bottom:24px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-deep)}
+.post-more{display:flex;flex-direction:column;gap:18px;padding:36px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:none}
+.post-more:hover{border-color:var(--brass)}
+.pm-ico{width:34px;height:34px;fill:none;stroke:var(--brass);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.post-more b{display:block;font-size:22px;font-weight:500;font-stretch:87.5%;line-height:1.15;margin-bottom:8px}
+.post-more small{font-size:15px;color:var(--body)}
+.post-more em{font-style:normal;margin-top:auto;display:inline-flex;align-items:center;gap:6px;color:var(--brass);font-size:14px}
+.post-more em .ico{width:15px;height:15px}
+@media(max-width:1000px){.blog{grid-template-columns:1fr}}
+@media(max-width:700px){.post-card{grid-template-columns:1fr}.post-card .cover{min-height:220px}.post-body{padding:28px 24px}.post-body h3{font-size:25px}}
+
+/* Business card */
+.card-stage{max-width:620px;margin:56px auto 0;perspective:1600px}
+.card-flip{display:block;width:100%;padding:0;text-align:left;color:inherit;font:inherit;border:0;background:none;cursor:pointer;position:relative;aspect-ratio:85/55;transform-style:preserve-3d;transition:transform .9s var(--ease)}
+.card-flip[aria-pressed=true]{transform:rotateY(180deg)}
+.card-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 1px 0 var(--line),0 30px 60px -30px rgba(28,27,25,.45)}
+.card-back{transform:rotateY(180deg)}
+.card-flip:focus-visible{outline:2px solid var(--brass);outline-offset:8px;border-radius:12px}
+.card-hint{display:flex;align-items:center;justify-content:center;gap:8px;margin:20px 0 0;font-size:13px;color:var(--muted)}
+.card-hint .ico{width:15px;height:15px;stroke:var(--brass)}
+.card-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:36px}
+@media(max-width:560px){.card-actions{flex-direction:column;align-items:stretch}.card-actions .btn{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.card-flip{transition:none}.sk{animation:none}}
+
+/* Icon signature: a champagne echo behind every stroke, like the gold shadow on the BA logo */
+svg .sh{stroke:var(--brass-light);opacity:.55;transform:translate(1.1px,1.1px);transition:transform .45s var(--ease),opacity .45s var(--ease)}
+.btn.solid svg .sh,.btn.light svg .sh{opacity:.7}
+footer svg .sh,.comp.dark svg .sh{stroke:var(--brass);opacity:.9}
+a:hover svg .sh,.btn:hover svg .sh,.role:hover svg .sh,.loop article:hover svg .sh,.post-card:hover svg .sh,.post-more:hover svg .sh{transform:translate(2px,2px);opacity:.8}
+.step-ico,.role-ico,.cp-ico,.pm-ico,.big,.ico{overflow:visible}
+
+/* Icon tiles */
+.ico-tile{position:relative;display:grid;place-items:center;width:58px;height:58px;margin-bottom:22px;border-radius:18px;
+ background:linear-gradient(150deg,#fffdf9 0%,var(--card) 55%,#f1ebe0 100%);border:1px solid var(--line);
+ box-shadow:0 1px 0 #fff inset,0 14px 28px -18px rgba(134,103,47,.55),0 2px 6px -3px rgba(28,27,25,.12)}
+.ico-tile::after{content:"";position:absolute;top:9px;right:9px;width:4px;height:4px;background:var(--brass-light);transform:rotate(45deg);opacity:.8}
+.ico-tile .step-ico,.ico-tile .role-ico{width:30px;height:30px;margin:0;stroke:var(--ink)}
+.ico-tile svg .sh{stroke:var(--brass)}
+@media(max-width:560px){.ico-tile{width:52px;height:52px;border-radius:16px}}
+
+/* Hero profile buttons: soft lift by shadow, the circle stays still */
+.hero-social a{background:linear-gradient(150deg,#fffdf9,var(--card));box-shadow:0 10px 20px -16px rgba(134,103,47,.6)}
+
+/* Hero, sectionized */
+.hero{padding:72px 0 0}
+.hero .wrap{align-items:start}
+.hero .portrait{margin-top:56px}
+.status{display:inline-flex;align-items:center;gap:10px;margin:0 0 40px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:999px;background:linear-gradient(150deg,#fffdf9,var(--card));box-shadow:0 10px 22px -18px rgba(134,103,47,.6);font-size:13px;color:var(--ink)}
+.status>.ico{width:16px;height:16px;stroke:var(--brass)}
+.status a{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:12px}
+.status a .ico{width:13px;height:13px}
+.status a svg .sh{opacity:.6}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:-12px 0 36px;padding:0}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 14px 0 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13px;color:var(--body);cursor:default}
+.chip:hover{border-color:var(--brass-light);color:var(--ink)}
+.chip .ico{width:15px;height:15px;stroke:var(--brass)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin:72px 0 0;border-top:1px solid var(--line)}
+.facts>div{padding:28px 32px 36px;border-left:1px solid var(--line)}
+.facts>div:first-child{padding-left:0;border-left:0}
+.facts dt{font-size:44px;line-height:1;font-weight:500;font-stretch:87.5%;letter-spacing:-0.03em;color:var(--ink)}
+.facts dd{margin:12px 0 0;display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--body);max-width:20em}
+.facts dd::before{content:"";flex:none;width:5px;height:5px;background:var(--brass);transform:rotate(45deg) translateY(-2px)}
+@media(max-width:900px){.hero .portrait{margin-top:0}}
+@media(max-width:560px){
+ .hero{padding-top:40px}
+ .status{margin-bottom:28px}
+ .facts{grid-template-columns:1fr;margin-top:48px}
+ .facts>div{padding:22px 0;border-left:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:84px 1fr;gap:16px;align-items:baseline}
+ .facts dt{font-size:34px}.facts dd{margin:0}
+}
+.hero .wrap.facts-wrap{display:block}
+
+/* Icon motion: each icon acts out its meaning; its gold diamond leads */
+:root{--spring:cubic-bezier(.34,1.56,.64,1)}
+svg .fg *{transform-box:fill-box;transform-origin:center}
+svg .fg .bars{transform-origin:center bottom}svg .fg .flame{transform-origin:center top}svg .fg .lp{transform-box:view-box;transform-origin:12px 12px}
+svg .x{opacity:0}
+svg .fg .dm{fill:var(--brass)}svg .sh .dm{fill:var(--brass-light)}
+.btn.solid svg .fg .dm,footer svg .fg .dm,.status a svg .fg .dm,.aff svg .fg .dm{fill:var(--brass-light)}
+svg[data-i=arrow-right] .arr,svg[data-i=arrow-up-right] .arr{transition:transform .45s var(--spring)}
+svg[data-i=arrow-right] .dm,svg[data-i=arrow-up-right] .dm{transition:transform .45s var(--spring) .05s}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=arrow-right] .arr{transform:translateX(3px)}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=arrow-right] .dm{transform:translateX(5px) scale(.8)}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=arrow-up-right] .arr{transform:translate(2px,-2px)}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=arrow-up-right] .dm{transform:translate(4px,-4px) scale(.8)}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=learn] .ray{opacity:1;transition:opacity .35s var(--ease)}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=signal] .fg .w1{animation:m-ripple .9s var(--ease) both}
+.in svg[data-i=signal] .fg .w1{animation:m-ripple-in .9s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=signal] .fg .w2{animation:m-ripple .9s var(--ease) .14s both}
+.in svg[data-i=signal] .fg .w2{animation:m-ripple-in .9s var(--ease) calc(var(--d,0s) + .14s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=signal] .fg .dm{animation:m-beat .9s var(--ease) both}
+.in svg[data-i=signal] .fg .dm{animation:m-beat-in .9s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=experiment] .fg .bub{animation:m-bubble 1.3s var(--ease) both}
+.in svg[data-i=experiment] .fg .bub{animation:m-bubble-in 1.3s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=experiment] .fg .dm{animation:m-float 1.3s var(--ease) both}
+.in svg[data-i=experiment] .fg .dm{animation:m-float-in 1.3s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=learn] .fg .ray{animation:m-flash 1.3s var(--ease) both}
+.in svg[data-i=learn] .fg .ray{animation:m-flash-in 1.3s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=learn] .fg .dm{animation:m-glow 1.3s var(--ease) both}
+.in svg[data-i=learn] .fg .dm{animation:m-glow-in 1.3s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=scale] .fg .trend{animation:m-draw .8s var(--ease) both}
+.in svg[data-i=scale] .fg .trend{animation:m-draw-in .8s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=scale] .fg .arr{animation:m-tip .9s var(--spring) both}
+.in svg[data-i=scale] .fg .arr{animation:m-tip-in .9s var(--spring) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=growth] .fg .bars{animation:m-grow .8s var(--spring) both}
+.in svg[data-i=growth] .fg .bars{animation:m-grow-in .8s var(--spring) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=growth] .fg .dm{animation:m-drop .9s var(--spring) both}
+.in svg[data-i=growth] .fg .dm{animation:m-drop-in .9s var(--spring) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=cofounder] .fg .rk{animation:m-launch 1.1s var(--ease) both}
+.in svg[data-i=cofounder] .fg .rk{animation:m-launch-in 1.1s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=cofounder] .fg .flame{animation:m-flicker 1.1s var(--ease) both}
+.in svg[data-i=cofounder] .fg .flame{animation:m-flicker-in 1.1s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=mentor] .fg .p2{animation:m-join .8s var(--spring) both}
+.in svg[data-i=mentor] .fg .p2{animation:m-join-in .8s var(--spring) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=mentor] .fg .dm{animation:m-twinkle .8s var(--spring) .15s both}
+.in svg[data-i=mentor] .fg .dm{animation:m-twinkle-in .8s var(--spring) calc(var(--d,0s) + .15s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=loop] .fg .lp{animation:m-spin 1s var(--spring) both}
+.in svg[data-i=loop] .fg .lp{animation:m-spin-in 1s var(--spring) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=loop] .fg .dm{animation:m-beat 1s var(--ease) both}
+.in svg[data-i=loop] .fg .dm{animation:m-beat-in 1s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=spark] .fg .star{animation:m-shine .8s var(--spring) both}
+.in svg[data-i=spark] .fg .star{animation:m-shine-in .8s var(--spring) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=spark] .fg .dm{animation:m-twinkle .8s var(--spring) .2s both}
+.in svg[data-i=spark] .fg .dm{animation:m-twinkle-in .8s var(--spring) calc(var(--d,0s) + .2s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=calendar] .fg .dm{animation:m-hop 1s var(--ease) both}
+.in svg[data-i=calendar] .fg .dm{animation:m-hop-in 1s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=mail] .fg .flap{animation:m-draw .7s var(--ease) both}
+.in svg[data-i=mail] .fg .flap{animation:m-draw-in .7s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=mail] .fg .dm{animation:m-seal .9s var(--ease) both}
+.in svg[data-i=mail] .fg .dm{animation:m-seal-in .9s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=user] .fg .dm{animation:m-swing .8s var(--ease) both}
+.in svg[data-i=user] .fg .dm{animation:m-swing-in .8s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=links] .fg .l1{animation:m-link1 .7s var(--spring) both}
+.in svg[data-i=links] .fg .l1{animation:m-link1-in .7s var(--spring) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=links] .fg .l2{animation:m-link2 .7s var(--spring) both}
+.in svg[data-i=links] .fg .l2{animation:m-link2-in .7s var(--spring) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=links] .fg .dm{animation:m-seal .7s var(--ease) both}
+.in svg[data-i=links] .fg .dm{animation:m-seal-in .7s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=globe] .fg .mer{animation:m-turn 1.1s var(--ease) both}
+.in svg[data-i=globe] .fg .mer{animation:m-turn-in 1.1s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=briefcase] .fg .hd{animation:m-lift .7s var(--spring) both}
+.in svg[data-i=briefcase] .fg .hd{animation:m-lift-in .7s var(--spring) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=briefcase] .fg .dm{animation:m-seal .7s var(--ease) both}
+.in svg[data-i=briefcase] .fg .dm{animation:m-seal-in .7s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=file] .fg .lines{animation:m-draw .7s var(--ease) both}
+.in svg[data-i=file] .fg .lines{animation:m-draw-in .7s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=file] .fg .dm{animation:m-seal .8s var(--ease) both}
+.in svg[data-i=file] .fg .dm{animation:m-seal-in .8s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=download] .fg .arr{animation:m-fall .7s var(--spring) both}
+.in svg[data-i=download] .fg .arr{animation:m-fall-in .7s var(--spring) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=writing] .fg .pen{animation:m-write .9s var(--ease) both}
+.in svg[data-i=writing] .fg .pen{animation:m-write-in .9s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=writing] .fg .ink{animation:m-draw .9s var(--ease) both}
+.in svg[data-i=writing] .fg .ink{animation:m-draw-in .9s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=writing] .fg .dm{animation:m-seal .9s var(--ease) .3s both}
+.in svg[data-i=writing] .fg .dm{animation:m-seal-in .9s var(--ease) calc(var(--d,0s) + .3s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=question] .fg .dm{animation:m-bounce .8s var(--ease) both}
+.in svg[data-i=question] .fg .dm{animation:m-bounce-in .8s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=menu] .fg .dm{animation:m-slide .6s var(--spring) both}
+.in svg[data-i=menu] .fg .dm{animation:m-slide-in .6s var(--spring) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=linkedin] .fg >:not(.dm){animation:m-draw .8s var(--ease) both}
+.in svg[data-i=linkedin] .fg >:not(.dm){animation:m-draw-in .8s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=instagram] .fg >:not(.dm){animation:m-draw .8s var(--ease) both}
+.in svg[data-i=instagram] .fg >:not(.dm){animation:m-draw-in .8s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=x] .fg >:not(.dm){animation:m-draw .8s var(--ease) both}
+.in svg[data-i=x] .fg >:not(.dm){animation:m-draw-in .8s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=medium] .fg >:not(.dm){animation:m-draw .8s var(--ease) both}
+.in svg[data-i=medium] .fg >:not(.dm){animation:m-draw-in .8s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=quote] .fg >:not(.dm){animation:m-draw .8s var(--ease) both}
+.in svg[data-i=quote] .fg >:not(.dm){animation:m-draw-in .8s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=check] .fg >:not(.dm){animation:m-draw .8s var(--ease) both}
+.in svg[data-i=check] .fg >:not(.dm){animation:m-draw-in .8s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=plus] .fg >:not(.dm){animation:m-draw .8s var(--ease) both}
+.in svg[data-i=plus] .fg >:not(.dm){animation:m-draw-in .8s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=close] .fg >:not(.dm){animation:m-draw .8s var(--ease) both}
+.in svg[data-i=close] .fg >:not(.dm){animation:m-draw-in .8s var(--ease) calc(var(--d,0s) + 0s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=linkedin] .fg .dm{animation:m-seal .8s var(--ease) .25s both}
+.in svg[data-i=linkedin] .fg .dm{animation:m-seal-in .8s var(--ease) calc(var(--d,0s) + .25s) both}
+:is(a,button,.role,.loop article,.post-card,.chip,.status,.card-stage,.icons li):hover svg[data-i=instagram] .fg .dm{animation:m-seal .8s var(--ease) .25s both}
+.in svg[data-i=instagram] .fg .dm{animation:m-seal-in .8s var(--ease) calc(var(--d,0s) + .25s) both}
+@keyframes m-ripple{0%{opacity:0;transform:scale(.55)}55%{opacity:1;transform:scale(1.1)}100%{transform:none}}@keyframes m-ripple-in{0%{opacity:0;transform:scale(.55)}55%{opacity:1;transform:scale(1.1)}100%{transform:none}}
+@keyframes m-beat{0%,100%{transform:none}35%{transform:scale(1.7)}60%{transform:scale(.9)}}@keyframes m-beat-in{0%,100%{transform:none}35%{transform:scale(1.7)}60%{transform:scale(.9)}}
+@keyframes m-bubble{0%{opacity:0;transform:none}25%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}@keyframes m-bubble-in{0%{opacity:0;transform:none}25%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+@keyframes m-float{0%,100%{transform:none}50%{transform:translateY(-3.5px)}}@keyframes m-float-in{0%,100%{transform:none}50%{transform:translateY(-3.5px)}}
+@keyframes m-flash{0%,100%{opacity:0}30%,70%{opacity:1}}@keyframes m-flash-in{0%,100%{opacity:0}30%,70%{opacity:1}}
+@keyframes m-glow{0%,100%{transform:none}40%{transform:scale(1.6);fill:var(--brass-light)}}@keyframes m-glow-in{0%,100%{transform:none}40%{transform:scale(1.6);fill:var(--brass-light)}}
+@keyframes m-draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}@keyframes m-draw-in{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes m-tip{0%{opacity:0;transform:translate(-3px,3px)}60%{opacity:0}100%{opacity:1;transform:none}}@keyframes m-tip-in{0%{opacity:0;transform:translate(-3px,3px)}60%{opacity:0}100%{opacity:1;transform:none}}
+@keyframes m-grow{0%{transform:scaleY(.2)}100%{transform:none}}@keyframes m-grow-in{0%{transform:scaleY(.2)}100%{transform:none}}
+@keyframes m-drop{0%,30%{opacity:0;transform:translateY(-5px)}100%{opacity:1;transform:none}}@keyframes m-drop-in{0%,30%{opacity:0;transform:translateY(-5px)}100%{opacity:1;transform:none}}
+@keyframes m-launch{0%{transform:none}40%{transform:translateY(-6px);opacity:0}41%{transform:translateY(5px);opacity:0}100%{transform:none;opacity:1}}@keyframes m-launch-in{0%{transform:none}40%{transform:translateY(-6px);opacity:0}41%{transform:translateY(5px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes m-flicker{0%,100%{transform:none}25%{transform:scaleY(1.8)}50%{transform:scaleY(.8)}75%{transform:scaleY(1.4)}}@keyframes m-flicker-in{0%,100%{transform:none}25%{transform:scaleY(1.8)}50%{transform:scaleY(.8)}75%{transform:scaleY(1.4)}}
+@keyframes m-join{0%{opacity:0;transform:translateY(3px)}100%{opacity:1;transform:none}}@keyframes m-join-in{0%{opacity:0;transform:translateY(3px)}100%{opacity:1;transform:none}}
+@keyframes m-twinkle{0%{transform:scale(0)}60%{transform:scale(1.6)}100%{transform:none}}@keyframes m-twinkle-in{0%{transform:scale(0)}60%{transform:scale(1.6)}100%{transform:none}}
+@keyframes m-spin{to{transform:rotate(360deg)}}@keyframes m-spin-in{to{transform:rotate(360deg)}}
+@keyframes m-shine{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:none}}@keyframes m-shine-in{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:none}}
+@keyframes m-hop{0%{transform:translate(-7.7px,0)}15%{transform:translate(-7.7px,-2.5px)}30%{transform:translate(-3.7px,0)}45%{transform:translate(-3.7px,-2.5px)}65%,100%{transform:none}}@keyframes m-hop-in{0%{transform:translate(-7.7px,0)}15%{transform:translate(-7.7px,-2.5px)}30%{transform:translate(-3.7px,0)}45%{transform:translate(-3.7px,-2.5px)}65%,100%{transform:none}}
+@keyframes m-seal{0%,40%{transform:scale(0)}75%{transform:scale(1.5)}100%{transform:none}}@keyframes m-seal-in{0%,40%{transform:scale(0)}75%{transform:scale(1.5)}100%{transform:none}}
+@keyframes m-swing{0%,100%{transform:none}30%{transform:translateY(1.6px)}60%{transform:translateY(-.8px)}}@keyframes m-swing-in{0%,100%{transform:none}30%{transform:translateY(1.6px)}60%{transform:translateY(-.8px)}}
+@keyframes m-link1{0%{transform:translate(2px,-2px)}100%{transform:none}}@keyframes m-link1-in{0%{transform:translate(2px,-2px)}100%{transform:none}}
+@keyframes m-link2{0%{transform:translate(-2px,2px)}100%{transform:none}}@keyframes m-link2-in{0%{transform:translate(-2px,2px)}100%{transform:none}}
+@keyframes m-turn{0%,100%{transform:none}50%{transform:scaleX(-1)}}@keyframes m-turn-in{0%,100%{transform:none}50%{transform:scaleX(-1)}}
+@keyframes m-lift{0%,100%{transform:none}40%{transform:translateY(-2px)}}@keyframes m-lift-in{0%,100%{transform:none}40%{transform:translateY(-2px)}}
+@keyframes m-fall{0%{transform:translateY(-4px);opacity:0}100%{transform:none;opacity:1}}@keyframes m-fall-in{0%{transform:translateY(-4px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes m-write{0%,100%{transform:none}25%{transform:translate(-1.5px,.6px)}50%{transform:translate(1.2px,-.4px)}75%{transform:translate(-.8px,.4px)}}@keyframes m-write-in{0%,100%{transform:none}25%{transform:translate(-1.5px,.6px)}50%{transform:translate(1.2px,-.4px)}75%{transform:translate(-.8px,.4px)}}
+@keyframes m-bounce{0%,100%{transform:none}30%{transform:translateY(-2.6px)}55%{transform:translateY(.6px)}}@keyframes m-bounce-in{0%,100%{transform:none}30%{transform:translateY(-2.6px)}55%{transform:translateY(.6px)}}
+@keyframes m-slide{0%{transform:translateX(-4px);opacity:0}100%{transform:none;opacity:1}}@keyframes m-slide-in{0%{transform:translateX(-4px);opacity:0}100%{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){svg .fg *,svg .x{animation:none!important;transition:none!important}}
+
+/* Profiles under the two hero buttons: large, labelled, easy to see */
+.profiles{margin-top:32px;padding-top:24px;border-top:1px solid var(--line);max-width:560px}
+.profiles-label{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.profiles-label::before{content:"";width:6px;height:6px;background:var(--brass);transform:rotate(45deg)}
+.hero-social{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.hero-social a{display:inline-flex;align-items:center;gap:10px;width:auto;height:auto;min-height:48px;padding:0 18px 0 14px;border-radius:999px;font-size:15px;font-weight:500;color:var(--ink);text-decoration:none}
+.hero-social .ico{width:20px;height:20px}
+.hero-social a:hover{border-color:var(--brass);color:var(--ink)}
+@media(max-width:560px){.hero-social{display:grid;grid-template-columns:1fr 1fr}.hero-social li:last-child{grid-column:1/-1}.hero-social a{width:100%;justify-content:center}}
+
+/* Personal theme: diamond labels, alternating grounds, the offset gold frame */
+.sec-head .label{display:flex;align-items:center;gap:12px}
+.sec-head .label::before{content:"";width:7px;height:7px;background:var(--brass);transform:rotate(45deg);box-shadow:2px 2px 0 var(--brass-light)}
+#work,#card{background:var(--card)}
+.sec-head h2{position:relative;padding-bottom:22px}
+.sec-head h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height:1px;background:var(--brass)}
+.post-card.featured,.card-stage{position:relative;isolation:isolate}
+.post-card.featured{overflow:visible}
+.post-card.featured::before,.card-stage::before{content:"";position:absolute;inset:0;transform:translate(14px,14px);border:1px solid var(--brass);opacity:.38;z-index:-1;pointer-events:none}
+.card-stage::before{border-radius:14px}
+.post-card.featured .cover{overflow:hidden}
+.f-sign{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.f-sign .label{margin:0}
+.f-avatar{width:56px;height:56px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 1px var(--brass-light),4px 4px 0 -1px rgba(201,169,106,.45)}
+.f-avatar svg{width:100%;height:100%;display:block}
+@media(max-width:700px){.post-card.featured::before,.card-stage::before{transform:translate(8px,8px)}}
+
+/* Footer profiles: large pills, easy to see on the dark band */
+.f-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.f-links a{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px 0 16px;border:1px solid rgba(201,169,106,.4);border-radius:999px;font-size:16px;font-weight:500;color:var(--on-deep);text-decoration:none;background:rgba(239,233,221,.04);transition:border-color .3s var(--ease),background .3s var(--ease)}
+.f-links a:hover{border-color:var(--brass-light);background:rgba(201,169,106,.1);color:var(--on-deep)}
+.f-links .ico{width:20px;height:20px}
+@media(max-width:560px){.f-links{display:grid;grid-template-columns:1fr 1fr}.f-links li:last-child{grid-column:1/-1}.f-links a{width:100%;justify-content:center}}
+
+/* Kit page */
+.kit-hero{padding-top:96px;padding-bottom:72px}
+.kit-hero h1{font-size:80px;line-height:.98;letter-spacing:-0.03em}
+.kit-hero p.lead{font-size:20px;color:var(--body);max-width:32em;margin:24px 0 0}
+.toc{display:flex;flex-wrap:wrap;gap:10px;margin:40px 0 0;padding:0;list-style:none}
+.toc a{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:14px;color:var(--body)}
+.toc a:hover{border-color:var(--brass);color:var(--ink)}
+.kit h2{font-size:40px;line-height:1.05;margin-bottom:12px}
+.kit .intro{color:var(--body);max-width:36em;margin:0 0 48px}
+h3.sub{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:40px 0 16px}
+.swatches{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:24px 20px}
+.sw{aspect-ratio:4/3;border:1px solid var(--line);border-radius:2px;display:flex;justify-content:space-between;align-items:flex-end;padding:12px 14px;margin-bottom:12px}
+.sw span{font-size:28px;font-stretch:87.5%;font-weight:500;line-height:1}
+.sw small{font-size:11px;letter-spacing:.06em;opacity:.85}
+.swatches b{display:block;font-weight:500}
+.swatches code{display:inline-block;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);margin-right:8px}
+.swatches p{margin:4px 0 0;font-size:13px;color:var(--body);line-height:1.4}
+.type-row{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:baseline;padding:24px 0;border-top:1px solid var(--line)}
+.type-row code{font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+.icons{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.icons li{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.icons a{display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 8px 16px;text-decoration:none;color:var(--ink)}
+.icons a:hover{background:var(--card);color:var(--brass)}
+.icons span{font:11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+.big{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.spec{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:var(--body);margin:0 0 8px;padding:0;list-style:none}
+.spec b{font-weight:500;color:var(--ink)}
+.comp{border:1px solid var(--line);background:var(--card);padding:40px;margin-bottom:24px;position:relative}
+.comp>.tag{position:absolute;top:0;left:0;transform:translateY(-50%);margin-left:24px;background:var(--bg);padding:0 10px;font:11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+.comp.dark{background:var(--deep);color:var(--on-deep);border-color:var(--deep)}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.comp .roles{margin:0}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--body);background:var(--bg)}
+.chip .ico{width:14px;height:14px;stroke:var(--brass)}
+.chip.on{border-color:var(--brass);color:var(--ink)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--brass);display:inline-block}
+.mini-portrait{width:180px}
+.comp .aff{padding:0;background:none}
+.comp .aff ul{grid-template-columns:repeat(4,1fr)}
+.apps{display:flex;gap:28px;flex-wrap:wrap}
+.apps figure{margin:0;text-align:center}
+.apps img{display:block;border-radius:14px;margin:0 auto 10px;box-shadow:0 1px 0 var(--line)}
+.apps figcaption{font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px}
+.shot{margin:0}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);background:var(--card)}
+.shot-linkedin,.shot-x{grid-column:1/-1}
+.shot figcaption{padding-top:14px;display:grid;grid-template-columns:1fr auto;gap:2px 16px}
+.shot figcaption b{font-weight:500}
+.shot figcaption span{font:12px/1.8 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+.shot figcaption p{grid-column:1/-1;margin:0;font-size:14px;color:var(--body)}
+.dl{grid-column:1/-1;display:inline-flex;align-items:center;gap:6px;font-size:14px;margin-top:6px;color:var(--brass);text-decoration:none;justify-self:start}
+.dl .ico{width:15px;height:15px}
+.dl:hover{text-decoration:underline}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.rules div{border-top:1px solid var(--brass);padding-top:16px}
+.rules h3{font-size:20px;margin-bottom:8px}
+.rules ul{margin:0;padding-left:18px;color:var(--body)}
+.back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;color:var(--body)}
+.back .ico{width:16px;height:16px;transform:rotate(180deg)}
+@media(max-width:900px){
+ .swatches{grid-template-columns:repeat(2,1fr)}
+ .gallery{grid-template-columns:repeat(2,1fr)}
+ .comp .aff ul{grid-template-columns:repeat(2,1fr);gap:28px 0}
+ .rules{grid-template-columns:1fr}
+ .type-row{grid-template-columns:1fr;gap:8px}
+}
+@media(max-width:560px){
+ .kit-hero{padding-top:56px;padding-bottom:48px} .kit-hero h1{font-size:52px}
+ .gallery{grid-template-columns:1fr}
+ .comp{padding:28px 20px}
+}
+</style>
+</head>
+<body class="kit">
+<header class="top" id="top">
+ <div class="wrap">
+  <a class="brand" href="https://bvahidian.github.io/">Bahar Ay</a>
+  <a class="back" href="https://bvahidian.github.io/"><svg class="ico" data-i="arrow-right" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path class="arr" d="M6.2 12h12.3M14 7.5l4.5 4.5-4.5 4.5"/><path class="dm" fill="currentColor" stroke="none" d="M4.2 10.7L5.5 12L4.2 13.3L2.9000000000000004 12Z"/></g><g class="fg"><path class="arr" d="M6.2 12h12.3M14 7.5l4.5 4.5-4.5 4.5"/><path class="dm" fill="currentColor" stroke="none" d="M4.2 10.7L5.5 12L4.2 13.3L2.9000000000000004 12Z"/></g></svg>Live site</a>
+ </div>
+</header>
+<main>
+<div class="wrap kit-hero">
+ <p class="label">Brand kit</p>
+ <h1 >Quiet, warm,<br>precise.</h1>
+ <p class="lead">Everything that makes Bahar Ay's site and social channels look like one person: colours, type, 30 line icons, the UI components and ready-to-post social images.</p>
+ <ul class="toc"><li><a href="#colour">Colour</a></li><li><a href="#type">Type</a></li><li><a href="#icons">Icons</a></li><li><a href="#components">Components</a></li><li><a href="#social">Social media</a></li><li><a href="#rules">Rules</a></li></ul>
+</div>
+
+<section id="colour"><div class="wrap">
+ <p class="label">Colour</p><h2>Linen, ink and one brass accent</h2>
+ <p class="intro">Warm neutrals do the work; brass is used once per view. The number on each swatch is its text contrast, all at least 4.5:1.</p>
+ <ul class="swatches"><li><div class="sw" style="background:var(--bg);color:var(--ink)"><span>Aa</span><small>15.7:1</small></div><b>Linen</b><code>#f7f4ee</code><code>--bg</code><p>Page ground</p></li><li><div class="sw" style="background:var(--card);color:var(--ink)"><span>Aa</span><small>16.4:1</small></div><b>Paper</b><code>#fbf9f5</code><code>--card</code><p>Cards and raised surfaces</p></li><li><div class="sw" style="background:var(--line);color:var(--ink)"><span>Aa</span><small>12.7:1</small></div><b>Hairline</b><code>#e4ddd0</code><code>--line</code><p>Rules, borders, dividers</p></li><li><div class="sw" style="background:var(--ink);color:var(--bg)"><span>Aa</span><small>15.7:1</small></div><b>Ink</b><code>#1c1b19</code><code>--ink</code><p>Headings, primary button</p></li><li><div class="sw" style="background:var(--body);color:var(--bg)"><span>Aa</span><small>8.6:1</small></div><b>Umber</b><code>#4a453f</code><code>--body</code><p>Body text</p></li><li><div class="sw" style="background:var(--muted);color:var(--bg)"><span>Aa</span><small>5.1:1</small></div><b>Stone</b><code>#6e675d</code><code>--muted</code><p>Captions, meta text</p></li><li><div class="sw" style="background:var(--brass);color:var(--bg)"><span>Aa</span><small>4.8:1</small></div><b>Brass</b><code>#86672f</code><code>--brass</code><p>The one accent on light</p></li><li><div class="sw" style="background:var(--brass-light);color:var(--deep)"><span>Aa</span><small>7.7:1</small></div><b>Champagne</b><code>#c9a96a</code><code>--brass-light</code><p>The one accent on dark</p></li><li><div class="sw" style="background:var(--on-deep);color:var(--deep)"><span>Aa</span><small>14.2:1</small></div><b>Ivory</b><code>#efe9dd</code><code>--on-deep</code><p>Text on dark bands</p></li><li><div class="sw" style="background:var(--muted-deep);color:var(--deep)"><span>Aa</span><small>7.5:1</small></div><b>Taupe</b><code>#b3aa9b</code><code>--muted-deep</code><p>Quiet text on dark</p></li></ul>
+</div></section>
+
+<section id="type"><div class="wrap">
+ <p class="label">Type</p><h2>Baachee Grotesk, one family</h2>
+ <p class="intro">Headings use the narrow width (87.5%) at weight 500 with tight spacing; text uses the normal width at 400. Labels are small capitals with wide spacing.</p>
+ <div class="type-row"><code>Display · 96 / 500 · 87.5%</code><span style="font-size:clamp(48px,8vw,96px);font-stretch:87.5%;font-weight:500;letter-spacing:-0.03em;line-height:.96">Bahar Ay</span></div>
+ <div class="type-row"><code>Heading · 40 / 500</code><span style="font-size:40px;font-stretch:87.5%;font-weight:500;letter-spacing:-0.02em;line-height:1.05">AI drafts. A person decides.</span></div>
+ <div class="type-row"><code>Title · 24 / 500</code><span style="font-size:24px;font-stretch:87.5%;font-weight:500">Why the AI-native agency matters</span></div>
+ <div class="type-row"><code>Lead · 20 / 400</code><span style="font-size:20px;color:var(--body)">I help consumer brands grow with AI. Ten years and more in growth and product, now building an AI-native agency and mentoring the founders who come next.</span></div>
+ <div class="type-row"><code>Body · 16 / 400</code><span style="color:var(--body)">Many small tests, shipped fast, instead of one big bet. People judge what worked and why.</span></div>
+ <div class="type-row"><code>Label · 12 / 500 · caps</code><span class="label" style="margin:0">AI-native growth</span></div>
+</div></section>
+
+<section id="icons"><div class="wrap">
+ <p class="label">Icons</p><h2>30 line icons</h2>
+ <ul class="spec"><li><b>Grid</b> 24 × 24</li><li><b>Stroke</b> 1.5, round ends</li><li><b>Shadow</b> champagne echo, 1px down-right</li><li><b>Colour</b> currentColor</li><li><b>Files</b> icons/line/*.svg</li></ul>
+ <p class="intro">Click an icon to download its SVG. The site reads these same files, so a change here changes the site.</p>
+ <h3 class="sub">Profiles</h3><ul class="icons"><li><a href="../icons/line/linkedin.svg" download title="Download linkedin.svg"><svg class="big" data-i="linkedin" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M8 11v5.5M11.5 16.5V11M11.5 13.6c0-1.7 1.1-2.6 2.5-2.6s2.5.9 2.5 2.6v2.9"/><path class="dm" fill="currentColor" stroke="none" d="M8 6.8L9.2 8L8 9.2L6.8 8Z"/></g><g class="fg"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M8 11v5.5M11.5 16.5V11M11.5 13.6c0-1.7 1.1-2.6 2.5-2.6s2.5.9 2.5 2.6v2.9"/><path class="dm" fill="currentColor" stroke="none" d="M8 6.8L9.2 8L8 9.2L6.8 8Z"/></g></svg><span>linkedin</span></a></li><li><a href="../icons/line/x.svg" download title="Download x.svg"><svg class="big" data-i="x" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path d="M4.5 4.5h3.8l11.2 15h-3.8z"/><path d="M19.3 4.5l-6.2 6.7M10.8 13.6l-6.2 5.9"/></g><g class="fg"><path d="M4.5 4.5h3.8l11.2 15h-3.8z"/><path d="M19.3 4.5l-6.2 6.7M10.8 13.6l-6.2 5.9"/></g></svg><span>x</span></a></li><li><a href="../icons/line/instagram.svg" download title="Download instagram.svg"><svg class="big" data-i="instagram" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><rect x="3.5" y="3.5" width="17" height="17" rx="5.5"/><circle cx="12" cy="12" r="3.8"/><path class="dm" fill="currentColor" stroke="none" d="M16.9 6.0L18.0 7.1L16.9 8.2L15.799999999999999 7.1Z"/></g><g class="fg"><rect x="3.5" y="3.5" width="17" height="17" rx="5.5"/><circle cx="12" cy="12" r="3.8"/><path class="dm" fill="currentColor" stroke="none" d="M16.9 6.0L18.0 7.1L16.9 8.2L15.799999999999999 7.1Z"/></g></svg><span>instagram</span></a></li><li><a href="../icons/line/medium.svg" download title="Download medium.svg"><svg class="big" data-i="medium" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><circle cx="7.6" cy="12" r="4.6"/><ellipse cx="15.6" cy="12" rx="2.1" ry="4.6"/><path d="M20.4 7.6v8.8"/></g><g class="fg"><circle cx="7.6" cy="12" r="4.6"/><ellipse cx="15.6" cy="12" rx="2.1" ry="4.6"/><path d="M20.4 7.6v8.8"/></g></svg><span>medium</span></a></li><li><a href="../icons/line/links.svg" download title="Download links.svg"><svg class="big" data-i="links" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path class="l1" d="M10.4 7.6l1.7-1.7a4 4 0 0 1 5.7 5.7l-1.7 1.7"/><path class="l2" d="M13.6 16.4l-1.7 1.7a4 4 0 0 1-5.7-5.7l1.7-1.7"/><path class="dm" fill="currentColor" stroke="none" d="M12 10.4L13.6 12L12 13.6L10.4 12Z"/></g><g class="fg"><path class="l1" d="M10.4 7.6l1.7-1.7a4 4 0 0 1 5.7 5.7l-1.7 1.7"/><path class="l2" d="M13.6 16.4l-1.7 1.7a4 4 0 0 1-5.7-5.7l1.7-1.7"/><path class="dm" fill="currentColor" stroke="none" d="M12 10.4L13.6 12L12 13.6L10.4 12Z"/></g></svg><span>links</span></a></li><li><a href="../icons/line/globe.svg" download title="Download globe.svg"><svg class="big" data-i="globe" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><circle cx="12" cy="12" r="8.5"/><ellipse class="mer" cx="12" cy="12" rx="3.6" ry="8.5"/><path d="M3.5 12h5.2M15.3 12h5.2"/><path class="dm" fill="currentColor" stroke="none" d="M12 10.5L13.5 12L12 13.5L10.5 12Z"/></g><g class="fg"><circle cx="12" cy="12" r="8.5"/><ellipse class="mer" cx="12" cy="12" rx="3.6" ry="8.5"/><path d="M3.5 12h5.2M15.3 12h5.2"/><path class="dm" fill="currentColor" stroke="none" d="M12 10.5L13.5 12L12 13.5L10.5 12Z"/></g></svg><span>globe</span></a></li><li><a href="../icons/line/mail.svg" download title="Download mail.svg"><svg class="big" data-i="mail" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path class="flap" d="M4 7.2l8 6 8-6"/><path class="dm" fill="currentColor" stroke="none" d="M12 12.2L13.4 13.6L12 15.0L10.6 13.6Z"/></g><g class="fg"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path class="flap" d="M4 7.2l8 6 8-6"/><path class="dm" fill="currentColor" stroke="none" d="M12 12.2L13.4 13.6L12 15.0L10.6 13.6Z"/></g></svg><span>mail</span></a></li></ul><h3 class="sub">Roles</h3><ul class="icons"><li><a href="../icons/line/cofounder.svg" download title="Download cofounder.svg"><svg class="big" data-i="cofounder" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><g class="rk"><path d="M12 2.8c3 2 4.5 5.4 4.5 9.2v4.3h-9V12c0-3.8 1.5-7.2 4.5-9.2z"/><path d="M7.5 13.2L5 15.8v3l2.5-1.4M16.5 13.2l2.5 2.6v3l-2.5-1.4"/><path class="dm" fill="currentColor" stroke="none" d="M12 8.100000000000001L13.7 9.8L12 11.5L10.3 9.8Z"/></g><path class="flame" d="M10.4 19.2c0 1 .7 1.9 1.6 2.4.9-.5 1.6-1.4 1.6-2.4"/></g><g class="fg"><g class="rk"><path d="M12 2.8c3 2 4.5 5.4 4.5 9.2v4.3h-9V12c0-3.8 1.5-7.2 4.5-9.2z"/><path d="M7.5 13.2L5 15.8v3l2.5-1.4M16.5 13.2l2.5 2.6v3l-2.5-1.4"/><path class="dm" fill="currentColor" stroke="none" d="M12 8.100000000000001L13.7 9.8L12 11.5L10.3 9.8Z"/></g><path class="flame" d="M10.4 19.2c0 1 .7 1.9 1.6 2.4.9-.5 1.6-1.4 1.6-2.4"/></g></svg><span>cofounder</span></a></li><li><a href="../icons/line/mentor.svg" download title="Download mentor.svg"><svg class="big" data-i="mentor" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.8c.6-3.3 2.8-5.3 5.5-5.3s4.9 2 5.5 5.3"/><g class="p2"><circle cx="16.6" cy="9.6" r="2.4"/><path d="M15.6 14.4c2.6.1 4.4 2 5 4.9"/></g><path class="dm" fill="currentColor" stroke="none" d="M13.4 2.4000000000000004L14.6 3.6L13.4 4.8L12.200000000000001 3.6Z"/></g><g class="fg"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.8c.6-3.3 2.8-5.3 5.5-5.3s4.9 2 5.5 5.3"/><g class="p2"><circle cx="16.6" cy="9.6" r="2.4"/><path d="M15.6 14.4c2.6.1 4.4 2 5 4.9"/></g><path class="dm" fill="currentColor" stroke="none" d="M13.4 2.4000000000000004L14.6 3.6L13.4 4.8L12.200000000000001 3.6Z"/></g></svg><span>mentor</span></a></li><li><a href="../icons/line/growth.svg" download title="Download growth.svg"><svg class="big" data-i="growth" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path d="M4 20h16"/><path class="bars" d="M7.5 17v-3M12 17v-6M16.5 17V8"/><path class="dm" fill="currentColor" stroke="none" d="M16.5 3.8000000000000003L17.9 5.2L16.5 6.6L15.1 5.2Z"/></g><g class="fg"><path d="M4 20h16"/><path class="bars" d="M7.5 17v-3M12 17v-6M16.5 17V8"/><path class="dm" fill="currentColor" stroke="none" d="M16.5 3.8000000000000003L17.9 5.2L16.5 6.6L15.1 5.2Z"/></g></svg><span>growth</span></a></li><li><a href="../icons/line/briefcase.svg" download title="Download briefcase.svg"><svg class="big" data-i="briefcase" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><rect x="3.5" y="7.5" width="17" height="12" rx="2.6"/><path class="hd" d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5"/><path d="M3.5 12.5h6.8M13.7 12.5h6.8"/><path class="dm" fill="currentColor" stroke="none" d="M12 11.0L13.5 12.5L12 14.0L10.5 12.5Z"/></g><g class="fg"><rect x="3.5" y="7.5" width="17" height="12" rx="2.6"/><path class="hd" d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5"/><path d="M3.5 12.5h6.8M13.7 12.5h6.8"/><path class="dm" fill="currentColor" stroke="none" d="M12 11.0L13.5 12.5L12 14.0L10.5 12.5Z"/></g></svg><span>briefcase</span></a></li><li><a href="../icons/line/user.svg" download title="Download user.svg"><svg class="big" data-i="user" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><circle cx="12" cy="8.3" r="3.8"/><path d="M4.5 20.5c.9-3.9 4-6.3 7.5-6.3s6.6 2.4 7.5 6.3"/><path class="dm" fill="currentColor" stroke="none" d="M12 16.3L13.3 17.6L12 18.900000000000002L10.7 17.6Z"/></g><g class="fg"><circle cx="12" cy="8.3" r="3.8"/><path d="M4.5 20.5c.9-3.9 4-6.3 7.5-6.3s6.6 2.4 7.5 6.3"/><path class="dm" fill="currentColor" stroke="none" d="M12 16.3L13.3 17.6L12 18.900000000000002L10.7 17.6Z"/></g></svg><span>user</span></a></li></ul><h3 class="sub">AI-native growth loop</h3><ul class="icons"><li><a href="../icons/line/signal.svg" download title="Download signal.svg"><svg class="big" data-i="signal" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path class="w1" d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8M15.4 8.6a4.8 4.8 0 0 1 0 6.8"/><path class="w2" d="M5.8 5.8a8.8 8.8 0 0 0 0 12.4M18.2 5.8a8.8 8.8 0 0 1 0 12.4"/><path class="dm" fill="currentColor" stroke="none" d="M12 10.2L13.8 12L12 13.8L10.2 12Z"/></g><g class="fg"><path class="w1" d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8M15.4 8.6a4.8 4.8 0 0 1 0 6.8"/><path class="w2" d="M5.8 5.8a8.8 8.8 0 0 0 0 12.4M18.2 5.8a8.8 8.8 0 0 1 0 12.4"/><path class="dm" fill="currentColor" stroke="none" d="M12 10.2L13.8 12L12 13.8L10.2 12Z"/></g></svg><span>signal</span></a></li><li><a href="../icons/line/experiment.svg" download title="Download experiment.svg"><svg class="big" data-i="experiment" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path d="M9.4 3.5h5.2M10.5 3.5v5.3L5.2 17.6a2 2 0 0 0 1.7 2.9h10.2a2 2 0 0 0 1.7-2.9l-5.3-8.8V3.5"/><path class="liq" d="M7.7 14h8.6"/><path class="dm" fill="currentColor" stroke="none" d="M13.4 15.9L14.5 17L13.4 18.1L12.3 17Z"/></g><g class="fg"><path d="M9.4 3.5h5.2M10.5 3.5v5.3L5.2 17.6a2 2 0 0 0 1.7 2.9h10.2a2 2 0 0 0 1.7-2.9l-5.3-8.8V3.5"/><path class="liq" d="M7.7 14h8.6"/><path class="dm" fill="currentColor" stroke="none" d="M13.4 15.9L14.5 17L13.4 18.1L12.3 17Z"/><circle class="x bub" cx="10.6" cy="16.6" r=".8" style="animation-delay:.15s"/><circle class="x bub" cx="12.2" cy="15.6" r=".55" style="animation-delay:.35s"/></g></svg><span>experiment</span></a></li><li><a href="../icons/line/learn.svg" download title="Download learn.svg"><svg class="big" data-i="learn" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path d="M9.6 17.6h4.8M10.6 20.5h2.8"/><path d="M12 3.5a5.8 5.8 0 0 0-3.4 10.5c.6.5.9 1.1.9 1.8v1.8h5v-1.8c0-.7.3-1.3.9-1.8A5.8 5.8 0 0 0 12 3.5z"/><path class="dm" fill="currentColor" stroke="none" d="M12 8.0L13.6 9.6L12 11.2L10.4 9.6Z"/></g><g class="fg"><path d="M9.6 17.6h4.8M10.6 20.5h2.8"/><path d="M12 3.5a5.8 5.8 0 0 0-3.4 10.5c.6.5.9 1.1.9 1.8v1.8h5v-1.8c0-.7.3-1.3.9-1.8A5.8 5.8 0 0 0 12 3.5z"/><path class="dm" fill="currentColor" stroke="none" d="M12 8.0L13.6 9.6L12 11.2L10.4 9.6Z"/><path class="x ray" d="M12 .8v1.2M4.6 3.8l.9.9M19.4 3.8l-.9.9M2.2 10.2h1.2M20.6 10.2h1.2"/></g></svg><span>learn</span></a></li><li><a href="../icons/line/scale.svg" download title="Download scale.svg"><svg class="big" data-i="scale" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path class="trend" d="M5 17.5l4.2-4.2 3.4 3.4 6.9-6.9"/><path class="arr" d="M15.2 9.8h4.3v4.3"/><path class="dm" fill="currentColor" stroke="none" d="M3.6 17.599999999999998L4.9 18.9L3.6 20.2L2.3 18.9Z"/></g><g class="fg"><path class="trend" d="M5 17.5l4.2-4.2 3.4 3.4 6.9-6.9"/><path class="arr" d="M15.2 9.8h4.3v4.3"/><path class="dm" fill="currentColor" stroke="none" d="M3.6 17.599999999999998L4.9 18.9L3.6 20.2L2.3 18.9Z"/></g></svg><span>scale</span></a></li><li><a href="../icons/line/loop.svg" download title="Download loop.svg"><svg class="big" data-i="loop" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><g class="lp"><path d="M19.5 12a7.5 7.5 0 0 1-13.4 4.6M4.5 12A7.5 7.5 0 0 1 17.9 7.4"/><path d="M18.4 3.8v3.8h-3.8M5.6 20.2v-3.8h3.8"/></g><path class="dm" fill="currentColor" stroke="none" d="M12 10.5L13.5 12L12 13.5L10.5 12Z"/></g><g class="fg"><g class="lp"><path d="M19.5 12a7.5 7.5 0 0 1-13.4 4.6M4.5 12A7.5 7.5 0 0 1 17.9 7.4"/><path d="M18.4 3.8v3.8h-3.8M5.6 20.2v-3.8h3.8"/></g><path class="dm" fill="currentColor" stroke="none" d="M12 10.5L13.5 12L12 13.5L10.5 12Z"/></g></svg><span>loop</span></a></li><li><a href="../icons/line/spark.svg" download title="Download spark.svg"><svg class="big" data-i="spark" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path class="star" d="M11 3.5c.5 4.3 2.7 6.5 7 7-4.3.5-6.5 2.7-7 7-.5-4.3-2.7-6.5-7-7 4.3-.5 6.5-2.7 7-7z"/><path class="dm" fill="currentColor" stroke="none" d="M18.6 16.6L20.0 18L18.6 19.4L17.200000000000003 18Z"/></g><g class="fg"><path class="star" d="M11 3.5c.5 4.3 2.7 6.5 7 7-4.3.5-6.5 2.7-7 7-.5-4.3-2.7-6.5-7-7 4.3-.5 6.5-2.7 7-7z"/><path class="dm" fill="currentColor" stroke="none" d="M18.6 16.6L20.0 18L18.6 19.4L17.200000000000003 18Z"/></g></svg><span>spark</span></a></li></ul><h3 class="sub">Actions</h3><ul class="icons"><li><a href="../icons/line/calendar.svg" download title="Download calendar.svg"><svg class="big" data-i="calendar" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><rect x="3.5" y="5" width="17" height="15" rx="2.8"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path class="days" d="M7.5 14.5h.01M11 14.5h.01"/><path class="dm" fill="currentColor" stroke="none" d="M15.2 12.9L16.8 14.5L15.2 16.1L13.6 14.5Z"/></g><g class="fg"><rect x="3.5" y="5" width="17" height="15" rx="2.8"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path class="days" d="M7.5 14.5h.01M11 14.5h.01"/><path class="dm" fill="currentColor" stroke="none" d="M15.2 12.9L16.8 14.5L15.2 16.1L13.6 14.5Z"/></g></svg><span>calendar</span></a></li><li><a href="../icons/line/file.svg" download title="Download file.svg"><svg class="big" data-i="file" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path d="M14 3.5H7.6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h8.8a2 2 0 0 0 2-2V8z"/><path class="fold" d="M14 3.5V8h4.4"/><path class="lines" d="M9 12.5h6M9 16h3.4"/><path class="dm" fill="currentColor" stroke="none" d="M15.2 14.9L16.3 16L15.2 17.1L14.1 16Z"/></g><g class="fg"><path d="M14 3.5H7.6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h8.8a2 2 0 0 0 2-2V8z"/><path class="fold" d="M14 3.5V8h4.4"/><path class="lines" d="M9 12.5h6M9 16h3.4"/><path class="dm" fill="currentColor" stroke="none" d="M15.2 14.9L16.3 16L15.2 17.1L14.1 16Z"/></g></svg><span>file</span></a></li><li><a href="../icons/line/download.svg" download title="Download download.svg"><svg class="big" data-i="download" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path class="arr" d="M12 4v10M7.5 9.8l4.5 4.5 4.5-4.5"/><path d="M5 16.5v1.8a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></g><g class="fg"><path class="arr" d="M12 4v10M7.5 9.8l4.5 4.5 4.5-4.5"/><path d="M5 16.5v1.8a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></g></svg><span>download</span></a></li><li><a href="../icons/line/writing.svg" download title="Download writing.svg"><svg class="big" data-i="writing" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><g class="pen"><path d="M14.3 5.7l4 4M5 18.5l.9-4.1L15.7 4.6a2 2 0 0 1 2.8 0l.9.9a2 2 0 0 1 0 2.8L9.6 18.1z"/></g><path class="ink" d="M12.6 20.5h4.6"/><path class="dm" fill="currentColor" stroke="none" d="M19.4 19.4L20.5 20.5L19.4 21.6L18.299999999999997 20.5Z"/></g><g class="fg"><g class="pen"><path d="M14.3 5.7l4 4M5 18.5l.9-4.1L15.7 4.6a2 2 0 0 1 2.8 0l.9.9a2 2 0 0 1 0 2.8L9.6 18.1z"/></g><path class="ink" d="M12.6 20.5h4.6"/><path class="dm" fill="currentColor" stroke="none" d="M19.4 19.4L20.5 20.5L19.4 21.6L18.299999999999997 20.5Z"/></g></svg><span>writing</span></a></li><li><a href="../icons/line/quote.svg" download title="Download quote.svg"><svg class="big" data-i="quote" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path d="M5.5 11h4v5h-4zM5.5 11c0-2.6 1.1-4.1 3.2-4.6M14 11h4v5h-4zM14 11c0-2.6 1.1-4.1 3.2-4.6"/></g><g class="fg"><path d="M5.5 11h4v5h-4zM5.5 11c0-2.6 1.1-4.1 3.2-4.6M14 11h4v5h-4zM14 11c0-2.6 1.1-4.1 3.2-4.6"/></g></svg><span>quote</span></a></li><li><a href="../icons/line/question.svg" download title="Download question.svg"><svg class="big" data-i="question" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .9-1 1.6v.5"/><path class="dm" fill="currentColor" stroke="none" d="M12 15.500000000000002L13.1 16.6L12 17.700000000000003L10.9 16.6Z"/></g><g class="fg"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .9-1 1.6v.5"/><path class="dm" fill="currentColor" stroke="none" d="M12 15.500000000000002L13.1 16.6L12 17.700000000000003L10.9 16.6Z"/></g></svg><span>question</span></a></li></ul><h3 class="sub">Interface</h3><ul class="icons"><li><a href="../icons/line/arrow-right.svg" download title="Download arrow-right.svg"><svg class="big" data-i="arrow-right" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path class="arr" d="M6.2 12h12.3M14 7.5l4.5 4.5-4.5 4.5"/><path class="dm" fill="currentColor" stroke="none" d="M4.2 10.7L5.5 12L4.2 13.3L2.9000000000000004 12Z"/></g><g class="fg"><path class="arr" d="M6.2 12h12.3M14 7.5l4.5 4.5-4.5 4.5"/><path class="dm" fill="currentColor" stroke="none" d="M4.2 10.7L5.5 12L4.2 13.3L2.9000000000000004 12Z"/></g></svg><span>arrow-right</span></a></li><li><a href="../icons/line/arrow-up-right.svg" download title="Download arrow-up-right.svg"><svg class="big" data-i="arrow-up-right" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path class="arr" d="M8.4 15.6l8.6-8.6M9.6 7h7.4v7.4"/><path class="dm" fill="currentColor" stroke="none" d="M6.6 16.099999999999998L7.8999999999999995 17.4L6.6 18.7L5.3 17.4Z"/></g><g class="fg"><path class="arr" d="M8.4 15.6l8.6-8.6M9.6 7h7.4v7.4"/><path class="dm" fill="currentColor" stroke="none" d="M6.6 16.099999999999998L7.8999999999999995 17.4L6.6 18.7L5.3 17.4Z"/></g></svg><span>arrow-up-right</span></a></li><li><a href="../icons/line/menu.svg" download title="Download menu.svg"><svg class="big" data-i="menu" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path d="M4 7h16M4 12h16M4 17h11"/><path class="dm" fill="currentColor" stroke="none" d="M18.6 15.8L19.8 17L18.6 18.2L17.400000000000002 17Z"/></g><g class="fg"><path d="M4 7h16M4 12h16M4 17h11"/><path class="dm" fill="currentColor" stroke="none" d="M18.6 15.8L19.8 17L18.6 18.2L17.400000000000002 17Z"/></g></svg><span>menu</span></a></li><li><a href="../icons/line/close.svg" download title="Download close.svg"><svg class="big" data-i="close" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path d="M6 6l12 12M18 6L6 18"/></g><g class="fg"><path d="M6 6l12 12M18 6L6 18"/></g></svg><span>close</span></a></li><li><a href="../icons/line/plus.svg" download title="Download plus.svg"><svg class="big" data-i="plus" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path d="M12 5v14M5 12h14"/></g><g class="fg"><path d="M12 5v14M5 12h14"/></g></svg><span>plus</span></a></li><li><a href="../icons/line/check.svg" download title="Download check.svg"><svg class="big" data-i="check" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path d="M5 12.5l4.5 4.5L19 7"/></g><g class="fg"><path d="M5 12.5l4.5 4.5L19 7"/></g></svg><span>check</span></a></li></ul>
+ <h3 class="sub">Logo · BA with two gold shadow steps</h3>
+ <div class="apps" style="gap:20px">
+  <a href="../icons/logo/mark.svg" download style="background:var(--card);border:1px solid var(--line);padding:28px 36px"><img src="../icons/logo/mark.svg" alt="BA mark" style="height:72px;width:auto;box-shadow:none;border-radius:0;margin:0"></a>
+  <a href="../icons/logo/mark-on-dark.svg" download style="background:var(--deep);padding:28px 36px"><img src="../icons/logo/mark-on-dark.svg" alt="BA mark on dark" style="height:72px;width:auto;box-shadow:none;border-radius:0;margin:0"></a>
+  <a href="../icons/logo/lockup.svg" download style="background:var(--card);border:1px solid var(--line);padding:28px 36px;display:grid;place-items:center"><img src="../icons/logo/lockup.svg" alt="Bahar Ay lockup" style="height:48px;width:auto;box-shadow:none;border-radius:0;margin:0"></a>
+  <a href="../icons/logo/lockup-on-dark.svg" download style="background:var(--deep);padding:28px 36px;display:grid;place-items:center"><img src="../icons/logo/lockup-on-dark.svg" alt="Bahar Ay lockup on dark" style="height:48px;width:auto;box-shadow:none;border-radius:0;margin:0"></a>
+ </div>
+ <h3 class="sub">App and browser icons · Bahar, with the pearl earring and Baachee's orange dot</h3>
+ <div class="apps"><figure><img src="../icons/favicon.svg" alt="" width="64" height="64"><figcaption>favicon.svg</figcaption></figure><figure><img src="../icons/apple-touch-icon.png" alt="" width="64" height="64"><figcaption>Apple touch 180</figcaption></figure><figure><img src="../icons/icon-192.png" alt="" width="64" height="64"><figcaption>App 192</figcaption></figure><figure><img src="../icons/icon-maskable-512.png" alt="" width="64" height="64"><figcaption>Maskable 512</figcaption></figure></div>
+</div></section>
+
+<section id="components"><div class="wrap">
+ <p class="label">Components</p><h2>The pieces the site is built from</h2>
+ <p class="intro">Live examples, using the site's own styles.</p>
+
+ <div class="comp"><span class="tag">Buttons</span>
+  <div class="row"><a class="btn solid" href="#components"><svg class="ico" data-i="calendar" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><rect x="3.5" y="5" width="17" height="15" rx="2.8"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path class="days" d="M7.5 14.5h.01M11 14.5h.01"/><path class="dm" fill="currentColor" stroke="none" d="M15.2 12.9L16.8 14.5L15.2 16.1L13.6 14.5Z"/></g><g class="fg"><rect x="3.5" y="5" width="17" height="15" rx="2.8"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path class="days" d="M7.5 14.5h.01M11 14.5h.01"/><path class="dm" fill="currentColor" stroke="none" d="M15.2 12.9L16.8 14.5L15.2 16.1L13.6 14.5Z"/></g></svg>Book a call<svg class="ico" data-i="arrow-right" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path class="arr" d="M6.2 12h12.3M14 7.5l4.5 4.5-4.5 4.5"/><path class="dm" fill="currentColor" stroke="none" d="M4.2 10.7L5.5 12L4.2 13.3L2.9000000000000004 12Z"/></g><g class="fg"><path class="arr" d="M6.2 12h12.3M14 7.5l4.5 4.5-4.5 4.5"/><path class="dm" fill="currentColor" stroke="none" d="M4.2 10.7L5.5 12L4.2 13.3L2.9000000000000004 12Z"/></g></svg></a><a class="btn ghost" href="#components"><svg class="ico" data-i="file" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path d="M14 3.5H7.6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h8.8a2 2 0 0 0 2-2V8z"/><path class="fold" d="M14 3.5V8h4.4"/><path class="lines" d="M9 12.5h6M9 16h3.4"/><path class="dm" fill="currentColor" stroke="none" d="M15.2 14.9L16.3 16L15.2 17.1L14.1 16Z"/></g><g class="fg"><path d="M14 3.5H7.6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h8.8a2 2 0 0 0 2-2V8z"/><path class="fold" d="M14 3.5V8h4.4"/><path class="lines" d="M9 12.5h6M9 16h3.4"/><path class="dm" fill="currentColor" stroke="none" d="M15.2 14.9L16.3 16L15.2 17.1L14.1 16Z"/></g></svg>View CV</a><a class="btn ghost" href="#components" aria-disabled="true"><svg class="ico" data-i="download" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path class="arr" d="M12 4v10M7.5 9.8l4.5 4.5 4.5-4.5"/><path d="M5 16.5v1.8a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></g><g class="fg"><path class="arr" d="M12 4v10M7.5 9.8l4.5 4.5 4.5-4.5"/><path d="M5 16.5v1.8a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></g></svg>Download PDF</a></div>
+ </div>
+ <div class="comp dark"><span class="tag">Buttons on dark</span>
+  <div class="row"><a class="btn light" href="#components"><svg class="ico" data-i="calendar" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><rect x="3.5" y="5" width="17" height="15" rx="2.8"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path class="days" d="M7.5 14.5h.01M11 14.5h.01"/><path class="dm" fill="currentColor" stroke="none" d="M15.2 12.9L16.8 14.5L15.2 16.1L13.6 14.5Z"/></g><g class="fg"><rect x="3.5" y="5" width="17" height="15" rx="2.8"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path class="days" d="M7.5 14.5h.01M11 14.5h.01"/><path class="dm" fill="currentColor" stroke="none" d="M15.2 12.9L16.8 14.5L15.2 16.1L13.6 14.5Z"/></g></svg>Book a call</a><a class="btn ghost-light" href="#components"><svg class="ico" data-i="linkedin" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M8 11v5.5M11.5 16.5V11M11.5 13.6c0-1.7 1.1-2.6 2.5-2.6s2.5.9 2.5 2.6v2.9"/><path class="dm" fill="currentColor" stroke="none" d="M8 6.8L9.2 8L8 9.2L6.8 8Z"/></g><g class="fg"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M8 11v5.5M11.5 16.5V11M11.5 13.6c0-1.7 1.1-2.6 2.5-2.6s2.5.9 2.5 2.6v2.9"/><path class="dm" fill="currentColor" stroke="none" d="M8 6.8L9.2 8L8 9.2L6.8 8Z"/></g></svg>LinkedIn</a></div>
+ </div>
+ <div class="comp"><span class="tag">Label, roles, chips</span>
+  <p class="label hero-label" style="display:flex;align-items:center;gap:14px"><span style="width:40px;height:1px;background:var(--brass)"></span>AI-native growth</p>
+  <div class="hero" style="padding:0;background:none;overflow:visible"><p class="roles"><b>Co-Founder &amp; CEO, Baachee.ai</b><span aria-hidden="true">·</span><b>Mentor, SaaS Bridge</b></p></div>
+  <div class="row" style="margin-top:24px"><span class="chip on"><svg class="ico" data-i="signal" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path class="w1" d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8M15.4 8.6a4.8 4.8 0 0 1 0 6.8"/><path class="w2" d="M5.8 5.8a8.8 8.8 0 0 0 0 12.4M18.2 5.8a8.8 8.8 0 0 1 0 12.4"/><path class="dm" fill="currentColor" stroke="none" d="M12 10.2L13.8 12L12 13.8L10.2 12Z"/></g><g class="fg"><path class="w1" d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8M15.4 8.6a4.8 4.8 0 0 1 0 6.8"/><path class="w2" d="M5.8 5.8a8.8 8.8 0 0 0 0 12.4M18.2 5.8a8.8 8.8 0 0 1 0 12.4"/><path class="dm" fill="currentColor" stroke="none" d="M12 10.2L13.8 12L12 13.8L10.2 12Z"/></g></svg>Signal</span><span class="chip"><svg class="ico" data-i="experiment" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path d="M9.4 3.5h5.2M10.5 3.5v5.3L5.2 17.6a2 2 0 0 0 1.7 2.9h10.2a2 2 0 0 0 1.7-2.9l-5.3-8.8V3.5"/><path class="liq" d="M7.7 14h8.6"/><path class="dm" fill="currentColor" stroke="none" d="M13.4 15.9L14.5 17L13.4 18.1L12.3 17Z"/></g><g class="fg"><path d="M9.4 3.5h5.2M10.5 3.5v5.3L5.2 17.6a2 2 0 0 0 1.7 2.9h10.2a2 2 0 0 0 1.7-2.9l-5.3-8.8V3.5"/><path class="liq" d="M7.7 14h8.6"/><path class="dm" fill="currentColor" stroke="none" d="M13.4 15.9L14.5 17L13.4 18.1L12.3 17Z"/><circle class="x bub" cx="10.6" cy="16.6" r=".8" style="animation-delay:.15s"/><circle class="x bub" cx="12.2" cy="15.6" r=".55" style="animation-delay:.35s"/></g></svg>Experiment</span><span class="chip"><svg class="ico" data-i="learn" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path d="M9.6 17.6h4.8M10.6 20.5h2.8"/><path d="M12 3.5a5.8 5.8 0 0 0-3.4 10.5c.6.5.9 1.1.9 1.8v1.8h5v-1.8c0-.7.3-1.3.9-1.8A5.8 5.8 0 0 0 12 3.5z"/><path class="dm" fill="currentColor" stroke="none" d="M12 8.0L13.6 9.6L12 11.2L10.4 9.6Z"/></g><g class="fg"><path d="M9.6 17.6h4.8M10.6 20.5h2.8"/><path d="M12 3.5a5.8 5.8 0 0 0-3.4 10.5c.6.5.9 1.1.9 1.8v1.8h5v-1.8c0-.7.3-1.3.9-1.8A5.8 5.8 0 0 0 12 3.5z"/><path class="dm" fill="currentColor" stroke="none" d="M12 8.0L13.6 9.6L12 11.2L10.4 9.6Z"/><path class="x ray" d="M12 .8v1.2M4.6 3.8l.9.9M19.4 3.8l-.9.9M2.2 10.2h1.2M20.6 10.2h1.2"/></g></svg>Learn</span><span class="chip"><svg class="ico" data-i="scale" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path class="trend" d="M5 17.5l4.2-4.2 3.4 3.4 6.9-6.9"/><path class="arr" d="M15.2 9.8h4.3v4.3"/><path class="dm" fill="currentColor" stroke="none" d="M3.6 17.599999999999998L4.9 18.9L3.6 20.2L2.3 18.9Z"/></g><g class="fg"><path class="trend" d="M5 17.5l4.2-4.2 3.4 3.4 6.9-6.9"/><path class="arr" d="M15.2 9.8h4.3v4.3"/><path class="dm" fill="currentColor" stroke="none" d="M3.6 17.599999999999998L4.9 18.9L3.6 20.2L2.3 18.9Z"/></g></svg>Scale</span><span class="chip"><i class="dot"></i>Coming soon</span></div>
+ </div>
+ <div class="comp"><span class="tag">Portrait frame and ornament</span>
+  <div class="row" style="gap:56px;align-items:flex-start">
+   <figure class="portrait mini-portrait" style="margin:14px 0 0"><div class="frame"><img src="../avatar.jpg" alt="" width="480" height="600"></div><figcaption>CEO &amp; Mentor</figcaption></figure>
+   <div style="flex:1;min-width:220px;align-self:center"><div class="orn" style="margin:0" aria-hidden="true"><i></i></div></div>
+  </div>
+ </div>
+ <div class="comp"><span class="tag">Cards</span>
+  <div class="roles-grid" style="margin-top:0"><article class="role"><span class="ico-tile"><svg class="role-ico" data-i="cofounder" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><g class="rk"><path d="M12 2.8c3 2 4.5 5.4 4.5 9.2v4.3h-9V12c0-3.8 1.5-7.2 4.5-9.2z"/><path d="M7.5 13.2L5 15.8v3l2.5-1.4M16.5 13.2l2.5 2.6v3l-2.5-1.4"/><path class="dm" fill="currentColor" stroke="none" d="M12 8.100000000000001L13.7 9.8L12 11.5L10.3 9.8Z"/></g><path class="flame" d="M10.4 19.2c0 1 .7 1.9 1.6 2.4.9-.5 1.6-1.4 1.6-2.4"/></g><g class="fg"><g class="rk"><path d="M12 2.8c3 2 4.5 5.4 4.5 9.2v4.3h-9V12c0-3.8 1.5-7.2 4.5-9.2z"/><path d="M7.5 13.2L5 15.8v3l2.5-1.4M16.5 13.2l2.5 2.6v3l-2.5-1.4"/><path class="dm" fill="currentColor" stroke="none" d="M12 8.100000000000001L13.7 9.8L12 11.5L10.3 9.8Z"/></g><path class="flame" d="M10.4 19.2c0 1 .7 1.9 1.6 2.4.9-.5 1.6-1.4 1.6-2.4"/></g></svg></span><p class="when">Co-founder &amp; CEO</p><h3>Baachee.ai</h3><p>An AI-native agency for consumer brands. As CEO, I lead the agency, its partnerships and its growth.</p></article><article class="role"><span class="ico-tile"><svg class="role-ico" data-i="mentor" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.8c.6-3.3 2.8-5.3 5.5-5.3s4.9 2 5.5 5.3"/><g class="p2"><circle cx="16.6" cy="9.6" r="2.4"/><path d="M15.6 14.4c2.6.1 4.4 2 5 4.9"/></g><path class="dm" fill="currentColor" stroke="none" d="M13.4 2.4000000000000004L14.6 3.6L13.4 4.8L12.200000000000001 3.6Z"/></g><g class="fg"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.8c.6-3.3 2.8-5.3 5.5-5.3s4.9 2 5.5 5.3"/><g class="p2"><circle cx="16.6" cy="9.6" r="2.4"/><path d="M15.6 14.4c2.6.1 4.4 2 5 4.9"/></g><path class="dm" fill="currentColor" stroke="none" d="M13.4 2.4000000000000004L14.6 3.6L13.4 4.8L12.200000000000001 3.6Z"/></g></svg></span><p class="when">Mentor</p><h3>SaaS Bridge</h3><p>Mentoring founders on growth and product.</p></article><article class="role"><span class="ico-tile"><svg class="role-ico" data-i="growth" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path d="M4 20h16"/><path class="bars" d="M7.5 17v-3M12 17v-6M16.5 17V8"/><path class="dm" fill="currentColor" stroke="none" d="M16.5 3.8000000000000003L17.9 5.2L16.5 6.6L15.1 5.2Z"/></g><g class="fg"><path d="M4 20h16"/><path class="bars" d="M7.5 17v-3M12 17v-6M16.5 17V8"/><path class="dm" fill="currentColor" stroke="none" d="M16.5 3.8000000000000003L17.9 5.2L16.5 6.6L15.1 5.2Z"/></g></svg></span><p class="when">10+ years</p><h3>Growth and product</h3><p>Founder Institute alum (2021).</p></article></div>
+ </div>
+ <div class="comp"><span class="tag">Question</span>
+  <div class="faq" style="margin:0"><details open><summary>Who is Bahar Ay?</summary><p>Bahar Ay is co-founder and CEO of Baachee.ai, an AI-native agency for consumer brands in Heerlen, Netherlands, where Bahar leads the company, its partnerships and growth, and a mentor at SaaS Bridge. Bahar has more than 10 years of experience in growth and product, and is a Founder Institute alum (2021).</p></details><details><summary>What is Baachee.ai?</summary><p>Baachee.ai is an AI-native agency for consumer brands, based in Heerlen, Netherlands. It builds shops, admin panels and product configurators as fixed-scope packages, automates repetitive work with AI tools, and grows customer acquisition and retention. AI does the repetitive work and a real expert approves what matters.</p></details></div>
+ </div>
+ <div class="comp dark"><span class="tag">Logo band</span>
+  <div class="aff"><p class="label">Where I build and mentor</p><ul><li><span class="logo"><img src="../assets/logos/baachee-on-dark.svg" alt="Baachee.ai" style="height:26px"></span><span class="role">Co-founder &amp; CEO</span></li><li><span class="logo"><img src="../assets/logos/saasbridge.svg" alt="SaaS Bridge" style="height:40px"></span><span class="role">Mentor</span></li><li><span class="logo"><img src="../assets/logos/ozyegin-university.png" alt="Özyeğin University" style="height:38px"></span><span class="role">Startup programs</span></li><li><span class="logo"><img src="../assets/logos/founder-institute.png" alt="Founder Institute" style="height:34px"></span><span class="role">Alum, 2021</span></li></ul></div>
+ </div>
+</div></section>
+
+<section id="social"><div class="wrap">
+ <p class="label">Social media</p><h2>Ready to post</h2>
+ <p class="intro">Banners, profile images, posts, a six-slide carousel and a story, in the site's colours and type. Each file is twice the listed size, so it stays sharp on every screen. Text lives in <code>social/social.json</code>; run <code>python3 social/render.py</code> to remake them.</p>
+ <div class="gallery"><figure class="shot shot-linkedin"><a href="../social/out/linkedin-banner.png" target="_blank" rel="noopener"><img src="../social/out/linkedin-banner.png" alt="LinkedIn banner" loading="lazy"></a><figcaption><b>LinkedIn banner</b><span>1584 × 396</span><p>Profile background. Left side stays clear for your photo.</p><a class="dl" href="../social/out/linkedin-banner.png" download><svg class="ico" data-i="download" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path class="arr" d="M12 4v10M7.5 9.8l4.5 4.5 4.5-4.5"/><path d="M5 16.5v1.8a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></g><g class="fg"><path class="arr" d="M12 4v10M7.5 9.8l4.5 4.5 4.5-4.5"/><path d="M5 16.5v1.8a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></g></svg>Download PNG</a></figcaption></figure><figure class="shot shot-x"><a href="../social/out/x-header.png" target="_blank" rel="noopener"><img src="../social/out/x-header.png" alt="X header" loading="lazy"></a><figcaption><b>X header</b><span>1500 × 500</span><p>Header image. Lower left stays clear for your photo.</p><a class="dl" href="../social/out/x-header.png" download><svg class="ico" data-i="download" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path class="arr" d="M12 4v10M7.5 9.8l4.5 4.5 4.5-4.5"/><path d="M5 16.5v1.8a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></g><g class="fg"><path class="arr" d="M12 4v10M7.5 9.8l4.5 4.5 4.5-4.5"/><path d="M5 16.5v1.8a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></g></svg>Download PNG</a></figcaption></figure><figure class="shot shot-profile"><a href="../social/out/profile-photo.png" target="_blank" rel="noopener"><img src="../social/out/profile-photo.png" alt="Profile photo" loading="lazy"></a><figcaption><b>Profile photo</b><span>800 × 800</span><p>LinkedIn, X, Instagram, Medium. Crops to a circle.</p><a class="dl" href="../social/out/profile-photo.png" download><svg class="ico" data-i="download" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path class="arr" d="M12 4v10M7.5 9.8l4.5 4.5 4.5-4.5"/><path d="M5 16.5v1.8a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></g><g class="fg"><path class="arr" d="M12 4v10M7.5 9.8l4.5 4.5 4.5-4.5"/><path d="M5 16.5v1.8a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></g></svg>Download PNG</a></figcaption></figure><figure class="shot shot-avatar"><a href="../social/out/avatar-monogram.png" target="_blank" rel="noopener"><img src="../social/out/avatar-monogram.png" alt="Monogram avatar" loading="lazy"></a><figcaption><b>Monogram avatar</b><span>800 × 800</span><p>Where a photo is not right: Calendar, Slack, GitHub.</p><a class="dl" href="../social/out/avatar-monogram.png" download><svg class="ico" data-i="download" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path class="arr" d="M12 4v10M7.5 9.8l4.5 4.5 4.5-4.5"/><path d="M5 16.5v1.8a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></g><g class="fg"><path class="arr" d="M12 4v10M7.5 9.8l4.5 4.5 4.5-4.5"/><path d="M5 16.5v1.8a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></g></svg>Download PNG</a></figcaption></figure><figure class="shot shot-post"><a href="../social/out/post-quote.png" target="_blank" rel="noopener"><img src="../social/out/post-quote.png" alt="Quote post" loading="lazy"></a><figcaption><b>Quote post</b><span>1080 × 1350</span><p>LinkedIn and Instagram feed, 4:5.</p><a class="dl" href="../social/out/post-quote.png" download><svg class="ico" data-i="download" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path class="arr" d="M12 4v10M7.5 9.8l4.5 4.5 4.5-4.5"/><path d="M5 16.5v1.8a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></g><g class="fg"><path class="arr" d="M12 4v10M7.5 9.8l4.5 4.5 4.5-4.5"/><path d="M5 16.5v1.8a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></g></svg>Download PNG</a></figcaption></figure><figure class="shot shot-post"><a href="../social/out/post-announcement.png" target="_blank" rel="noopener"><img src="../social/out/post-announcement.png" alt="Announcement post" loading="lazy"></a><figcaption><b>Announcement post</b><span>1080 × 1350</span><p>New essay, talk or launch.</p><a class="dl" href="../social/out/post-announcement.png" download><svg class="ico" data-i="download" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path class="arr" d="M12 4v10M7.5 9.8l4.5 4.5 4.5-4.5"/><path d="M5 16.5v1.8a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></g><g class="fg"><path class="arr" d="M12 4v10M7.5 9.8l4.5 4.5 4.5-4.5"/><path d="M5 16.5v1.8a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></g></svg>Download PNG</a></figcaption></figure><figure class="shot shot-carousel"><a href="../social/out/carousel-cover.png" target="_blank" rel="noopener"><img src="../social/out/carousel-cover.png" alt="Carousel · cover" loading="lazy"></a><figcaption><b>Carousel · cover</b><span>1080 × 1350</span><p>Slide 1 of 6. Upload as PDF document on LinkedIn.</p><a class="dl" href="../social/out/carousel-cover.png" download><svg class="ico" data-i="download" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path class="arr" d="M12 4v10M7.5 9.8l4.5 4.5 4.5-4.5"/><path d="M5 16.5v1.8a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></g><g class="fg"><path class="arr" d="M12 4v10M7.5 9.8l4.5 4.5 4.5-4.5"/><path d="M5 16.5v1.8a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></g></svg>Download PNG</a></figcaption></figure><figure class="shot shot-carousel"><a href="../social/out/carousel-signal.png" target="_blank" rel="noopener"><img src="../social/out/carousel-signal.png" alt="Carousel · Signal" loading="lazy"></a><figcaption><b>Carousel · Signal</b><span>1080 × 1350</span><p>Slide 2 of 6.</p><a class="dl" href="../social/out/carousel-signal.png" download><svg class="ico" data-i="download" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path class="arr" d="M12 4v10M7.5 9.8l4.5 4.5 4.5-4.5"/><path d="M5 16.5v1.8a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></g><g class="fg"><path class="arr" d="M12 4v10M7.5 9.8l4.5 4.5 4.5-4.5"/><path d="M5 16.5v1.8a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></g></svg>Download PNG</a></figcaption></figure><figure class="shot shot-carousel"><a href="../social/out/carousel-experiment.png" target="_blank" rel="noopener"><img src="../social/out/carousel-experiment.png" alt="Carousel · Experiment" loading="lazy"></a><figcaption><b>Carousel · Experiment</b><span>1080 × 1350</span><p>Slide 3 of 6.</p><a class="dl" href="../social/out/carousel-experiment.png" download><svg class="ico" data-i="download" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path class="arr" d="M12 4v10M7.5 9.8l4.5 4.5 4.5-4.5"/><path d="M5 16.5v1.8a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></g><g class="fg"><path class="arr" d="M12 4v10M7.5 9.8l4.5 4.5 4.5-4.5"/><path d="M5 16.5v1.8a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></g></svg>Download PNG</a></figcaption></figure><figure class="shot shot-carousel"><a href="../social/out/carousel-learn.png" target="_blank" rel="noopener"><img src="../social/out/carousel-learn.png" alt="Carousel · Learn" loading="lazy"></a><figcaption><b>Carousel · Learn</b><span>1080 × 1350</span><p>Slide 4 of 6.</p><a class="dl" href="../social/out/carousel-learn.png" download><svg class="ico" data-i="download" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path class="arr" d="M12 4v10M7.5 9.8l4.5 4.5 4.5-4.5"/><path d="M5 16.5v1.8a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></g><g class="fg"><path class="arr" d="M12 4v10M7.5 9.8l4.5 4.5 4.5-4.5"/><path d="M5 16.5v1.8a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></g></svg>Download PNG</a></figcaption></figure><figure class="shot shot-carousel"><a href="../social/out/carousel-scale.png" target="_blank" rel="noopener"><img src="../social/out/carousel-scale.png" alt="Carousel · Scale" loading="lazy"></a><figcaption><b>Carousel · Scale</b><span>1080 × 1350</span><p>Slide 5 of 6.</p><a class="dl" href="../social/out/carousel-scale.png" download><svg class="ico" data-i="download" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path class="arr" d="M12 4v10M7.5 9.8l4.5 4.5 4.5-4.5"/><path d="M5 16.5v1.8a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></g><g class="fg"><path class="arr" d="M12 4v10M7.5 9.8l4.5 4.5 4.5-4.5"/><path d="M5 16.5v1.8a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></g></svg>Download PNG</a></figcaption></figure><figure class="shot shot-carousel"><a href="../social/out/carousel-closing.png" target="_blank" rel="noopener"><img src="../social/out/carousel-closing.png" alt="Carousel · closing" loading="lazy"></a><figcaption><b>Carousel · closing</b><span>1080 × 1350</span><p>Slide 6 of 6.</p><a class="dl" href="../social/out/carousel-closing.png" download><svg class="ico" data-i="download" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path class="arr" d="M12 4v10M7.5 9.8l4.5 4.5 4.5-4.5"/><path d="M5 16.5v1.8a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></g><g class="fg"><path class="arr" d="M12 4v10M7.5 9.8l4.5 4.5 4.5-4.5"/><path d="M5 16.5v1.8a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></g></svg>Download PNG</a></figcaption></figure><figure class="shot shot-story"><a href="../social/out/story-book-call.png" target="_blank" rel="noopener"><img src="../social/out/story-book-call.png" alt="Story · book a call" loading="lazy"></a><figcaption><b>Story · book a call</b><span>1080 × 1920</span><p>Instagram and LinkedIn story, 9:16.</p><a class="dl" href="../social/out/story-book-call.png" download><svg class="ico" data-i="download" viewBox="0 0 24 24" aria-hidden="true"><g class="sh"><path class="arr" d="M12 4v10M7.5 9.8l4.5 4.5 4.5-4.5"/><path d="M5 16.5v1.8a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></g><g class="fg"><path class="arr" d="M12 4v10M7.5 9.8l4.5 4.5 4.5-4.5"/><path d="M5 16.5v1.8a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></g></svg>Download PNG</a></figcaption></figure></div>
+</div></section>
+
+<section id="rules"><div class="wrap">
+ <p class="label">Rules</p><h2>Keep it quiet</h2>
+ <div class="rules" style="margin-top:40px">
+  <div><h3>Do</h3><ul><li>Linen or ink grounds, never both in one card.</li><li>One brass accent per view: a word, a line or an icon.</li><li>Thin lines, generous space, left-aligned text.</li><li>Real photos of Bahar, warm and unfiltered.</li></ul></div>
+  <div><h3>Avoid</h3><ul><li>Gradients, glows, shadows and stock images.</li><li>More than one accent colour, or filled icons.</li><li>Numbers or claims that are not true and checked.</li><li>Changing partner logos: use the official files.</li></ul></div>
+ </div>
+</div></section>
+</main>
+<footer style="padding:48px 0"><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:14px"><span>© 2026 Bahar Ay</span><a href="https://bvahidian.github.io/" style="color:var(--brass-light)">https://bvahidian.github.io/</a></div></footer>
+</body>
+</html>

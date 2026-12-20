@@ -9,7 +9,8 @@
     "language": "Dil",
     "menu_open": "Menüyü aç",
     "menu_close": "Menüyü kapat",
-    "profiles": "Profiller"
+    "profiles": "Profiller",
+    "find_me": "Beni burada bulun"
   },
   "person": {
     "job_title": "Kurucu Ortak & CEO, Baachee.ai",
@@ -214,7 +215,6 @@
   ],
   "footer": {
     "copyright": "© 2026 Bahar Ay",
-    "kit": "Marka kiti",
     "back_to_top": "Başa dön"
   }
 }

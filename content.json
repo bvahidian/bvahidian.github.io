@@ -37,7 +37,8 @@
     "language": "Language",
     "menu_open": "Open menu",
     "menu_close": "Close menu",
-    "profiles": "Profiles"
+    "profiles": "Profiles",
+    "find_me": "Find me on"
   },
   "person": {
     "name": "Bahar Ay",
@@ -346,7 +347,6 @@
   ],
   "footer": {
     "copyright": "© 2026 Bahar Ay",
-    "kit": "Brand kit",
     "back_to_top": "Back to top"
   }
 }

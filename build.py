@@ -33,9 +33,8 @@ def load_icons():
 
 # Extra hidden parts that let an icon act out its meaning (bubbles, light rays); shown only in motion.
 ICON_EXTRAS = {
-    "experiment": '<circle class="x bub b1" cx="11" cy="16.5" r=".9"/><circle class="x bub b2" cx="13.6" cy="17.4" r=".7"/><circle class="x bub b3" cx="12.2" cy="15.6" r=".5"/>',
+    "experiment": '<circle class="x bub" cx="10.6" cy="16.6" r=".8" style="animation-delay:.15s"/><circle class="x bub" cx="12.2" cy="15.6" r=".55" style="animation-delay:.35s"/>',
     "learn": '<path class="x ray" d="M12 .8v1.2M4.6 3.8l.9.9M19.4 3.8l-.9.9M2.2 10.2h1.2M20.6 10.2h1.2"/>',
-    "spark": '',
 }
 ICONS = load_icons()
 
@@ -55,6 +54,11 @@ def merge(base, over):
     if isinstance(base, list) and isinstance(over, list) and all(isinstance(x, dict) for x in base):
         return [merge(base[i], over[i]) if i < len(over) else base[i] for i in range(len(base))]
     return over
+
+
+def avatar_svg():
+    svg = open(os.path.join(ROOT, "icons", "logo", "avatar-square.svg"), encoding="utf-8").read()
+    return svg.replace("<svg ", '<svg aria-hidden="true" ', 1)
 
 
 def logo_mark():
@@ -214,7 +218,7 @@ def page(c, css, lang):
     chips = "".join(f'<li class="chip">{icon(x["icon"])}{e(x["label"])}</li>' for x in h.get("chips", []))
     facts = "".join(f'<div><dt>{e(x["value"])}</dt><dd>{e(x["label"])}</dd></div>' for x in h.get("facts", []))
     hero_social = "".join(
-        f'<li><a href="{e(x["url"])}" target="_blank" rel="me noopener" aria-label="{e(x["name"])}" title="{e(x["name"])}">{icon(x["icon"])}</a></li>'
+        f'<li><a href="{e(x["url"])}" target="_blank" rel="me noopener">{icon(x["icon"])}<span>{e(x["name"])}</span></a></li>'
         for x in c["social"])
     rel_me = "".join(f'<link rel="me" href="{e(x["url"])}">' for x in c["social"] if "github.io" not in x["url"])
 
@@ -293,7 +297,7 @@ def page(c, css, lang):
      <a class="btn solid book big" href="{e(book_href)}"{book_attr}>{icon("calendar")}<span>{e(h["book_label"])}<small>{e(h["book_note"])}</small></span>{icon("arrow-right")}</a>
      <a class="btn ghost big" href="#card">{icon("user")}{e(h["card_label"])}</a>
     </div>
-    <ul class="hero-social" aria-label="{e(ui["profiles"])}">{hero_social}</ul>
+    <div class="profiles"><p class="profiles-label">{e(ui["find_me"])}</p><ul class="hero-social" aria-label="{e(ui["profiles"])}">{hero_social}</ul></div>
    </div>
    <figure class="portrait"><div class="frame sk"><img src="{pre}{e(p["photo"])}" alt="{e(p["photo_alt"])}" width="480" height="600"></div><figcaption>{e(h["portrait_caption"])}</figcaption></figure>
   </div>
@@ -360,7 +364,7 @@ def page(c, css, lang):
 
 <footer id="contact">
  <div class="wrap">
-  <p class="label">{e(ct["label"])}</p>
+  <div class="f-sign"><span class="f-avatar">{avatar_svg()}</span><p class="label">{e(ct["label"])}</p></div>
   <h2>{e(ct["heading"])}</h2>
   <p class="f-note">{e(ct["note"]) if book else ""}</p>
   <div class="actions f-actions">
@@ -368,7 +372,7 @@ def page(c, css, lang):
    <a class="btn ghost-light" href="#card">{icon("user")}{e(h["card_label"])}</a>
   </div>
   <ul class="f-links">{social}</ul>
-  <div class="fine"><span>{e(c["footer"]["copyright"])}</span><span class="fine-links"><a href="{pre}kit/">{e(c["footer"]["kit"])}</a><a href="#top">{e(c["footer"]["back_to_top"])}</a></span></div>
+  <div class="fine"><span>{e(c["footer"]["copyright"])}</span><span class="fine-links"><a href="#top">{e(c["footer"]["back_to_top"])}</a></span></div>
  </div>
 </footer>
 
@@ -512,12 +516,11 @@ def main():
     import card as cardmod
     os.makedirs(os.path.join(OUT, "assets", "card"), exist_ok=True)
     files["assets/card/bahar-ay.vcf"] = cardmod.vcard(c)
+    # Brand kit: a private review file in the repo (brand/index.html), never published on the site.
     import kit
-    os.makedirs(os.path.join(OUT, "kit"))
-    files["kit/index.html"] = kit.build(c, css, ICONS, ROOT, ICON_EXTRAS)
-    social = os.path.join(ROOT, "social", "out")
-    if os.path.isdir(social):
-        shutil.copytree(social, os.path.join(OUT, "kit", "social"))
+    os.makedirs(os.path.join(ROOT, "brand"), exist_ok=True)
+    with open(os.path.join(ROOT, "brand", "index.html"), "w", encoding="utf-8") as f:
+        f.write(kit.build(c, css, ICONS, ROOT, ICON_EXTRAS))
     for name, text in files.items():
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
             f.write(text)
