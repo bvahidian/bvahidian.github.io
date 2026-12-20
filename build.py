@@ -58,7 +58,7 @@ def logo_mark():
 
 def icon(name, cls="ico"):
     body = re.sub(r"<(path|circle|rect|ellipse|line|polyline)\b", r'<\1 pathLength="1"', ICONS[name])
-    return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{body}</svg>'
+    return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true"><g class="sh">{body}</g><g class="fg">{body}</g></svg>'
 
 
 def ext(url):
@@ -137,7 +137,7 @@ def page(c, css, lang):
     roles = '<span>/</span>'.join(f"<b>{e(r)}</b>" for r in h["roles"])
 
     a = c["approach"]
-    loop = "".join(f'<article>{icon(st["icon"], "step-ico draw") if st.get("icon") else ""}<h3>{e(st["title"])}</h3><p>{e(st["text"])}</p></article>' for st in a["steps"])
+    loop = "".join(f'<article>{f'<span class="ico-tile">{icon(st["icon"], "step-ico draw")}</span>' if st.get("icon") else ""}<h3>{e(st["title"])}</h3><p>{e(st["text"])}</p></article>' for st in a["steps"])
 
     aff = c["affiliations"]
     aff_items = ""
@@ -152,7 +152,7 @@ def page(c, css, lang):
     work = ""
     for it in w["items"]:
         link = f' <a href="{e(it["link"])}"{ext(it["link"])}>{e(it["link_label"])}</a>' if it["link"] else ""
-        ico = icon(it["icon"], "role-ico draw") if it.get("icon") else ""
+        ico = f'<span class="ico-tile">{icon(it["icon"], "role-ico draw")}</span>' if it.get("icon") else ""
         work += f'<article class="role">{ico}<p class="when">{e(it["kicker"])}</p><h3>{e(it["title"])}</h3><p>{e(it["text"])}{link}</p></article>'
 
     wr = c["writing"]

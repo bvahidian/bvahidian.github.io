@@ -71,7 +71,7 @@ def build(c, css, icons, root):
                      f'<code>{e(tok)}</code><p>{e(role)}</p></li>')
 
     def svg(n, cls="ico"):
-        return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{icons[n]}</svg>'
+        return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true"><g class="sh">{icons[n]}</g><g class="fg">{icons[n]}</g></svg>'
 
     listed = {n for _, ns in ICON_GROUPS for n in ns}
     missing = sorted(set(icons) - listed)
@@ -218,7 +218,7 @@ h3.sub{{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(-
 
 <section id="icons"><div class="wrap">
  <p class="label">Icons</p><h2>{len(icons)} line icons</h2>
- <ul class="spec"><li><b>Grid</b> 24 × 24</li><li><b>Stroke</b> 1.5, round ends</li><li><b>Colour</b> currentColor</li><li><b>Files</b> icons/line/*.svg</li></ul>
+ <ul class="spec"><li><b>Grid</b> 24 × 24</li><li><b>Stroke</b> 1.5, round ends</li><li><b>Shadow</b> champagne echo, 1px down-right</li><li><b>Colour</b> currentColor</li><li><b>Files</b> icons/line/*.svg</li></ul>
  <p class="intro">Click an icon to download its SVG. The site reads these same files, so a change here changes the site.</p>
  {icon_html}
  <h3 class="sub">Logo · BA with two gold shadow steps</h3>
@@ -254,7 +254,7 @@ h3.sub{{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(-
   </div>
  </div>
  <div class="comp"><span class="tag">Cards</span>
-  <div class="roles-grid" style="margin-top:0">{"".join(f'<article class="role">{svg(it["icon"], "role-ico") if it.get("icon") else ""}<p class="when">{e(it["kicker"])}</p><h3>{e(it["title"])}</h3><p>{e(it["text"])}</p></article>' for it in c["work"]["items"])}</div>
+  <div class="roles-grid" style="margin-top:0">{"".join(f'<article class="role">{('<span class="ico-tile">' + svg(it["icon"], "role-ico") + '</span>') if it.get("icon") else ""}<p class="when">{e(it["kicker"])}</p><h3>{e(it["title"])}</h3><p>{e(it["text"])}</p></article>' for it in c["work"]["items"])}</div>
  </div>
  <div class="comp"><span class="tag">Question</span>
   <div class="faq" style="margin:0"><details open><summary>{e(c["faq"]["items"][0]["q"])}</summary><p>{e(c["faq"]["items"][0]["a"])}</p></details><details><summary>{e(c["faq"]["items"][1]["q"])}</summary><p>{e(c["faq"]["items"][1]["a"])}</p></details></div>
