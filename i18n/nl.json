@@ -248,6 +248,8 @@
     "updated": "Bijgewerkt december 2026",
     "source": "Bron",
     "jump": [
+      "Laatste",
+      "2027",
       "Aanbieders",
       "Ontwricht",
       "Verdieping",
@@ -565,6 +567,90 @@
           }
         ]
       }
-    ]
+    ],
+    "lt_label": "Laatste",
+    "lt_heading": "Q4 2026, maand voor maand.",
+    "lt_intro": "De zetten van dit kwartaal, gefilterd op wat ze betekenen voor merken en bureaus.",
+    "lt_means": "Wat het betekent",
+    "months": [
+      {
+        "month": "Oktober",
+        "items": [
+          {
+            "date": "28 okt",
+            "title": "Bureaus splitsen zich",
+            "text": "Forresters voorspelling voor 2027: bureaus worden regisseurs of uitvoerders. 67% van de B2C-marketingbeslissers noemt het naar binnen halen van creatie en productie een hoge prioriteit voor de komende 12 maanden.",
+            "means": "Bureaus die alleen uitvoeren, verliezen werk aan interne AI.",
+            "source": "Forrester, okt 2026"
+          }
+        ]
+      },
+      {
+        "month": "November",
+        "items": [
+          {
+            "date": "30 nov",
+            "title": "AI-shoppers kopen meer",
+            "text": "Op Cyber Monday converteerden bezoeken vanuit AI-bronnen op Amerikaanse retailsites 72% beter dan ander verkeer, tegen 17% een jaar eerder, volgens Adobe.",
+            "means": "AI-antwoorden sturen nu kopers, geen kijkers.",
+            "source": "CMSWire, over Adobe, nov 2026"
+          }
+        ]
+      },
+      {
+        "month": "December",
+        "items": [
+          {
+            "date": "3 dec",
+            "title": "Agents zoeken, mensen betalen",
+            "text": "Verkeer vanuit AI naar Amerikaanse retail steeg op Cyber Monday 91% op jaarbasis (Adobe), maar bij Adyen werd minder dan 0,5% van de transacties door agents afgerond.",
+            "means": "Win de aanbeveling; de verkoop gebeurt nog op je eigen site.",
+            "source": "CNBC, dec 2026"
+          },
+          {
+            "date": "19 dec",
+            "title": "ChatGPT for Marketing",
+            "text": "OpenAI lanceerde een marketingwerkplek die een campagne van merkrichtlijnen naar afgeronde creatie brengt, gekoppeld aan bijna 50 tools, waaronder Adobe, Canva, Figma, HubSpot en Shopify.",
+            "means": "De modelmaker verkoopt nu de workflow van het bureau.",
+            "source": "PPC Land, dec 2026"
+          }
+        ]
+      }
+    ],
+    "y_heading": "Wat 2027 van merken vraagt.",
+    "y_intro": "Vijf voorspellingen voor volgend jaar. Prognoses zijn gelinkt aan hun bron; de rest is mijn visie en zo gemarkeerd.",
+    "y_fact": "Prognose",
+    "y_view": "Mijn visie",
+    "predictions": [
+      {
+        "title": "Bureaus splitsen",
+        "text": "Forrester verwacht dat bureaus regisseurs of uitvoerders worden, en dat grote bedrijven tot 60% van de sjabloonmatige contentproductie naar binnen halen.",
+        "source": "Forrester, okt 2026"
+      },
+      {
+        "title": "AI in elke pitch",
+        "text": "Forrester verwacht dat driekwart van de bureau-aanbestedingen expertise in AI-transformatie eist.",
+        "source": "Forrester, okt 2026"
+      },
+      {
+        "title": "Minder appbezoek",
+        "text": "Gartner voorspelde dat het gebruik van mobiele apps tegen 2027 met 25% daalt door AI-assistenten.",
+        "source": "Gartner, jan 2025"
+      },
+      {
+        "title": "Aanbevolen wint van gerankt",
+        "text": "Merken gaan hun aandeel in AI-antwoorden meten naast hun zoekpositie, omdat bezoekers vanuit AI nu al beter converteren."
+      },
+      {
+        "title": "Agents verkennen, mensen kopen",
+        "text": "Agents doen het onderzoek en de vergelijking; de aankoop blijft bij mensen tot vertrouwen en betalen bijgetrokken zijn."
+      }
+    ],
+    "y_banner": {
+      "kicker": "Vooruitblik",
+      "title": "Vijf voorspellingen voor 2027",
+      "text": "Q4 2026 maand voor maand, en wat volgend jaar van merken vraagt.",
+      "cta": "Lees de vooruitblik"
+    }
   }
 }

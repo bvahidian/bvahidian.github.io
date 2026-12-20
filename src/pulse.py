@@ -2,6 +2,19 @@
 import json
 
 
+def banner(c, e, icon):
+    pu = c["pulse"]; y = pu["y_banner"]
+    return f'''<section class="yb" aria-labelledby="yb-h">
+  <div class="wrap">
+   <a class="yb-card" href="pulse/#y2027">
+    <span class="yb-year" aria-hidden="true">2027</span>
+    <span class="yb-copy"><span class="yb-kick"><b class="pt-dot" aria-hidden="true"></b>Pulse · {e(y["kicker"])}</span><b id="yb-h" class="yb-title">{e(y["title"])}</b><span class="yb-text">{e(y["text"])}</span></span>
+    <span class="yb-cta">{e(y["cta"])}{icon("arrow-right")}</span>
+   </a>
+  </div>
+ </section>'''
+
+
 def teaser(c, e, icon):
     pu = c["pulse"]
     t = pu["teaser"]
@@ -45,11 +58,27 @@ def page(c, css, lang, h):
         else:
             nav += f'<li><a href="{home}{e(href)}">{e(n["label"])}</a></li>'
     nav += f'<li class="cta"><a class="book" href="{e(book)}"{ext(book)}>{e(c["hero"]["book_label"])}</a></li>'
-    ids = ["providers", "disrupted", "deepdive", "future", "response", "concepts"]
-    roman = ["I", "II", "III", "IV", "V", "VI"]
+    ids = ["latest", "y2027", "providers", "disrupted", "deepdive", "future", "response", "concepts"]
+    roman = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"]
     index = "".join(f'<li><a href="#{i}"><span>{r}</span>{e(t)}</a></li>' for i, r, t in zip(ids, roman, pu["jump"]))
     src = lambda name, url: f'<a class="pz-src" href="{e(url)}" target="_blank" rel="noopener">{e(name)}{icon("arrow-up-right")}</a>'
     kick = lambda r, label: f'<p class="pz-kick"><span>{r}</span>{e(label)}</p>'
+
+    feed = "".join(
+        f'<li class="lt-month rv"><h3 class="lt-m"><span>{e(m["month"])}</span><i>2026</i></h3><ol class="lt-items">'
+        + "".join(
+            f'<li class="lt-item"><p class="lt-date">{e(x["date"])}</p><b class="lt-num sk-t">{e(x["value"])}</b>'
+            f'<h4>{e(x["title"])}</h4><p class="lt-text">{e(x["text"])}</p>'
+            f'<p class="lt-means"><span>{e(pu["lt_means"])}</span>{e(x["means"])}</p>{src(x["source"], x["url"])}</li>'
+            for x in m["items"])
+        + '</ol></li>'
+        for m in pu["months"])
+    preds = "".join(
+        f'<li class="yr-p rv {x["kind"]}"><span class="yr-n">{n+1:02d}</span>'
+        f'<p class="yr-k">{e(pu["y_fact"] if x["kind"] == "fact" else pu["y_view"])}</p>'
+        f'<h3>{e(x["title"])}</h3><p>{e(x["text"])}</p>'
+        + (src(x["source"], x["url"]) if x.get("url") else "") + '</li>'
+        for n, x in enumerate(pu["predictions"]))
 
     strips = "".join(
         f'<li class="pz-strip rv"><span class="pz-i">0{n+1}</span>'
@@ -169,9 +198,26 @@ def page(c, css, lang, h):
   <div class="pz-ruler" aria-hidden="true"></div>
  </section>
 
+ <section id="latest" class="pz-band pz-paper" aria-labelledby="latest-h">
+  <div class="wrap">
+   {kick("I", pu["lt_label"])}
+   <div class="pz-head"><h2 id="latest-h">{e(pu["lt_heading"])}</h2><p>{e(pu["lt_intro"])}</p></div>
+   <ol class="lt-feed">{feed}</ol>
+  </div>
+ </section>
+
+ <section id="y2027" class="yr" aria-labelledby="y2027-h">
+  <div class="yr-art" aria-hidden="true"><span>20</span><span>27</span></div>
+  <div class="wrap">
+   {kick("II", pu["y_label"])}
+   <div class="pz-head"><h2 id="y2027-h">{e(pu["y_heading"])}</h2><p>{e(pu["y_intro"])}</p></div>
+   <ol class="yr-list">{preds}</ol>
+  </div>
+ </section>
+
  <section id="providers" class="pz-band pz-light obs" aria-labelledby="providers-h">
   <div class="wrap">
-   {kick("I", pu["pv_label"])}
+   {kick("III", pu["pv_label"])}
    <div class="pz-head"><h2 id="providers-h">{e(pu["pv_heading"])}</h2><p>{e(pu["pv_intro"])}</p></div>
    <ol class="pz-strips">{strips}</ol>
   </div>
@@ -181,7 +227,7 @@ def page(c, css, lang, h):
 
  <section id="disrupted" class="pz-band pz-paper" aria-labelledby="disrupted-h">
   <div class="wrap">
-   {kick("II", pu["ds_label"])}
+   {kick("IV", pu["ds_label"])}
    <div class="pz-head"><h2 id="disrupted-h">{e(pu["ds_heading"])}</h2><p>{e(pu["ds_intro"])}</p></div>
    <div class="pz-board-h" aria-hidden="true"><span></span><span>{e(pu["before"])}</span><span></span><span>{e(pu["now"])}</span></div>
    <ul class="pz-board">{board}</ul>
@@ -190,7 +236,7 @@ def page(c, css, lang, h):
 
  <section id="deepdive" class="pz-band pz-light" aria-labelledby="deepdive-h">
   <div class="wrap">
-   {kick("III", pu["dd_label"])}
+   {kick("V", pu["dd_label"])}
    <div class="pz-head"><h2 id="deepdive-h">{e(pu["dd_heading"])}</h2><p>{e(pu["dd_intro"])}</p></div>
    {dd}
   </div>
@@ -198,7 +244,7 @@ def page(c, css, lang, h):
 
  <section id="future" class="pz-band pu-dark obs" aria-labelledby="future-h">
   <div class="wrap">
-   {kick("IV", pu["ol_label"])}
+   {kick("VI", pu["ol_label"])}
    <div class="pz-head"><h2 id="future-h">{e(pu["ol_heading"])}</h2><div><p>{e(pu["ol_intro"])}</p>
    <p class="ft-legend"><span class="lg-fact">{icon("check")}{e(pu["legend_fact"])}</span><span class="lg-view"><i aria-hidden="true"></i>{e(pu["legend_view"])}</span></p></div></div>
    <ol class="ft-track">{fut}</ol>
@@ -207,7 +253,7 @@ def page(c, css, lang, h):
 
  <section id="response" class="pz-band pz-paper" aria-labelledby="response-h">
   <div class="wrap">
-   {kick("V", pu["rs_label"])}
+   {kick("VII", pu["rs_label"])}
    <div class="pz-head"><h2 id="response-h">{e(pu["rs_heading"])}</h2><p>{e(pu["rs_intro"])}</p></div>
    <ol class="pz-words">{words}</ol>
   </div>
@@ -215,7 +261,7 @@ def page(c, css, lang, h):
 
  <section id="concepts" class="pz-band pz-light" aria-labelledby="concepts-h">
   <div class="wrap">
-   {kick("VI", pu["cn_label"])}
+   {kick("VIII", pu["cn_label"])}
    <div class="pz-head"><h2 id="concepts-h">{e(pu["cn_heading"])}</h2></div>
    <dl class="pz-dict">{concepts}</dl>
   </div>
