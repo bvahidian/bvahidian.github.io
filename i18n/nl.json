@@ -1,9 +1,9 @@
 {
   "_readme": "Nederlandse tekst. Alleen de vertaalde woorden staan hier; wat ontbreekt komt uit het Engels in content.json. Lijsten worden op volgorde gekoppeld.",
   "site": {
-    "title": "Bahar Ay · Medeoprichter, Baachee.ai · Mentor",
-    "description": "Bahar Ay helpt consumentenmerken groeien met AI. Medeoprichter en verantwoordelijk voor groei bij Baachee.ai, het AI-native bureau in Heerlen, en mentor bij SaaS Bridge, met meer dan 10 jaar ervaring in groei en product.",
-    "og_image_alt": "Bahar Ay, medeoprichter van Baachee.ai en mentor bij SaaS Bridge"
+    "title": "Bahar Ay · CEO, Baachee.ai · Mentor",
+    "description": "Bahar Ay helpt consumentenmerken groeien met AI. Medeoprichter en CEO van Baachee.ai, het AI-native bureau in Heerlen, en mentor bij SaaS Bridge, met meer dan 10 jaar ervaring in groei en product.",
+    "og_image_alt": "Bahar Ay, medeoprichter en CEO van Baachee.ai en mentor bij SaaS Bridge"
   },
   "ui": {
     "language": "Taal",
@@ -12,7 +12,7 @@
     "profiles": "Profielen"
   },
   "person": {
-    "job_title": "Co-Founder & Growth, Baachee.ai",
+    "job_title": "Co-Founder & CEO, Baachee.ai",
     "photo_alt": "Portret van Bahar Ay"
   },
   "nav": [
@@ -35,13 +35,13 @@
   "hero": {
     "eyebrow": "AI-native groei",
     "roles": [
-      "Co-Founder & Growth, Baachee.ai",
+      "Co-Founder & CEO, Baachee.ai",
       "Mentor, SaaS Bridge"
     ],
     "lead": "Ik help consumentenmerken groeien met AI. Ruim tien jaar in groei en product, nu bouw ik een AI-native bureau en begeleid ik de oprichters van morgen.",
     "book_label": "Plan een gesprek",
     "book_note": "20 minuten, gratis",
-    "portrait_caption": "Medeoprichter & Mentor",
+    "portrait_caption": "CEO & Mentor",
     "card_label": "Visitekaartje",
     "status": "Open voor gesprekken",
     "chips": [
@@ -104,7 +104,7 @@
     "label": "Waar ik bouw en begeleid",
     "items": [
       {
-        "role": "Co-Founder & Growth"
+        "role": "Co-Founder & CEO"
       },
       {
         "role": "Mentor"
@@ -123,8 +123,8 @@
     "intro": "Bouwen, begeleiden en laten groeien, met één vraag centraal: hoe groeien consumentenmerken in het tijdperk van AI?",
     "items": [
       {
-        "kicker": "Co-Founder & Growth",
-        "text": "Een AI-native bureau voor consumentenmerken. Ik leid partnerships en groei."
+        "kicker": "Co-Founder & CEO",
+        "text": "Een AI-native bureau voor consumentenmerken. Als CEO leid ik het bureau, de partnerships en de groei."
       },
       {
         "kicker": "Mentor",
@@ -180,7 +180,7 @@
     "items": [
       {
         "q": "Wie is Bahar Ay?",
-        "a": "Bahar Ay is medeoprichter van Baachee.ai, een AI-native bureau voor consumentenmerken in Heerlen, waar Bahar partnerships en groei leidt, en mentor bij SaaS Bridge. Bahar heeft meer dan 10 jaar ervaring in groei en product en is alumna van Founder Institute (2021)."
+        "a": "Bahar Ay is medeoprichter en CEO van Baachee.ai, een AI-native bureau voor consumentenmerken in Heerlen, waar Bahar het bedrijf, de partnerships en de groei leidt, en mentor bij SaaS Bridge. Bahar heeft meer dan 10 jaar ervaring in groei en product en is alumna van Founder Institute (2021)."
       },
       {
         "q": "Wat is Baachee.ai?",

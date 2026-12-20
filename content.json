@@ -3,10 +3,10 @@
   "site": {
     "url": "https://bvahidian.github.io/",
     "lang": "en",
-    "title": "Bahar Ay · Co-founder, Baachee.ai · Mentor",
-    "description": "Bahar Ay helps consumer brands grow with AI. Co-founder and head of growth at Baachee.ai, the AI-native agency in Heerlen, Netherlands, and mentor at SaaS Bridge, with 10+ years in growth and product.",
+    "title": "Bahar Ay · CEO, Baachee.ai · Mentor",
+    "description": "Bahar Ay helps consumer brands grow with AI. Co-founder and CEO of Baachee.ai, the AI-native agency in Heerlen, Netherlands, and mentor at SaaS Bridge, with 10+ years in growth and product.",
     "og_image": "assets/og-image.png",
-    "og_image_alt": "Bahar Ay, Co-founder of Baachee.ai and Mentor at SaaS Bridge, with a rising growth line",
+    "og_image_alt": "Bahar Ay, Co-founder and CEO of Baachee.ai and Mentor at SaaS Bridge, with a rising growth line",
     "theme_color": "#f7f4ee",
     "updated": "2026-12-20"
   },
@@ -44,7 +44,7 @@
     "also_known_as": [
       "Bahar Faraji"
     ],
-    "job_title": "Co-Founder & Growth, Baachee.ai",
+    "job_title": "Co-Founder & CEO, Baachee.ai",
     "headline": "How consumer brands grow with AI | 10+ yrs in growth & product | Founder Institute Alum (2021) | Building @Baachee.ai",
     "photo": "avatar.jpg",
     "photo_alt": "Portrait of Bahar Ay",
@@ -83,13 +83,13 @@
   "hero": {
     "eyebrow": "AI-native growth",
     "roles": [
-      "Co-Founder & Growth, Baachee.ai",
+      "Co-Founder & CEO, Baachee.ai",
       "Mentor, SaaS Bridge"
     ],
     "lead": "I help consumer brands grow with AI. Ten years and more in growth and product, now building an AI-native agency and mentoring the founders who come next.",
     "book_label": "Book a call",
     "book_note": "20 minutes, free",
-    "portrait_caption": "Co-founder & Mentor",
+    "portrait_caption": "CEO & Mentor",
     "card_label": "Business card",
     "status": "Open for calls",
     "chips": [
@@ -165,7 +165,7 @@
     "items": [
       {
         "name": "Baachee.ai",
-        "role": "Co-founder & Growth",
+        "role": "Co-founder & CEO",
         "locality": "Heerlen",
         "region": "Limburg",
         "country": "NL",
@@ -207,10 +207,10 @@
     "intro": "Building, mentoring and growing, with one question at the centre: how do consumer brands grow in the age of AI?",
     "items": [
       {
-        "kicker": "Co-founder & Growth",
+        "kicker": "Co-founder & CEO",
         "icon": "cofounder",
         "title": "Baachee.ai",
-        "text": "An AI-native agency for consumer brands. I lead partnerships and growth.",
+        "text": "An AI-native agency for consumer brands. As CEO, I lead the agency, its partnerships and its growth.",
         "link_label": "baachee.ai",
         "link": "https://www.baachee.ai"
       },
@@ -266,7 +266,7 @@
     "heading": "Let’s stay in touch",
     "intro": "Flip the card, save my contact to your phone, or download it to print.",
     "name": "Bahar Ay",
-    "title": "Co-Founder & Growth",
+    "title": "Co-Founder & CEO",
     "company": "Baachee.ai",
     "tagline": "AI-native agency for consumer brands",
     "email": "bahar@baachee.ai",
@@ -295,7 +295,7 @@
     "items": [
       {
         "q": "Who is Bahar Ay?",
-        "a": "Bahar Ay is co-founder of Baachee.ai, an AI-native agency for consumer brands in Heerlen, Netherlands, where Bahar leads partnerships and growth, and a mentor at SaaS Bridge. Bahar has more than 10 years of experience in growth and product, and is a Founder Institute alum (2021)."
+        "a": "Bahar Ay is co-founder and CEO of Baachee.ai, an AI-native agency for consumer brands in Heerlen, Netherlands, where Bahar leads the company, its partnerships and growth, and a mentor at SaaS Bridge. Bahar has more than 10 years of experience in growth and product, and is a Founder Institute alum (2021)."
       },
       {
         "q": "What is Baachee.ai?",
