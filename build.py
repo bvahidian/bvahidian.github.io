@@ -30,8 +30,6 @@ ICONS = {
     "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
 }
 
-CURVE = "M0,262 C42,256 167,243 250,228 C333,213 417,192 500,170 C583,148 667,120 750,96 C833,72 958,36 1000,24"
-NODES = [("25%", "76%"), ("50%", "56.7%"), ("75%", "32%"), ("100%", "8%")]
 
 
 def e(s):
@@ -98,10 +96,6 @@ def page(c, css):
     nav += f'<li class="cta"><a class="book" href="{e(book_href)}"{book_attr}>{e(h["book_label"])}</a></li>'
 
     roles = '<span>/</span>'.join(f"<b>{e(r)}</b>" for r in h["roles"])
-    nodes = "".join(
-        f'<i class="node{" now" if i == len(NODES) - 1 else ""}" style="left:{x};top:{y};animation-delay:{0.9 + i * 0.4:.1f}s"></i>'
-        for i, (x, y) in enumerate(NODES))
-    steps = "".join(f"<li>{e(t)}</li>" for t in h["growth_steps"])
 
     a = c["approach"]
     loop = "".join(f'<article><h3>{e(st["title"])}</h3><p>{e(st["text"])}</p></article>' for st in a["steps"])
@@ -207,30 +201,18 @@ def page(c, css):
  <div class="hero">
   <div class="wrap">
    <div>
-    <p class="label">{e(h["eyebrow"])}</p>
-    <h1>{e(p["name"])}</h1>
-    <p class="roles">{roles}</p>
-    <p class="lead">{e(h["lead"])}</p>
-    <div class="actions">
+    <p class="label rise">{e(h["eyebrow"])}</p>
+    <h1 class="rise">{e(p["name"])}</h1>
+    <p class="roles rise">{roles}</p>
+    <p class="lead rise">{e(h["lead"])}</p>
+    <div class="actions rise">
      <a class="btn solid book" href="{e(book_href)}"{book_attr}>{e(h["book_label"])} <span aria-hidden="true">→</span></a>
      <a class="btn ghost" href="#cv">{e(h["cv_label"])}</a>
     </div>
    </div>
-   <figure class="portrait"><img src="{e(p["photo"])}" alt="{e(p["photo_alt"])}" width="480" height="600"></figure>
+   <figure class="portrait rise"><div class="frame"><img src="{e(p["photo"])}" alt="{e(p["photo_alt"])}" width="480" height="600"></div><figcaption>{e(h["portrait_caption"])}</figcaption></figure>
   </div>
-  <div class="wrap gwrap">
-   <figure class="growth" aria-label="The AI-native growth loop: {e(", ".join(h["growth_steps"]).lower())}">
-    <div class="plot">
-     <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
-      <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86672f" stop-opacity=".14"/><stop offset="1" stop-color="#86672f" stop-opacity="0"/></linearGradient></defs>
-      <path class="area" d="{CURVE} L1000,300 L0,300 Z"/>
-      <path class="curve" pathLength="1" d="{CURVE}"/>
-     </svg>
-     {nodes}
-    </div>
-    <ol class="steps">{steps}</ol>
-   </figure>
-  </div>
+  <div class="wrap"><div class="orn" aria-hidden="true"><i></i></div></div>
  </div>
 
  <section class="aff" aria-label="{e(aff["label"])}">
