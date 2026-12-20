@@ -1,0 +1,22 @@
+{
+  "_readme": "Text for the social media kit. Edit, then run: python3 social/render.py  (needs Google Chrome on this Mac). Images are written to social/out/ and shown on /kit/.",
+  "name": "Bahar Ay",
+  "handle": "@bvahidian",
+  "url": "bvahidian.github.io",
+  "eyebrow": "AI-native growth",
+  "roles": ["Co-founder, Baachee.ai", "Mentor, SaaS Bridge"],
+  "banner_line": "Helping consumer brands grow with AI.",
+  "quote": {"plain": "AI drafts.", "accent": "A person decides.", "end": "That is the whole difference."},
+  "announcement": {"label": "New essay · 2026", "title": "Why the AI-native agency matters in 2026", "cta": "Read it at bvahidian.github.io"},
+  "carousel": {
+    "title": "AI-native growth",
+    "subtitle": "The loop I use with consumer brands",
+    "steps": [
+      {"title": "Signal", "icon": "signal", "text": "AI reads customers, markets and data every day, not once a quarter."},
+      {"title": "Experiment", "icon": "experiment", "text": "Many small tests, shipped fast, instead of one big bet."},
+      {"title": "Learn", "icon": "learn", "text": "People judge what worked and why. AI keeps the record."},
+      {"title": "Scale", "icon": "scale", "text": "Put the budget behind what is proven, then start the loop again."}
+    ]
+  },
+  "story": {"label": "20 minutes", "title": "Book a call with me", "text": "Growth, AI or your next step.", "cta": "Link in bio"}
+}

@@ -5,7 +5,7 @@ Usage:  python3 build.py        -> writes the finished site to _site/
 Open _site/index.html to preview. GitHub Actions runs the same script on every
 merge to main and publishes _site/ to GitHub Pages. Standard library only.
 """
-import html, json, os, shutil, sys
+import html, json, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "_site")
@@ -19,16 +19,19 @@ AI_AND_SEARCH_BOTS = [
     "LinkedInBot", "Twitterbot", "facebookexternalhit", "Slackbot",
 ]
 
-ICONS = {
-    "linkedin": '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/>',
-    "instagram": '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>',
-    "x": '<path d="M4 4l16 16M20 4L4 20"/>',
-    "medium": '<circle cx="7.5" cy="12" r="5"/><ellipse cx="16.5" cy="12" rx="2.5" ry="5"/><path d="M21.5 7.5v9"/>',
-    "links": '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
-    "calendar": '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
-    "file": '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
-    "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
-}
+ICON_DIR = os.path.join(ROOT, "icons", "line")
+
+
+def load_icons():
+    out = {}
+    for f in sorted(os.listdir(ICON_DIR)):
+        if f.endswith(".svg"):
+            svg = open(os.path.join(ICON_DIR, f), encoding="utf-8").read()
+            out[f[:-4]] = re.search(r"<svg[^>]*>(.*)</svg>", svg, re.S).group(1).strip()
+    return out
+
+
+ICONS = load_icons()
 
 
 
@@ -36,8 +39,8 @@ def e(s):
     return html.escape(str(s), quote=True)
 
 
-def icon(name):
-    return f'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>'
+def icon(name, cls="ico"):
+    return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>'
 
 
 def ext(url):
@@ -98,7 +101,7 @@ def page(c, css):
     roles = '<span>/</span>'.join(f"<b>{e(r)}</b>" for r in h["roles"])
 
     a = c["approach"]
-    loop = "".join(f'<article><h3>{e(st["title"])}</h3><p>{e(st["text"])}</p></article>' for st in a["steps"])
+    loop = "".join(f'<article>{icon(st["icon"], "step-ico") if st.get("icon") else ""}<h3>{e(st["title"])}</h3><p>{e(st["text"])}</p></article>' for st in a["steps"])
 
     aff = c["affiliations"]
     aff_items = ""
@@ -113,14 +116,15 @@ def page(c, css):
     work = ""
     for it in w["items"]:
         link = f' <a href="{e(it["link"])}"{ext(it["link"])}>{e(it["link_label"])}</a>' if it["link"] else ""
-        work += f'<article class="role"><p class="when">{e(it["kicker"])}</p><h3>{e(it["title"])}</h3><p>{e(it["text"])}{link}</p></article>'
+        ico = icon(it["icon"], "role-ico") if it.get("icon") else ""
+        work += f'<article class="role">{ico}<p class="when">{e(it["kicker"])}</p><h3>{e(it["title"])}</h3><p>{e(it["text"])}{link}</p></article>'
 
     wr = c["writing"]
     posts = ""
     for po in wr["posts"]:
         title = f'<a href="{e(po["url"])}"{ext(po["url"])}>{e(po["title"])}</a>' if po["url"] else e(po["title"])
         status = f'<span class="soon-tag">{e(po["status"])}</span>' if po["status"] else ""
-        posts += (f'<article class="post"><p class="meta">{e(po["kind"])} · {e(po["year"])}</p>'
+        posts += (f'<article class="post"><p class="meta">{icon("writing")}{e(po["kind"])} · {e(po["year"])}</p>'
                   f'<div><h3>{title}</h3><p>{e(po["summary"])}</p>{status}</div></article>')
 
     cv = c["cv"]
@@ -206,8 +210,8 @@ def page(c, css):
     <p class="roles rise">{roles}</p>
     <p class="lead rise">{e(h["lead"])}</p>
     <div class="actions rise">
-     <a class="btn solid book" href="{e(book_href)}"{book_attr}>{e(h["book_label"])} <span aria-hidden="true">→</span></a>
-     <a class="btn ghost" href="#cv">{e(h["cv_label"])}</a>
+     <a class="btn solid book" href="{e(book_href)}"{book_attr}>{icon("calendar")}{e(h["book_label"])}{icon("arrow-right")}</a>
+     <a class="btn ghost" href="#cv">{icon("file")}{e(h["cv_label"])}</a>
     </div>
    </div>
    <figure class="portrait rise"><div class="frame"><img src="{e(p["photo"])}" alt="{e(p["photo_alt"])}" width="480" height="600"></div><figcaption>{e(h["portrait_caption"])}</figcaption></figure>
@@ -263,7 +267,7 @@ def page(c, css):
    <div class="cv-box">
     <p>{e(cv["box_text"])}</p>
     <div class="actions">
-     <a class="btn ghost" href="{e(linkedin)}" target="_blank" rel="noopener">{e(cv["linkedin_label"])}</a>
+     <a class="btn ghost" href="{e(linkedin)}" target="_blank" rel="noopener">{icon("linkedin")}{e(cv["linkedin_label"])}</a>
      {pdf}
     </div>
    </div>
@@ -290,7 +294,7 @@ def page(c, css):
    <a class="btn ghost-light" href="#cv">{icon("file")}{e(h["cv_label"])}</a>
   </div>
   <ul class="f-links">{social}</ul>
-  <div class="fine"><span>{e(c["footer"]["copyright"])}</span><a href="#top">{e(c["footer"]["back_to_top"])}</a></div>
+  <div class="fine"><span>{e(c["footer"]["copyright"])}</span><span class="fine-links"><a href="kit/">{e(c["footer"]["kit"])}</a><a href="#top">{e(c["footer"]["back_to_top"])}</a></span></div>
  </div>
 </footer>
 
@@ -376,6 +380,10 @@ def check(c):
             errors.append(f"{a['name']}: schema must be founder, affiliation or alumniOf")
     if c.get("cv_pdf") and not os.path.exists(os.path.join(ROOT, c["cv_pdf"])):
         errors.append(f"cv_pdf file not found: {c['cv_pdf']}")
+    used = [s.get("icon") for s in c.get("approach", {}).get("steps", [])] + [w.get("icon") for w in c.get("work", {}).get("items", [])]
+    for name in [u for u in used if u]:
+        if name not in ICONS:
+            errors.append(f"unknown icon '{name}' (see icons/line/)")
     for x in c.get("social", []):
         if x["icon"] not in ICONS:
             errors.append(f"unknown icon '{x['icon']}' (use one of: {', '.join(ICONS)})")
@@ -403,6 +411,13 @@ def main():
         "robots.txt": robots(c), "sitemap.xml": sitemap(c), "site.webmanifest": manifest(c),
         ".nojekyll": "",
     }
+    sys.path.insert(0, os.path.join(ROOT, "src"))
+    import kit
+    os.makedirs(os.path.join(OUT, "kit"))
+    files["kit/index.html"] = kit.build(c, css, ICONS, ROOT)
+    social = os.path.join(ROOT, "social", "out")
+    if os.path.isdir(social):
+        shutil.copytree(social, os.path.join(OUT, "kit", "social"))
     for name, text in files.items():
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
             f.write(text)

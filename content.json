@@ -46,10 +46,10 @@
     "heading": "AI-native growth",
     "intro": "Growth used to run on quarterly plans. Now it runs as a loop: AI does the volume, people make the calls, and every turn makes the next one faster.",
     "steps": [
-      {"title": "Signal", "text": "AI reads customers, markets and data every day, not once a quarter."},
-      {"title": "Experiment", "text": "Many small tests, shipped fast, instead of one big bet."},
-      {"title": "Learn", "text": "People judge what worked and why. AI keeps the record."},
-      {"title": "Scale", "text": "Put the budget behind what is proven, then start the loop again."}
+      {"title": "Signal", "icon": "signal", "text": "AI reads customers, markets and data every day, not once a quarter."},
+      {"title": "Experiment", "icon": "experiment", "text": "Many small tests, shipped fast, instead of one big bet."},
+      {"title": "Learn", "icon": "learn", "text": "People judge what worked and why. AI keeps the record."},
+      {"title": "Scale", "icon": "scale", "text": "Put the budget behind what is proven, then start the loop again."}
     ],
     "motto_plain": "AI drafts.",
     "motto_accent": "A person decides.",
@@ -71,9 +71,9 @@
     "heading": "What I do",
     "intro": "Building, mentoring and growing, with one question at the centre: how do consumer brands grow in the age of AI?",
     "items": [
-      {"kicker": "Co-founder", "title": "Baachee.ai", "text": "The AI-native agency that builds and grows consumer brands.", "link_label": "baachee.ai", "link": "https://www.baachee.ai"},
-      {"kicker": "Mentor", "title": "SaaS Bridge", "text": "Mentoring founders on growth and product.", "link_label": "", "link": ""},
-      {"kicker": "10+ years", "title": "Growth and product", "text": "Founder Institute alum (2021).", "link_label": "", "link": ""}
+      {"kicker": "Co-founder", "icon": "cofounder", "title": "Baachee.ai", "text": "The AI-native agency that builds and grows consumer brands.", "link_label": "baachee.ai", "link": "https://www.baachee.ai"},
+      {"kicker": "Mentor", "icon": "mentor", "title": "SaaS Bridge", "text": "Mentoring founders on growth and product.", "link_label": "", "link": ""},
+      {"kicker": "10+ years", "icon": "growth", "title": "Growth and product", "text": "Founder Institute alum (2021).", "link_label": "", "link": ""}
     ]
   },
 
@@ -125,6 +125,7 @@
 
   "footer": {
     "copyright": "© 2026 Bahar Ay",
+    "kit": "Brand kit",
     "back_to_top": "Back to top"
   }
 }
