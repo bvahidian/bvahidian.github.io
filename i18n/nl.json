@@ -43,7 +43,7 @@
     "eyebrow": "AI-native groei",
     "roles": [
       "Co-Founder & CEO, Baachee.ai",
-      "Mentor, SaaS Bridge"
+      "Groeimentor"
     ],
     "lead": "Ik help consumentenmerken groeien met AI. Ruim tien jaar in groei en product, nu bouw ik een AI-native bureau en begeleid ik de oprichters van morgen.",
     "book_label": "Plan een gesprek",
@@ -83,7 +83,11 @@
     "tool": {
       "label": "Pulse",
       "text": "Tracker: hoe de LLM-aanbieders groei veranderen"
-    }
+    },
+    "quote": [
+      "AI doet het volume.",
+      "Mensen nemen de beslissingen."
+    ]
   },
   "approach": {
     "label": "Aanpak",

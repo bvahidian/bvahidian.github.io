@@ -329,7 +329,11 @@ def page(c, css, lang):
     <p class="label">{e(h["eyebrow"])}</p>
     <h1 class="rise">{e(p["name"])}</h1>
     <p class="roles">{roles}</p>
-    <p class="lead">{e(h["lead"])}</p>
+    <figure class="hq">
+     <svg class="hq-mark" viewBox="0 0 48 40" aria-hidden="true"><path d="M4 38V22C4 11 9 4 19 2l1.6 4C14 8 11.5 12.6 11.5 19H20v19zm24 0V22c0-11 5-18 15-20l1.6 4C38 8 35.5 12.6 35.5 19H44v19z"/></svg>
+     <blockquote><p><span>{e(h["quote"][0])}</span> <em>{e(h["quote"][1])}</em></p></blockquote>
+     <figcaption><p class="hq-lead">{e(h["lead"])}</p><p class="hq-sign"><b class="cv-dot" aria-hidden="true"></b>{e(p["name"])}<span>{e(h["roles"][0]).replace("Baachee.ai", '<i lang="en">Baachee.ai</i>')}</span></p></figcaption>
+    </figure>
     <ul class="chips" aria-label="{e(h["eyebrow"])}">{chips}</ul>
     <div class="actions">
      <a class="btn solid book big" href="{e(book_href)}"{book_attr}>{icon("calendar")}<span>{e(h["book_label"])}<small>{e(h["book_note"])}</small></span>{icon("arrow-right")}</a>
