@@ -189,8 +189,16 @@ footer a:focus-visible{outline-color:var(--brass-light)}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq p{margin:0 0 24px;color:var(--body);max-width:40em}
 
+/* Icons */
+.btn .ico{width:17px;height:17px;stroke-width:1.5}
+.btn .ico:last-child:not(:first-child){transition:transform .25s var(--ease)}
+.btn:hover .ico:last-child:not(:first-child){transform:translateX(3px)}
+.step-ico,.role-ico{width:28px;height:28px;fill:none;stroke:var(--brass);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;display:block;margin-bottom:18px}
+.post .meta{display:flex;align-items:center;gap:8px}
+.post .meta .ico{width:15px;height:15px;stroke:var(--brass)}
+
 /* Social icons */
-.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .f-links a{display:inline-flex;align-items:center;gap:8px}
 
 @media(max-width:900px){.aff ul{grid-template-columns:1fr 1fr;row-gap:36px}.aff li:nth-child(3){padding-left:0;border-left:0}}
@@ -198,3 +206,4 @@ footer a:focus-visible{outline-color:var(--brass-light)}
 
 @media(min-width:1800px){body{zoom:1.15}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+.fine-links{display:flex;gap:24px}
