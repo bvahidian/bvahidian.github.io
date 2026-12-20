@@ -381,6 +381,7 @@ def page(c, css, lang):
   </div>
  </section>
 
+ {pulsemod.banner(c, e, icon)}
  {pulsemod.teaser(c, e, icon)}
  <section id="writing" aria-labelledby="writing-h">
   <div class="wrap">

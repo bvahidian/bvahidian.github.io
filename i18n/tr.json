@@ -249,6 +249,8 @@
     "updated": "Güncelleme: Aralık 2026",
     "source": "Kaynak",
     "jump": [
+      "Son gelişmeler",
+      "2027",
       "Sağlayıcılar",
       "Değişenler",
       "Derinlemesine",
@@ -566,6 +568,90 @@
           }
         ]
       }
-    ]
+    ],
+    "lt_label": "Son gelişmeler",
+    "lt_heading": "2026'nın son çeyreği, ay ay.",
+    "lt_intro": "Çeyreğin önemli hamleleri; markalar ve ajanslar için ne anlama geldiğine göre seçildi.",
+    "lt_means": "Ne demek",
+    "months": [
+      {
+        "month": "Ekim",
+        "items": [
+          {
+            "date": "28 Eki",
+            "title": "Ajanslar ikiye ayrılıyor",
+            "text": "Forrester'ın 2027 ajans öngörüsü: ajanslar ya orkestra şefi ya uygulayıcı olacak. B2C pazarlama karar vericilerinin %67'si yaratıcı ve prodüksiyon işlerini şirket içine almayı önümüzdeki 12 ayın öncelikleri arasında görüyor.",
+            "means": "Sadece uygulama yapan ajanslar, işi şirket içi yapay zekâya kaptırıyor.",
+            "source": "Forrester, Eki 2026"
+          }
+        ]
+      },
+      {
+        "month": "Kasım",
+        "items": [
+          {
+            "date": "30 Kas",
+            "title": "Yapay zekâdan gelen alıcı daha çok alıyor",
+            "text": "Adobe'ye göre Cyber Monday'de yapay zekâ kaynaklı ziyaretler, ABD perakende sitelerinde diğer trafikten %72 daha iyi dönüştü. Bir yıl önce bu fark %17'ydi.",
+            "means": "Yapay zekâ yanıtları artık gezgin değil, alıcı gönderiyor.",
+            "source": "CMSWire, Adobe verisi, Kas 2026"
+          }
+        ]
+      },
+      {
+        "month": "Aralık",
+        "items": [
+          {
+            "date": "3 Ara",
+            "title": "Ajan araştırıyor, insan ödüyor",
+            "text": "Cyber Monday'de yapay zekâdan gelen trafik yıllık %91 arttı (Adobe); ama Adyen'de işlemlerin %0,5'inden azı ajanlar tarafından tamamlandı.",
+            "means": "Öneriyi kazanın; satış hâlâ sizin sitenizde gerçekleşiyor.",
+            "source": "CNBC, Ara 2026"
+          },
+          {
+            "date": "19 Ara",
+            "title": "ChatGPT for Marketing",
+            "text": "OpenAI, bir kampanyayı marka kılavuzundan bitmiş kreatife taşıyan bir pazarlama çalışma alanı yayınladı; Adobe, Canva, Figma, HubSpot ve Shopify dahil yaklaşık 50 araca bağlı.",
+            "means": "Model şirketi artık ajansın iş akışını satıyor.",
+            "source": "PPC Land, Ara 2026"
+          }
+        ]
+      }
+    ],
+    "y_heading": "2027 markalardan ne isteyecek?",
+    "y_intro": "Gelecek yıl için beş öngörü. Tahminler kaynaklarına bağlı; geri kalanı benim görüşüm ve öyle işaretli.",
+    "y_fact": "Tahmin",
+    "y_view": "Görüşüm",
+    "predictions": [
+      {
+        "title": "Ajanslar ayrışıyor",
+        "text": "Forrester, ajansların orkestra şefi ya da uygulayıcı olarak ayrışmasını ve büyük şirketlerin şablon içerik üretiminin %60'a kadarını içeri almasını bekliyor.",
+        "source": "Forrester, Eki 2026"
+      },
+      {
+        "title": "Her teklifte yapay zekâ",
+        "text": "Forrester, ajans ihalelerinin dörtte üçünün yapay zekâ dönüşümü uzmanlığı şartı koymasını bekliyor.",
+        "source": "Forrester, Eki 2026"
+      },
+      {
+        "title": "Uygulamalara daha az giriş",
+        "text": "Gartner, yapay zekâ asistanları nedeniyle mobil uygulama kullanımının 2027'ye kadar %25 düşeceğini öngördü.",
+        "source": "Gartner, Oca 2025"
+      },
+      {
+        "title": "Önerilmek, sıralanmaktan önemli",
+        "text": "Markalar, arama sıralamasının yanında yapay zekâ yanıtlarındaki paylarını da ölçecek; çünkü yapay zekâdan gelen ziyaretçi zaten daha iyi dönüşüyor."
+      },
+      {
+        "title": "Ajan araştırır, insan satın alır",
+        "text": "Araştırma ve karşılaştırmayı ajanlar yapacak; güven ve ödeme altyapısı yetişene kadar satın alma kararı insanda kalacak."
+      }
+    ],
+    "y_banner": {
+      "kicker": "Öngörü",
+      "title": "2027 için beş öngörü",
+      "text": "2026'nın son çeyreği ay ay ve gelecek yılın markalardan isteyecekleri.",
+      "cta": "Öngörüyü oku"
+    }
   }
 }

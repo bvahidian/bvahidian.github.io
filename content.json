@@ -383,6 +383,8 @@
     "updated": "Updated December 2026",
     "source": "Source",
     "jump": [
+      "Latest",
+      "2027",
       "Providers",
       "Disrupted",
       "Deep dive",
@@ -813,7 +815,108 @@
           }
         ]
       }
-    ]
+    ],
+    "lt_label": "Latest",
+    "lt_heading": "Q4 2026, month by month.",
+    "lt_intro": "The quarter's moves, filtered for what they mean for brands and agencies.",
+    "lt_means": "So what",
+    "months": [
+      {
+        "month": "October",
+        "items": [
+          {
+            "date": "28 Oct",
+            "value": "67%",
+            "title": "Agencies split in two",
+            "text": "Forrester's 2027 agency forecast: agencies become orchestrators or executors. 67% of B2C marketing decision-makers call insourcing creative and production a high priority for the next 12 months.",
+            "means": "Execution-only agencies lose work to in-house AI.",
+            "source": "Forrester, Oct 2026",
+            "url": "https://www.forrester.com/blogs/predictions-2027-marketing-agencies-divide-between-orchestration-and-execution/"
+          }
+        ]
+      },
+      {
+        "month": "November",
+        "items": [
+          {
+            "date": "30 Nov",
+            "value": "+72%",
+            "title": "AI shoppers buy more",
+            "text": "On Cyber Monday, visits from AI sources to US retail sites converted 72% better than other traffic, up from 17% a year earlier, according to Adobe.",
+            "means": "AI answers now send buyers, not browsers.",
+            "source": "CMSWire, reporting Adobe, Nov 2026",
+            "url": "https://www.cmswire.com/digital-experience/who-won-black-friday-conversions-ai-in-a-landslide/"
+          }
+        ]
+      },
+      {
+        "month": "December",
+        "items": [
+          {
+            "date": "3 Dec",
+            "value": "<0.5%",
+            "title": "Agents ask, people pay",
+            "text": "AI-referred traffic to US retail rose 91% year on year on Cyber Monday (Adobe), yet Adyen saw less than 0.5% of transactions completed by agents.",
+            "means": "Win the recommendation; the sale still happens on your site.",
+            "source": "CNBC, Dec 2026",
+            "url": "https://www.cnbc.com/2026/12/03/black-friday-ai-agent-sales.html"
+          },
+          {
+            "date": "19 Dec",
+            "value": "~50",
+            "title": "ChatGPT for Marketing",
+            "text": "OpenAI launched a marketing workspace that takes a campaign from brand guidelines to finished creative, connected to nearly 50 tools including Adobe, Canva, Figma, HubSpot and Shopify.",
+            "means": "The model maker now sells the agency's workflow.",
+            "source": "PPC Land, Dec 2026",
+            "url": "https://ppc.land/openai-takes-chatgpt-into-marketing-as-anthropic-exposes-390-army-job-ads/"
+          }
+        ]
+      }
+    ],
+    "y_label": "2027",
+    "y_heading": "What 2027 will ask of brands.",
+    "y_intro": "Five calls for next year. Forecasts are linked to their source; the rest is my view and marked as such.",
+    "y_fact": "Forecast",
+    "y_view": "My view",
+    "predictions": [
+      {
+        "kind": "fact",
+        "title": "Agencies split",
+        "text": "Forrester expects agencies to become orchestrators or executors, with enterprises bringing up to 60% of templated content production in-house.",
+        "source": "Forrester, Oct 2026",
+        "url": "https://www.forrester.com/blogs/predictions-2027-marketing-agencies-divide-between-orchestration-and-execution/"
+      },
+      {
+        "kind": "fact",
+        "title": "AI in every pitch",
+        "text": "Forrester expects three-fourths of agency RFPs to require AI transformation expertise.",
+        "source": "Forrester, Oct 2026",
+        "url": "https://www.forrester.com/blogs/predictions-2027-marketing-agencies-divide-between-orchestration-and-execution/"
+      },
+      {
+        "kind": "fact",
+        "title": "Fewer app visits",
+        "text": "Gartner predicted that mobile app usage will fall 25% by 2027 because of AI assistants.",
+        "source": "Gartner, Jan 2025",
+        "url": "https://www.gartner.com/en/newsroom/press-releases/2025-01-15-gartner-predicts-mobile-app-usage-will-decrease-25-percent-due-to-ai-assistants-by-2027"
+      },
+      {
+        "kind": "view",
+        "title": "Recommended beats ranked",
+        "text": "Brands will track their share of AI answers next to search rank, because AI-referred visitors already convert better."
+      },
+      {
+        "kind": "view",
+        "title": "Agents scout, people buy",
+        "text": "Agents will research and compare; the checkout stays with people until trust and payments catch up."
+      }
+    ],
+    "y_banner": {
+      "kicker": "Outlook",
+      "title": "Five calls for 2027",
+      "text": "Q4 2026 month by month, and what next year will ask of brands.",
+      "cta": "Read the outlook"
+    }
   },
   "analytics": {
     "gtm_id": "GTM-NSFVJL7L",
