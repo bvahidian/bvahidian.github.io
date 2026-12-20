@@ -42,7 +42,37 @@
     "book_label": "Plan een gesprek",
     "book_note": "20 minuten, gratis",
     "portrait_caption": "Medeoprichter & Mentor",
-    "card_label": "Visitekaartje"
+    "card_label": "Visitekaartje",
+    "status": "Open voor gesprekken",
+    "chips": [
+      {
+        "label": "AI-native groei"
+      },
+      {
+        "label": "Groeimarketing"
+      },
+      {
+        "label": "Product"
+      },
+      {
+        "label": "Consumentenmerken"
+      },
+      {
+        "label": "Oprichters begeleiden"
+      }
+    ],
+    "facts": [
+      {
+        "label": "jaar in groei en product"
+      },
+      {
+        "label": "Alumna van Founder Institute"
+      },
+      {
+        "label": "pijlers bij Baachee: bouwen, automatiseren, groeien"
+      }
+    ],
+    "facts_label": "In cijfers"
   },
   "approach": {
     "label": "Aanpak",

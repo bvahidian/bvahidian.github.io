@@ -90,7 +90,45 @@
     "book_label": "Book a call",
     "book_note": "20 minutes, free",
     "portrait_caption": "Co-founder & Mentor",
-    "card_label": "Business card"
+    "card_label": "Business card",
+    "status": "Open for calls",
+    "chips": [
+      {
+        "label": "AI-native growth",
+        "icon": "spark"
+      },
+      {
+        "label": "Growth marketing",
+        "icon": "growth"
+      },
+      {
+        "label": "Product",
+        "icon": "briefcase"
+      },
+      {
+        "label": "Consumer brands",
+        "icon": "user"
+      },
+      {
+        "label": "Mentoring founders",
+        "icon": "mentor"
+      }
+    ],
+    "facts": [
+      {
+        "value": "10+",
+        "label": "years in growth and product"
+      },
+      {
+        "value": "2021",
+        "label": "Founder Institute alum"
+      },
+      {
+        "value": "3",
+        "label": "pillars at Baachee: build, automate, grow"
+      }
+    ],
+    "facts_label": "In numbers"
   },
   "approach": {
     "label": "Approach",
