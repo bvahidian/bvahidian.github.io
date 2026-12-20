@@ -85,6 +85,20 @@ def consent_banner(c):
             "try{localStorage.setItem('ba-consent',c)}catch(e){}if(c==='granted')gtag('consent','update',{analytics_storage:'granted'});b.hidden=true})})();</script>")
 
 
+def agency_cover(c, po):
+    """Essay cover: a still, minimal Baachee mark: one ring, four loop points, the spark and the Baachee dot."""
+    cv = c["writing"]["cover"]
+    pts = [(200, 58), (342, 200), (200, 342), (58, 200)]
+    nodes = "".join(f'<rect x="{x-4}" y="{y-4}" width="8" height="8" transform="rotate(45 {x} {y})"/>' for x, y in pts)
+    pillars = '<i aria-hidden="true"></i>'.join(f"<span>{e(p)}</span>" for p in cv["pillars"])
+    return (f'<div class="cover-ph cv" aria-hidden="true">'
+            f'<p class="cv-brand"><b class="cv-dot"></b>{e(cv["brand"])}</p><p class="cv-line">{e(cv["line"])}</p>'
+            f'<svg class="cv-orbit" viewBox="0 0 400 400"><circle class="cv-r1" cx="200" cy="200" r="142"/>'
+            f'<g class="cv-nodes">{nodes}</g><g transform="translate(152 152) scale(4)" class="cv-spark">{ICONS["spark"]}</g></svg>'
+            f'<p class="cv-pillars">{pillars}</p>'
+            f'<span class="cp-kicker">{e(po["kind"])} · {e(po["year"])}</span></div>')
+
+
 def logo_mark():
     svg = open(os.path.join(ROOT, "icons", "logo", "mark-tight.svg"), encoding="utf-8").read()
     return svg.replace("<svg ", '<svg class="mark" aria-hidden="true" ', 1)
@@ -200,9 +214,7 @@ def page(c, css, lang):
         if po.get("image"):
             cover = f'<span class="sk" style="position:absolute;inset:0"><img src="{pre}{e(po["image"])}" alt="{e(po.get("image_alt", ""))}" loading="lazy"></span>'
         else:  # designed placeholder until a cover image is set in content.json
-            cover = (f'<div class="cover-ph" aria-hidden="true"><span class="cp-grid"></span><span class="cp-ring r1"></span>'
-                     f'<span class="cp-ring r2"></span><span class="cp-ring r3"></span>{icon("spark", "cp-ico")}'
-                     f'<span class="cp-kicker">{e(po["kind"])} · {e(po["year"])}</span></div>')
+            cover = agency_cover(c, po)
         tags = "".join(f"<li>{e(t)}</li>" for t in po.get("tags", []))
         posts += (f'<article class="post-card{" featured" if i == 0 else ""}"><figure class="cover">{cover}</figure>'
                   f'<div class="post-body"><p class="meta">{icon("writing")}{e(po["kind"])} · {e(po["year"])}'
@@ -323,6 +335,7 @@ def page(c, css, lang):
      <a class="btn solid book big" href="{e(book_href)}"{book_attr}>{icon("calendar")}<span>{e(h["book_label"])}<small>{e(h["book_note"])}</small></span>{icon("arrow-right")}</a>
      <a class="btn ghost big" href="#card">{icon("user")}{e(h["card_label"])}</a>
     </div>
+    <a class="hero-tool" href="{e(h["tool"]["href"])}"><span class="ico-tile">{icon("signal", "step-ico")}</span><span class="ht-copy"><b>{e(h["tool"]["label"])}<span class="pt-dot" aria-hidden="true"></span></b><span>{e(h["tool"]["text"])}</span></span>{icon("arrow-right")}</a>
     <div class="profiles"><p class="profiles-label">{e(ui["find_me"])}</p><ul class="hero-social" aria-label="{e(ui["profiles"])}">{hero_social}</ul></div>
    </div>
    <figure class="portrait"><div class="frame sk"><img src="{pre}{e(p["photo"])}" alt="{e(p["photo_alt"])}" width="480" height="600"></div><figcaption>{e(h["portrait_caption"])}</figcaption></figure>

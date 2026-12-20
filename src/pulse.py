@@ -6,7 +6,7 @@ def teaser(c, e, icon):
     pu = c["pulse"]
     t = pu["teaser"]
     stats = "".join(
-        f'<li><b>{e(s["value"])}</b><span>{e(s["text"])}</span></li>' for s in pu["signals"][:3])
+        f'<li><b>{e(s["value"])}</b><span><em>{e(s["name"])}</em> {e(s["text"])}</span></li>' for s in pu["providers"][:3])
     return f"""
  <section id="pulse" class="pulse-teaser" aria-labelledby="pulse-h">
   <div class="wrap">
@@ -45,21 +45,41 @@ def page(c, css, lang, h):
         else:
             nav += f'<li><a href="{home}{e(href)}">{e(n["label"])}</a></li>'
     nav += f'<li class="cta"><a class="book" href="{e(book)}"{ext(book)}>{e(c["hero"]["book_label"])}</a></li>'
-    ids = ["signals", "shifts", "toolkit", "concepts"]
+    ids = ["providers", "disrupted", "deepdive", "future", "response", "concepts"]
     jump = "".join(f'<li><a href="#{i}">{e(t)}</a></li>' for i, t in zip(ids, pu["jump"]))
+    src = lambda name, url: f'<a class="sig-src" href="{e(url)}" target="_blank" rel="noopener">{e(pu["source"])}: {e(name)}{icon("arrow-up-right")}</a>'
 
-    sig = ""
-    for i, x in enumerate(pu["signals"]):
-        sig += (f'<li class="sig sig-{e(x["topic"])}"><span class="sig-topic">{e(pu["topics"][x["topic"]])}</span>'
-                f'<b class="sig-val">{e(x["value"])}</b><p>{e(x["text"])}</p>'
-                f'<a class="sig-src" href="{e(x["url"])}" target="_blank" rel="noopener">{e(pu["source"])}: {e(x["source"])}{icon("arrow-up-right")}</a></li>')
-    shifts = "".join(
-        f'<li><span class="ico-tile">{icon(x["icon"], "step-ico")}</span><div><h3>{e(x["title"])}</h3><p>{e(x["text"])}</p></div><span class="sh-n" aria-hidden="true">0{i+1}</span></li>'
-        for i, x in enumerate(pu["shifts"]))
-    tools = "".join(
-        f'<li><span class="ico-tile">{icon(x["icon"], "step-ico")}</span><h3>{e(x["title"])}</h3><p>{e(x["text"])}</p>'
-        f'<ul class="tk-ex">{"".join(f"<li>{e(t)}</li>" for t in x["examples"])}</ul></li>'
-        for x in pu["tools"])
+    prov = "".join(
+        f'<li class="pv"><p class="pv-top"><span class="pv-name">{e(x["name"])}</span><span class="pv-tag">{e(x["tag"])}</span></p>'
+        f'<b class="sig-val">{e(x["value"])}</b><p class="pv-text">{e(x["text"])}</p>'
+        f'<p class="pv-dis"><span>{e(pu["disrupts"])}</span>{e(x["disrupts"])}</p>{src(x["source"], x["url"])}</li>'
+        for x in pu["providers"])
+    sig = "".join(
+        f'<li class="sig sig-{e(x["topic"])}"><span class="sig-topic">{e(pu["topics"][x["topic"]])}</span>'
+        f'<b class="sig-val">{e(x["value"])}</b><p>{e(x["text"])}</p>{src(x["source"], x["url"])}</li>'
+        for x in pu["signals"])
+    dis = "".join(
+        f'<li><span class="ico-tile">{icon(x["icon"], "step-ico")}</span><h3>{e(x["area"])}</h3>'
+        f'<div class="ds-row"><p class="ds-b"><span>{e(pu["before"])}</span>{e(x["before"])}</p>{icon("arrow-right")}'
+        f'<p class="ds-n"><span>{e(pu["now"])}</span>{e(x["now"])}</p></div></li>'
+        for x in pu["disrupted"])
+    dd = ""
+    for g in pu["deepdive"]:
+        rows = "".join(
+            f'<li><b class="dd-val">{e(x["value"])}</b><div><p class="dd-text">{e(x["text"])}</p>'
+            f'<p class="dd-means"><span>{e(pu["means"])}</span>{e(x["means"])}</p>{src(x["source"], x["url"])}</div></li>'
+            for x in g["items"])
+        dd += f'<div class="dd-col"><h3>{e(g["group"])}</h3><ul>{rows}</ul></div>'
+    fut = ""
+    for i, o in enumerate(pu["outlook"]):
+        ev = "".join(f'<li><a href="{e(v["url"])}" target="_blank" rel="noopener">{icon("check")}<span>{e(v["text"])}</span></a></li>' for v in o["evidence"])
+        fut += (f'<li class="ft"><span class="ft-node" aria-hidden="true"></span><p class="ft-when">{e(o["when"])}</p>'
+                f'<div class="ft-view"><span class="ft-tag">{e(pu["legend_view"])}</span><h3>{e(o["title"])}</h3><p>{e(o["text"])}</p></div>'
+                f'<div class="ft-ev"><p class="ft-k">{e(pu["evidence"])}</p><ul>{ev}</ul></div>'
+                f'<p class="ft-watch"><span>{e(pu["watch"])}</span>{e(o["watch"])}</p></li>')
+    resp = "".join(
+        f'<li><span class="ico-tile">{icon(x["icon"], "step-ico")}</span><h3>{e(x["title"])}</h3><p>{e(x["text"])}</p></li>'
+        for x in pu["response"])
     concepts = "".join(f'<div><dt>{e(x["term"])}</dt><dd>{e(x["text"])}</dd></div>' for x in pu["concepts"])
     social = "".join(f'<li><a href="{e(x["url"])}" target="_blank" rel="me noopener">{icon(x["icon"])}<span>{e(x["name"])}</span></a></li>' for x in c["social"])
 
@@ -141,24 +161,40 @@ def page(c, css, lang, h):
   </div>
  </section>
 
- <section id="signals" class="pu-sec obs" aria-labelledby="signals-h">
+ <section id="providers" class="pu-sec obs" aria-labelledby="providers-h">
   <div class="wrap">
-   <div class="sec-head"><div><p class="label">{e(pu["sig_label"])}</p><h2 id="signals-h">{e(pu["sig_heading"])}</h2></div><p class="sec-intro">{e(pu["sig_intro"])}</p></div>
-   <ul class="sig-grid">{sig}</ul>
+   <div class="sec-head"><div><p class="label">{e(pu["pv_label"])}</p><h2 id="providers-h">{e(pu["pv_heading"])}</h2></div><p class="sec-intro">{e(pu["pv_intro"])}</p></div>
+   <ul class="pv-grid">{prov}</ul>
+   <div class="mk"><p class="mk-label">{e(pu["sig_label"])} · {e(pu["sig_heading"])}</p><ul class="sig-grid three">{sig}</ul></div>
   </div>
  </section>
 
- <section id="shifts" class="pu-sec obs" aria-labelledby="shifts-h">
+ <section id="disrupted" class="pu-sec obs" aria-labelledby="disrupted-h">
   <div class="wrap">
-   <div class="sec-head"><div><p class="label">{e(pu["sh_label"])}</p><h2 id="shifts-h">{e(pu["sh_heading"])}</h2></div><p class="sec-intro">{e(pu["sh_intro"])}</p></div>
-   <ol class="shifts">{shifts}</ol>
+   <div class="sec-head"><div><p class="label">{e(pu["ds_label"])}</p><h2 id="disrupted-h">{e(pu["ds_heading"])}</h2></div><p class="sec-intro">{e(pu["ds_intro"])}</p></div>
+   <ul class="ds-grid">{dis}</ul>
   </div>
  </section>
 
- <section id="toolkit" class="pu-sec obs" aria-labelledby="toolkit-h">
+ <section id="deepdive" class="pu-sec" aria-labelledby="deepdive-h">
   <div class="wrap">
-   <div class="sec-head"><div><p class="label">{e(pu["tk_label"])}</p><h2 id="toolkit-h">{e(pu["tk_heading"])}</h2></div><p class="sec-intro">{e(pu["tk_intro"])}</p></div>
-   <ul class="tk-grid">{tools}</ul>
+   <div class="sec-head"><div><p class="label">{e(pu["dd_label"])}</p><h2 id="deepdive-h">{e(pu["dd_heading"])}</h2></div><p class="sec-intro">{e(pu["dd_intro"])}</p></div>
+   <div class="dd-grid">{dd}</div>
+  </div>
+ </section>
+
+ <section id="future" class="pu-sec pu-dark" aria-labelledby="future-h">
+  <div class="wrap">
+   <div class="sec-head"><div><p class="label">{e(pu["ol_label"])}</p><h2 id="future-h">{e(pu["ol_heading"])}</h2></div><div><p class="sec-intro">{e(pu["ol_intro"])}</p>
+   <p class="ft-legend"><span class="lg-fact">{icon("check")}{e(pu["legend_fact"])}</span><span class="lg-view"><i aria-hidden="true"></i>{e(pu["legend_view"])}</span></p></div></div>
+   <ol class="ft-track">{fut}</ol>
+  </div>
+ </section>
+
+ <section id="response" class="pu-sec obs" aria-labelledby="response-h">
+  <div class="wrap">
+   <div class="sec-head"><div><p class="label">{e(pu["rs_label"])}</p><h2 id="response-h">{e(pu["rs_heading"])}</h2></div><p class="sec-intro">{e(pu["rs_intro"])}</p></div>
+   <ul class="rs-grid">{resp}</ul>
   </div>
  </section>
 
