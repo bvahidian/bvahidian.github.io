@@ -117,7 +117,7 @@ def page(c, css, lang, h):
 
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "@id": here + "#article", "headline": pu["heading"], "description": pu["description"],
-         "inLanguage": lang["code"], "url": here, "image": s["url"] + s["og_image"], "dateModified": s["updated"],
+         "inLanguage": lang["code"], "url": here, "image": s["url"] + s["og_pulse"], "dateModified": s["updated"],
          "author": {"@id": s["url"] + "#person"}, "publisher": {"@id": s["url"] + "#person"},
          "isPartOf": {"@type": "WebSite", "url": s["url"], "name": p["name"]},
          "about": ["AI-native agency", "Growth marketing", "Generative engine optimization", "Marketing technology"],
@@ -148,16 +148,19 @@ def page(c, css, lang, h):
 <meta property="og:description" content="{e(pu["description"])}">
 <meta property="og:url" content="{e(here)}">
 <meta property="og:locale" content="{lang["locale"]}">
-<meta property="og:image" content="{e(s["url"] + s["og_image"])}">
+<meta property="og:image" content="{e(s["url"] + s["og_pulse"])}">
+<meta property="og:image:secure_url" content="{e(s["url"] + s["og_pulse"])}">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{e(s["og_image_alt"])}">
+<meta property="og:image:alt" content="{e(pu["og_alt"])}">
 <meta property="article:modified_time" content="{e(s["updated"])}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@bvahidian">
 <meta name="twitter:title" content="{e(pu["title"])}">
 <meta name="twitter:description" content="{e(pu["description"])}">
-<meta name="twitter:image" content="{e(s["url"] + s["og_image"])}">
+<meta name="twitter:image" content="{e(s["url"] + s["og_pulse"])}">
+<meta name="twitter:image:alt" content="{e(pu["og_alt"])}">
 <meta name="theme-color" content="{e(s["theme_color"])}">
 <link rel="icon" href="{root}favicon.ico" sizes="48x48">
 <link rel="icon" href="{root}icons/favicon.svg" type="image/svg+xml">

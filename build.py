@@ -285,7 +285,7 @@ def page(c, css, lang):
 {og_alt}
 <meta property="og:image" content="{e(s["url"] + s["og_image"])}">
 <meta property="og:image:secure_url" content="{e(s["url"] + s["og_image"])}">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{e(s["og_image_alt"])}">

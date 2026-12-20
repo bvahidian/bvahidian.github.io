@@ -1,9 +1,9 @@
 {
   "_readme": "Türkçe metin. Yalnızca çevrilen kelimeler burada; eksik olan her şey content.json'daki İngilizceden gelir. Listeler sırayla eşleşir.",
   "site": {
-    "title": "Bahar Ay · CEO, Baachee.ai · Mentor",
-    "description": "Bahar Ay, tüketici markalarının yapay zekâ ile büyümesine yardım ediyor. Hollanda'nın Heerlen şehrindeki AI-native ajans Baachee.ai'ın kurucu ortağı ve CEO'su, SaaS Bridge mentoru; büyüme ve ürün alanında 10 yılı aşkın deneyim.",
-    "og_image_alt": "Bahar Ay, Baachee.ai kurucu ortağı ve CEO'su, SaaS Bridge mentoru"
+    "title": "Bahar Ay · CEO, Baachee.ai · Büyüme mentoru",
+    "description": "Bahar Ay, tüketici markalarının yapay zekâ ile büyümesine yardım ediyor. Hollanda'nın Heerlen şehrindeki AI-native ajans Baachee.ai'ın kurucu ortağı ve CEO'su, girişimcilere büyüme mentoru; büyüme ve ürün alanında 10 yılı aşkın deneyim.",
+    "og_image_alt": "Bahar Ay, Baachee.ai kurucu ortağı ve CEO'su, büyüme mentoru"
   },
   "ui": {
     "language": "Dil",
@@ -652,6 +652,7 @@
       "title": "2027 için beş öngörü",
       "text": "2026'nın son çeyreği ay ay ve gelecek yılın markalardan isteyecekleri.",
       "cta": "Öngörüyü oku"
-    }
+    },
+    "og_alt": "Bahar Ay'dan Pulse: 2027 için beş öngörü ve 2026'nın son çeyreği ay ay"
   }
 }

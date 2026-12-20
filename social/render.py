@@ -173,6 +173,18 @@ h1{{font-size:104px}} .roles{{font-size:24px;color:var(--body);flex-direction:co
 .fr{{position:absolute;right:82px;top:82px;width:300px;aspect-ratio:4/5;border:1.5px solid var(--brass);opacity:.55;transform:translate(28px,-28px)}}
 .label{{--ls:18px}}
 """, f'<div class="wrap"><p class="label">{e(c["eyebrow"])}</p><h1>{e(c["name"])}</h1><p class="roles">{roles}</p></div><div class="fr"></div><div class="ph"></div><p class="url">{e(c["url"])}</p>'))
+    # Pulse share card, written to assets/og-pulse.png
+    out.append(("og-pulse", 1200, 630, True, f"""
+.yr{{position:absolute;right:-30px;top:-40px;font-size:400px;line-height:.82;font-weight:700;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px rgba(201,169,106,.38)}}
+.yr span{{display:block}} .yr span+span{{color:rgba(201,169,106,.1)}}
+.wrap{{position:absolute;left:88px;top:0;bottom:0;width:720px;display:flex;flex-direction:column;justify-content:center;gap:22px}}
+.big{{font-size:150px;line-height:.9;font-weight:700;letter-spacing:-.06em;background:linear-gradient(170deg,#e7d3a4 10%,#c9a96a 45%,#8a6a31 100%);-webkit-background-clip:text;color:transparent}}
+h1{{font-size:58px;color:var(--on-deep);line-height:1.05}}
+p.t{{font-size:24px;color:var(--muted-deep)}}
+.label{{--ls:18px;color:var(--brass-light)}}
+.url{{position:absolute;left:88px;bottom:44px;font-size:20px;color:var(--muted-deep);letter-spacing:.04em;display:flex;gap:12px;align-items:center}}
+.url b{{width:10px;height:10px;border-radius:50%;background:#fc6132}}
+""", f'<div class="yr" aria-hidden="true"><span>20</span><span>27</span></div><div class="wrap"><p class="label">Pulse · Outlook</p><p class="big">2027</p><h1>Five calls for 2027</h1><p class="t">Q4 2026 month by month, and what next year will ask of brands.</p></div><p class="url"><b></b>{e(c["name"])} · {e(c["url"])}/pulse</p>'))
     return out
 
 
@@ -187,8 +199,8 @@ def main():
     for name, w, h, dark, css, body in designs(c):
         f = os.path.join(tmp, name + ".html")
         open(f, "w", encoding="utf-8").write(page(w, h, css, body, dark))
-        target = os.path.join(ROOT, "assets", "og-image.png") if name == "og-image" else os.path.join(OUT, name + ".png")
-        scale = 1 if name == "og-image" else SCALE
+        target = os.path.join(ROOT, "assets", name + ".png") if name.startswith("og-") else os.path.join(OUT, name + ".png")
+        scale = 1 if name.startswith("og-") else SCALE
         subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run",
                         f"--user-data-dir={profile}", "--allow-file-access-from-files",
                         f"--force-device-scale-factor={scale}", f"--window-size={w},{h}",
