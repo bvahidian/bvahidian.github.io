@@ -295,3 +295,22 @@ footer a:focus-visible{outline-color:var(--brass-light)}
 .card-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:36px}
 @media(max-width:560px){.card-actions{flex-direction:column;align-items:stretch}.card-actions .btn{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.card-flip{transition:none}.sk{animation:none}.js .draw *{stroke-dashoffset:0}}
+
+/* Icon signature: a champagne echo behind every stroke, like the gold shadow on the BA logo */
+svg .sh{stroke:var(--brass-light);opacity:.55;transform:translate(1.1px,1.1px);transition:transform .45s var(--ease),opacity .45s var(--ease)}
+.btn.solid svg .sh,.btn.light svg .sh{opacity:.7}
+footer svg .sh,.comp.dark svg .sh{stroke:var(--brass);opacity:.9}
+a:hover svg .sh,.btn:hover svg .sh,.role:hover svg .sh,.loop article:hover svg .sh,.post-card:hover svg .sh,.post-more:hover svg .sh{transform:translate(2px,2px);opacity:.8}
+.step-ico,.role-ico,.cp-ico,.pm-ico,.big,.ico{overflow:visible}
+
+/* Icon tiles */
+.ico-tile{position:relative;display:grid;place-items:center;width:58px;height:58px;margin-bottom:22px;border-radius:18px;
+ background:linear-gradient(150deg,#fffdf9 0%,var(--card) 55%,#f1ebe0 100%);border:1px solid var(--line);
+ box-shadow:0 1px 0 #fff inset,0 14px 28px -18px rgba(134,103,47,.55),0 2px 6px -3px rgba(28,27,25,.12)}
+.ico-tile::after{content:"";position:absolute;top:9px;right:9px;width:4px;height:4px;background:var(--brass-light);transform:rotate(45deg);opacity:.8}
+.ico-tile .step-ico,.ico-tile .role-ico{width:30px;height:30px;margin:0;stroke:var(--ink)}
+.ico-tile svg .sh{stroke:var(--brass)}
+@media(max-width:560px){.ico-tile{width:52px;height:52px;border-radius:16px}}
+
+/* Hero profile buttons: soft lift by shadow, the circle stays still */
+.hero-social a{background:linear-gradient(150deg,#fffdf9,var(--card));box-shadow:0 10px 20px -16px rgba(134,103,47,.6)}
