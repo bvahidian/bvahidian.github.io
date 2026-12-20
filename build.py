@@ -31,6 +31,12 @@ def load_icons():
     return out
 
 
+# Extra hidden parts that let an icon act out its meaning (bubbles, light rays); shown only in motion.
+ICON_EXTRAS = {
+    "experiment": '<circle class="x bub b1" cx="11" cy="16.5" r=".9"/><circle class="x bub b2" cx="13.6" cy="17.4" r=".7"/><circle class="x bub b3" cx="12.2" cy="15.6" r=".5"/>',
+    "learn": '<path class="x ray" d="M12 .8v1.2M4.6 3.8l.9.9M19.4 3.8l-.9.9M2.2 10.2h1.2M20.6 10.2h1.2"/>',
+    "spark": '',
+}
 ICONS = load_icons()
 
 
@@ -58,7 +64,9 @@ def logo_mark():
 
 def icon(name, cls="ico"):
     body = re.sub(r"<(path|circle|rect|ellipse|line|polyline)\b", r'<\1 pathLength="1"', ICONS[name])
-    return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true"><g class="sh">{body}</g><g class="fg">{body}</g></svg>'
+    extra = ICON_EXTRAS.get(name, "")
+    return (f'<svg class="{cls}" data-i="{name}" viewBox="0 0 24 24" aria-hidden="true">'
+            f'<g class="sh">{body}</g><g class="fg">{body}{extra}</g></svg>')
 
 
 def ext(url):
@@ -203,6 +211,8 @@ def page(c, css, lang):
     social = "".join(
         f'<li><a href="{e(x["url"])}" target="_blank" rel="me noopener">{icon(x["icon"])}{e(x["name"])}</a></li>'
         for x in c["social"])
+    chips = "".join(f'<li class="chip">{icon(x["icon"])}{e(x["label"])}</li>' for x in h.get("chips", []))
+    facts = "".join(f'<div><dt>{e(x["value"])}</dt><dd>{e(x["label"])}</dd></div>' for x in h.get("facts", []))
     hero_social = "".join(
         f'<li><a href="{e(x["url"])}" target="_blank" rel="me noopener" aria-label="{e(x["name"])}" title="{e(x["name"])}">{icon(x["icon"])}</a></li>'
         for x in c["social"])
@@ -260,7 +270,7 @@ def page(c, css, lang):
 <body>
 <header class="top" id="top">
  <div class="wrap">
-  <a class="brand" href="#top" aria-label="{e(p["name"])}">{logo_mark()}<span>{e(p["name"])}</span></a>
+  <a class="brand" href="#top">{e(p["name"])}</a>
   <div class="top-right">
    <ul class="nav" id="nav">{nav}</ul>
    <ul class="lang" aria-label="{e(ui["language"])}">{switch}</ul>
@@ -272,11 +282,13 @@ def page(c, css, lang):
 <main>
  <div class="hero">
   <div class="wrap">
-   <div>
+   <div class="hero-main">
+    <p class="status">{icon("calendar")}<span>{e(h["status"])}</span><a href="{e(book_href)}"{book_attr}>{e(h["book_note"])}{icon("arrow-up-right")}</a></p>
     <p class="label">{e(h["eyebrow"])}</p>
     <h1 class="rise">{e(p["name"])}</h1>
     <p class="roles">{roles}</p>
     <p class="lead">{e(h["lead"])}</p>
+    <ul class="chips" aria-label="{e(h["eyebrow"])}">{chips}</ul>
     <div class="actions">
      <a class="btn solid book big" href="{e(book_href)}"{book_attr}>{icon("calendar")}<span>{e(h["book_label"])}<small>{e(h["book_note"])}</small></span>{icon("arrow-right")}</a>
      <a class="btn ghost big" href="#card">{icon("user")}{e(h["card_label"])}</a>
@@ -285,7 +297,7 @@ def page(c, css, lang):
    </div>
    <figure class="portrait"><div class="frame sk"><img src="{pre}{e(p["photo"])}" alt="{e(p["photo_alt"])}" width="480" height="600"></div><figcaption>{e(h["portrait_caption"])}</figcaption></figure>
   </div>
-  <div class="wrap"><div class="orn" aria-hidden="true"><i></i></div></div>
+  <div class="wrap facts-wrap"><dl class="facts" aria-label="{e(h["facts_label"])}">{facts}</dl></div>
  </div>
 
  <section class="aff" aria-label="{e(aff["label"])}">
@@ -458,7 +470,7 @@ def check(c):
     for po in c.get("writing", {}).get("posts", []):
         if po.get("image") and not os.path.exists(os.path.join(ROOT, po["image"])):
             errors.append(f"post image not found: {po['image']}")
-    used = [s.get("icon") for s in c.get("approach", {}).get("steps", [])] + [w.get("icon") for w in c.get("work", {}).get("items", [])]
+    used = [x.get("icon") for x in c.get("hero", {}).get("chips", [])] + [s.get("icon") for s in c.get("approach", {}).get("steps", [])] + [w.get("icon") for w in c.get("work", {}).get("items", [])]
     for name in [u for u in used if u]:
         if name not in ICONS:
             errors.append(f"unknown icon '{name}' (see icons/line/)")
@@ -502,7 +514,7 @@ def main():
     files["assets/card/bahar-ay.vcf"] = cardmod.vcard(c)
     import kit
     os.makedirs(os.path.join(OUT, "kit"))
-    files["kit/index.html"] = kit.build(c, css, ICONS, ROOT)
+    files["kit/index.html"] = kit.build(c, css, ICONS, ROOT, ICON_EXTRAS)
     social = os.path.join(ROOT, "social", "out")
     if os.path.isdir(social):
         shutil.copytree(social, os.path.join(OUT, "kit", "social"))

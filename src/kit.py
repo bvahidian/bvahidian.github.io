@@ -57,7 +57,8 @@ def contrast(a, b):
     return (la + 0.05) / (lb + 0.05)
 
 
-def build(c, css, icons, root):
+def build(c, css, icons, root, extras=None):
+    extras = extras or {}
     p, s, h = c["person"], c["site"], c["hero"]
     tokens = dict(re.findall(r"(--[a-z-]+):(#[0-9a-f]{6})", css))
     css = css.replace("url(fonts/", "url(../fonts/")
@@ -71,7 +72,7 @@ def build(c, css, icons, root):
                      f'<code>{e(tok)}</code><p>{e(role)}</p></li>')
 
     def svg(n, cls="ico"):
-        return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true"><g class="sh">{icons[n]}</g><g class="fg">{icons[n]}</g></svg>'
+        return f'<svg class="{cls}" data-i="{n}" viewBox="0 0 24 24" aria-hidden="true"><g class="sh">{icons[n]}</g><g class="fg">{icons[n]}{extras.get(n, "")}</g></svg>'
 
     listed = {n for _, ns in ICON_GROUPS for n in ns}
     missing = sorted(set(icons) - listed)

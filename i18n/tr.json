@@ -42,7 +42,37 @@
     "book_label": "Görüşme planla",
     "book_note": "20 dakika, ücretsiz",
     "portrait_caption": "Kurucu Ortak & Mentor",
-    "card_label": "Kartvizit"
+    "card_label": "Kartvizit",
+    "status": "Görüşmelere açık",
+    "chips": [
+      {
+        "label": "Yapay zekâ ile büyüme"
+      },
+      {
+        "label": "Büyüme pazarlaması"
+      },
+      {
+        "label": "Ürün"
+      },
+      {
+        "label": "Tüketici markaları"
+      },
+      {
+        "label": "Kurucu mentorluğu"
+      }
+    ],
+    "facts": [
+      {
+        "label": "büyüme ve üründe yıl"
+      },
+      {
+        "label": "Founder Institute mezunu"
+      },
+      {
+        "label": "Baachee'de üç sütun: kur, otomatikleştir, büyüt"
+      }
+    ],
+    "facts_label": "Rakamlarla"
   },
   "approach": {
     "label": "Yaklaşım",
