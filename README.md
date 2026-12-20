@@ -69,4 +69,4 @@ A sourced trend page on AI-native agencies and growth, in EN, TR and NL, with a 
 
 ## Analytics
 
-Google Analytics 4 (`analytics.ga4_id`, G-SJH45ERNG3) and Google Tag Manager (`analytics.gtm_id`) load with Consent Mode v2: analytics storage stays denied until a visitor clicks Accept in the cookie notice. GA4 is loaded directly, so do not also add a GA4 tag for the same ID inside GTM, or page views count twice.
+Google Tag Manager (`analytics.gtm_id`, GTM-NSFVJL7L) loads with Consent Mode v2: analytics storage stays denied until a visitor clicks OK in the cookie notice. GA4 (G-SJH45ERNG3) is set up inside the GTM container, so it is not loaded separately: one Google tag per page, as Google asks. `analytics.ga4_id` still works if GTM is ever removed.
