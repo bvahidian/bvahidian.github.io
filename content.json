@@ -38,7 +38,10 @@
     "menu_open": "Open menu",
     "menu_close": "Close menu",
     "profiles": "Profiles",
-    "find_me": "Find me on"
+    "find_me": "Find me on",
+    "consent_text": "I use cookies to see which pages help visitors. Only with your OK.",
+    "consent_yes": "Accept",
+    "consent_no": "Decline"
   },
   "person": {
     "name": "Bahar Ay",
@@ -71,6 +74,10 @@
     {
       "label": "Writing",
       "href": "#writing"
+    },
+    {
+      "label": "Pulse",
+      "href": "pulse/"
     },
     {
       "label": "Card",
@@ -348,5 +355,227 @@
   "footer": {
     "copyright": "© 2026 Bahar Ay",
     "back_to_top": "Back to top"
+  },
+  "pulse": {
+    "title": "Pulse · AI-native agencies and growth · Bahar Ay",
+    "description": "A sourced read on how AI is changing growth work and agencies: adoption, budgets, search, the tools in use and the concepts that matter. By Bahar Ay, Co-Founder & CEO of Baachee.ai.",
+    "label": "Pulse",
+    "heading": "AI-native agencies and growth, in one read.",
+    "lead": "How AI is changing growth work and the agencies that do it. The numbers come from public research, and every one links to its source. The reading of them is mine.",
+    "updated": "Updated December 2026",
+    "source": "Source",
+    "jump": [
+      "Signals",
+      "Shifts",
+      "Toolkit",
+      "Concepts"
+    ],
+    "topics": {
+      "adoption": "Adoption",
+      "marketing": "Marketing",
+      "budget": "Budgets",
+      "agencies": "Agencies",
+      "search": "Search"
+    },
+    "sig_label": "Signals",
+    "sig_heading": "What the data says",
+    "sig_intro": "Eight numbers from large surveys and official statistics. Read the method notes at each source before quoting them.",
+    "sh_label": "Shifts",
+    "sh_heading": "What is shifting",
+    "sh_intro": "My read of the numbers, from the work at Baachee and with founders.",
+    "tk_label": "Toolkit",
+    "tk_heading": "The toolkit, by job",
+    "tk_intro": "Examples of tools teams use for each job. Not endorsements: the right stack depends on the brand.",
+    "cn_label": "Concepts",
+    "cn_heading": "Concepts to know",
+    "cta_heading": "Want to see where your brand stands?",
+    "cta_text": "A 20-minute call to look at your growth loop and where AI fits.",
+    "cta_book": "Book a call",
+    "back": "Home",
+    "teaser": {
+      "label": "Pulse",
+      "heading": "The pulse of AI-native growth",
+      "text": "Data, tools and concepts on how AI is changing growth work and agencies, with every number sourced.",
+      "link": "Read the Pulse"
+    },
+    "signals": [
+      {
+        "value": "20%",
+        "text": "of EU enterprises with 10 or more employees used AI in 2025, up from 13.5% in 2024.",
+        "source": "Eurostat, 2025",
+        "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2",
+        "topic": "adoption"
+      },
+      {
+        "value": "34.7%",
+        "text": "of EU enterprises that use AI apply it to marketing or sales.",
+        "source": "Eurostat, 2025",
+        "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php/Use_of_artificial_intelligence_in_enterprises",
+        "topic": "adoption"
+      },
+      {
+        "value": "88%",
+        "text": "of survey respondents say their organization uses AI regularly in at least one business function.",
+        "source": "McKinsey, The state of AI 2025",
+        "url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-2025",
+        "topic": "adoption"
+      },
+      {
+        "value": "66%",
+        "text": "of marketers worldwide say they use AI in their role.",
+        "source": "HubSpot, AI Trends for Marketers 2025",
+        "url": "https://blog.hubspot.com/marketing/state-of-ai-report",
+        "topic": "marketing"
+      },
+      {
+        "value": "15.3%",
+        "text": "of marketing budgets goes to AI on average, yet only 30% of marketing teams say they are ready to scale it.",
+        "source": "Gartner, CMO Spend Survey 2026",
+        "url": "https://gartner.com/en/newsroom/press-releases/2026-05-11-gartner-2026-cmo-spend-survey-finds-cmos-allocate-15-point-3-percent-of-marketing-budgets-to-ai-but-only-30-percent-are-ready-to-scale-ai-capabilities",
+        "topic": "budget"
+      },
+      {
+        "value": "7.8%",
+        "text": "of company revenue goes to marketing in 2026, up from 7.7% the year before. Budgets are flat; AI is funded by moving money.",
+        "source": "Gartner, CMO Spend Survey 2026",
+        "url": "https://gartner.com/en/newsroom/press-releases/2026-05-11-gartner-2026-cmo-spend-survey-finds-cmos-allocate-15-point-3-percent-of-marketing-budgets-to-ai-but-only-30-percent-are-ready-to-scale-ai-capabilities",
+        "topic": "budget"
+      },
+      {
+        "value": "22%",
+        "text": "of CMOs say generative AI let them rely less on outside agencies for creativity and strategy.",
+        "source": "Gartner, CMO Spend Survey 2025",
+        "url": "https://www.gartner.com/en/newsroom/press-releases/2025-05-12-gartner-2025-cmo-spend-survey-reveals-marketing-budgets-have-flatlined-at-seven-percent-of-overall-company-revenue",
+        "topic": "agencies"
+      },
+      {
+        "value": "8%",
+        "text": "of Google visits with an AI summary led to a click on a result, against 15% without one.",
+        "source": "Pew Research Center, 2025",
+        "url": "https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/",
+        "topic": "search"
+      }
+    ],
+    "shifts": [
+      {
+        "icon": "loop",
+        "title": "From campaigns to loops",
+        "text": "Growth stops being a quarterly plan. It becomes a weekly loop of signal, test, learn and scale, and AI does the volume."
+      },
+      {
+        "icon": "signal",
+        "title": "From rankings to answers",
+        "text": "When an AI summary answers the question, fewer people click. Brands now need to be the source the answer quotes."
+      },
+      {
+        "icon": "cofounder",
+        "title": "From hours to systems",
+        "text": "Clients are bringing work in-house with AI. An agency earns its place by building systems that keep running, not by selling hours."
+      },
+      {
+        "icon": "experiment",
+        "title": "From big bets to many small tests",
+        "text": "Making a variant costs almost nothing now. The edge is knowing which tests to run and reading them honestly."
+      },
+      {
+        "icon": "user",
+        "title": "Judgment is the scarce part",
+        "text": "AI drafts and sorts. People decide what is true, what fits the brand and what is worth doing."
+      }
+    ],
+    "tools": [
+      {
+        "icon": "spark",
+        "title": "Assistants and models",
+        "text": "Drafting, research, analysis and code.",
+        "examples": [
+          "ChatGPT",
+          "Claude",
+          "Gemini"
+        ]
+      },
+      {
+        "icon": "question",
+        "title": "Answer engines",
+        "text": "Where buyers now ask before they search.",
+        "examples": [
+          "Google AI Overviews",
+          "Perplexity",
+          "ChatGPT search"
+        ]
+      },
+      {
+        "icon": "loop",
+        "title": "Automation and agents",
+        "text": "Connecting tools so work runs without hand-offs.",
+        "examples": [
+          "n8n",
+          "Zapier",
+          "Make"
+        ]
+      },
+      {
+        "icon": "writing",
+        "title": "Creative production",
+        "text": "Images, video and layouts at test volume.",
+        "examples": [
+          "Midjourney",
+          "Runway",
+          "Canva"
+        ]
+      },
+      {
+        "icon": "growth",
+        "title": "Data and measurement",
+        "text": "Knowing what worked, with your own data.",
+        "examples": [
+          "Google Analytics 4",
+          "Looker Studio",
+          "BigQuery"
+        ]
+      },
+      {
+        "icon": "mail",
+        "title": "CRM and lifecycle",
+        "text": "Turning first customers into repeat ones.",
+        "examples": [
+          "HubSpot",
+          "Klaviyo"
+        ]
+      }
+    ],
+    "concepts": [
+      {
+        "term": "AI-native agency",
+        "text": "An agency built around AI from day one: small senior teams, automated production and systems handed to the client."
+      },
+      {
+        "term": "GEO / AEO",
+        "text": "Generative and answer engine optimization: shaping content so AI assistants find, trust and quote it."
+      },
+      {
+        "term": "Zero-click search",
+        "text": "A search that ends on the results page because the answer is already there."
+      },
+      {
+        "term": "Agentic workflow",
+        "text": "A chain of AI steps that plans and acts across tools, with a person approving the moves that matter."
+      },
+      {
+        "term": "Human in the loop",
+        "text": "A person checks or decides at set points, so speed never replaces judgment."
+      },
+      {
+        "term": "First-party data",
+        "text": "What customers share with you directly. It grows in value as tracking from others shrinks."
+      },
+      {
+        "term": "Creative testing at scale",
+        "text": "Making many ad and content variants cheaply and letting results pick the winners."
+      }
+    ]
+  },
+  "analytics": {
+    "gtm_id": "GTM-NSFVJL7L"
   }
 }
