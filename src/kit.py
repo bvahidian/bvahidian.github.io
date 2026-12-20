@@ -115,7 +115,7 @@ def build(c, css, icons, root):
 .kit-hero h1{{font-size:80px;line-height:.98;letter-spacing:-0.03em}}
 .kit-hero p.lead{{font-size:20px;color:var(--body);max-width:32em;margin:24px 0 0}}
 .toc{{display:flex;flex-wrap:wrap;gap:10px;margin:40px 0 0;padding:0;list-style:none}}
-.toc a{{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:14px;color:var(--body);transition:border-color .2s var(--ease),color .2s var(--ease)}}
+.toc a{{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:14px;color:var(--body)}}
 .toc a:hover{{border-color:var(--brass);color:var(--ink)}}
 .kit h2{{font-size:40px;line-height:1.05;margin-bottom:12px}}
 .kit .intro{{color:var(--body);max-width:36em;margin:0 0 48px}}
@@ -131,7 +131,7 @@ h3.sub{{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(-
 .type-row code{{font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}}
 .icons{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}}
 .icons li{{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}}
-.icons a{{display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 8px 16px;text-decoration:none;color:var(--ink);transition:background .2s var(--ease),color .2s var(--ease)}}
+.icons a{{display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 8px 16px;text-decoration:none;color:var(--ink)}}
 .icons a:hover{{background:var(--card);color:var(--brass)}}
 .icons span{{font:11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}}
 .big{{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}}
@@ -155,8 +155,7 @@ h3.sub{{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(-
 .apps figcaption{{font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}}
 .gallery{{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px}}
 .shot{{margin:0}}
-.shot img{{display:block;width:100%;height:auto;border:1px solid var(--line);background:var(--card);transition:transform .4s var(--ease)}}
-.shot a:hover img{{transform:translateY(-3px)}}
+.shot img{{display:block;width:100%;height:auto;border:1px solid var(--line);background:var(--card)}}
 .shot-linkedin,.shot-x{{grid-column:1/-1}}
 .shot figcaption{{padding-top:14px;display:grid;grid-template-columns:1fr auto;gap:2px 16px}}
 .shot figcaption b{{font-weight:500}}
@@ -194,10 +193,10 @@ h3.sub{{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(-
 </header>
 <main>
 <div class="wrap kit-hero">
- <p class="label rise">Brand kit</p>
- <h1 class="rise">Quiet, warm,<br>precise.</h1>
- <p class="lead rise">Everything that makes {e(p["name"])}'s site and social channels look like one person: colours, type, {len(icons)} line icons, the UI components and ready-to-post social images.</p>
- <ul class="toc rise"><li><a href="#colour">Colour</a></li><li><a href="#type">Type</a></li><li><a href="#icons">Icons</a></li><li><a href="#components">Components</a></li><li><a href="#social">Social media</a></li><li><a href="#rules">Rules</a></li></ul>
+ <p class="label">Brand kit</p>
+ <h1 >Quiet, warm,<br>precise.</h1>
+ <p class="lead">Everything that makes {e(p["name"])}'s site and social channels look like one person: colours, type, {len(icons)} line icons, the UI components and ready-to-post social images.</p>
+ <ul class="toc"><li><a href="#colour">Colour</a></li><li><a href="#type">Type</a></li><li><a href="#icons">Icons</a></li><li><a href="#components">Components</a></li><li><a href="#social">Social media</a></li><li><a href="#rules">Rules</a></li></ul>
 </div>
 
 <section id="colour"><div class="wrap">
@@ -222,7 +221,14 @@ h3.sub{{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(-
  <ul class="spec"><li><b>Grid</b> 24 × 24</li><li><b>Stroke</b> 1.5, round ends</li><li><b>Colour</b> currentColor</li><li><b>Files</b> icons/line/*.svg</li></ul>
  <p class="intro">Click an icon to download its SVG. The site reads these same files, so a change here changes the site.</p>
  {icon_html}
- <h3 class="sub">App and browser icons</h3>
+ <h3 class="sub">Logo · BA with two gold shadow steps</h3>
+ <div class="apps" style="gap:20px">
+  <a href="../icons/logo/mark.svg" download style="background:var(--card);border:1px solid var(--line);padding:28px 36px"><img src="../icons/logo/mark.svg" alt="BA mark" style="height:72px;width:auto;box-shadow:none;border-radius:0;margin:0"></a>
+  <a href="../icons/logo/mark-on-dark.svg" download style="background:var(--deep);padding:28px 36px"><img src="../icons/logo/mark-on-dark.svg" alt="BA mark on dark" style="height:72px;width:auto;box-shadow:none;border-radius:0;margin:0"></a>
+  <a href="../icons/logo/lockup.svg" download style="background:var(--card);border:1px solid var(--line);padding:28px 36px;display:grid;place-items:center"><img src="../icons/logo/lockup.svg" alt="Bahar Ay lockup" style="height:48px;width:auto;box-shadow:none;border-radius:0;margin:0"></a>
+  <a href="../icons/logo/lockup-on-dark.svg" download style="background:var(--deep);padding:28px 36px;display:grid;place-items:center"><img src="../icons/logo/lockup-on-dark.svg" alt="Bahar Ay lockup on dark" style="height:48px;width:auto;box-shadow:none;border-radius:0;margin:0"></a>
+ </div>
+ <h3 class="sub">App and browser icons · Bahar, with the pearl earring and Baachee's orange dot</h3>
  <div class="apps">{app_icons}</div>
 </div></section>
 

@@ -1,0 +1,190 @@
+{
+  "_readme": "Türkçe metin. Yalnızca çevrilen kelimeler burada; eksik olan her şey content.json'daki İngilizceden gelir. Listeler sırayla eşleşir.",
+  "site": {
+    "title": "Bahar Ay · Kurucu Ortak, Baachee.ai · Mentor",
+    "description": "Bahar Ay, tüketici markalarının yapay zekâ ile büyümesine yardım ediyor. Hollanda'nın Heerlen şehrindeki yapay zekâ odaklı ajans Baachee.ai'ın kurucu ortağı ve büyüme lideri, SaaS Bridge mentoru; büyüme ve ürün alanında 10 yılı aşkın deneyim.",
+    "og_image_alt": "Bahar Ay, Baachee.ai kurucu ortağı ve SaaS Bridge mentoru"
+  },
+  "ui": {
+    "language": "Dil",
+    "menu_open": "Menüyü aç",
+    "menu_close": "Menüyü kapat",
+    "profiles": "Profiller"
+  },
+  "person": {
+    "job_title": "Kurucu Ortak & Büyüme, Baachee.ai",
+    "photo_alt": "Bahar Ay'ın portresi"
+  },
+  "nav": [
+    {
+      "label": "Yaklaşım"
+    },
+    {
+      "label": "İş"
+    },
+    {
+      "label": "Yazılar"
+    },
+    {
+      "label": "Kartvizit"
+    },
+    {
+      "label": "İletişim"
+    }
+  ],
+  "hero": {
+    "eyebrow": "Yapay zekâ ile büyüme",
+    "roles": [
+      "Kurucu Ortak & Büyüme, Baachee.ai",
+      "Mentor, SaaS Bridge"
+    ],
+    "lead": "Tüketici markalarının yapay zekâ ile büyümesine yardım ediyorum. Büyüme ve üründe on yılı aşkın deneyimle, bugün yapay zekâ odaklı bir ajans kuruyor ve yeni kurucularla mentorluk yapıyorum.",
+    "book_label": "Görüşme planla",
+    "book_note": "20 dakika, ücretsiz",
+    "portrait_caption": "Kurucu Ortak & Mentor",
+    "card_label": "Kartvizit"
+  },
+  "approach": {
+    "label": "Yaklaşım",
+    "heading": "Yapay zekâ ile büyüme",
+    "intro": "Büyüme eskiden üç aylık planlarla yürürdü. Artık bir döngü: hacmi yapay zekâ üstlenir, kararları insanlar verir ve her tur bir sonrakini hızlandırır.",
+    "steps": [
+      {
+        "title": "Sinyal",
+        "text": "Yapay zekâ müşterileri, pazarı ve verileri çeyrekte bir değil, her gün okur."
+      },
+      {
+        "title": "Deney",
+        "text": "Tek bir büyük bahis yerine hızla yayına alınan çok sayıda küçük test."
+      },
+      {
+        "title": "Öğren",
+        "text": "Neyin neden işe yaradığına insanlar karar verir. Kaydı yapay zekâ tutar."
+      },
+      {
+        "title": "Ölçekle",
+        "text": "Bütçeyi kanıtlanmış olana koy, sonra döngüyü yeniden başlat."
+      }
+    ],
+    "motto_plain": "Yapay zekâ taslağı hazırlar.",
+    "motto_accent": "Kararı bir insan verir.",
+    "motto_end": "Bütün fark bu."
+  },
+  "affiliations": {
+    "label": "Kurduğum ve mentorluk yaptığım yerler",
+    "items": [
+      {
+        "role": "Kurucu Ortak & Büyüme"
+      },
+      {
+        "role": "Mentor"
+      },
+      {
+        "role": "Girişim programları"
+      },
+      {
+        "role": "Mezun, 2021"
+      }
+    ]
+  },
+  "work": {
+    "label": "İş",
+    "heading": "Ne yapıyorum",
+    "intro": "Kurmak, mentorluk yapmak ve büyütmek; merkezde tek bir soru: Tüketici markaları yapay zekâ çağında nasıl büyür?",
+    "items": [
+      {
+        "kicker": "Kurucu Ortak & Büyüme",
+        "text": "Tüketici markaları için yapay zekâ odaklı bir ajans. Ortaklıkları ve büyümeyi yönetiyorum."
+      },
+      {
+        "kicker": "Mentor",
+        "text": "Kuruculara büyüme ve ürün konusunda mentorluk."
+      },
+      {
+        "kicker": "10+ yıl",
+        "title": "Büyüme ve ürün",
+        "text": "Founder Institute mezunu (2021)."
+      }
+    ]
+  },
+  "writing": {
+    "label": "Yazılar",
+    "heading": "Notlar ve denemeler",
+    "intro": "Büyüme, yapay zekâ ve şirket kurmak üzerine kısa yazılar.",
+    "posts": [
+      {
+        "kind": "Deneme",
+        "title": "Yapay zekâ odaklı ajans 2026'da neden önemli",
+        "summary": "Bir ajans ilk günden yapay zekâ etrafında kurulduğunda neler değişir ve bu, nasıl büyüyeceğine karar veren tüketici markaları için ne anlama gelir.",
+        "status": "Yakında",
+        "tags": [
+          "Yapay zekâ",
+          "Ajanslar",
+          "Tüketici markaları"
+        ],
+        "read": "6 dk okuma"
+      }
+    ],
+    "more": {
+      "title": "Medium'da daha fazla not",
+      "text": "Önceki yazılar ve yenileri geldikçe.",
+      "label": "Medium'da oku"
+    }
+  },
+  "card": {
+    "label": "Kartvizit",
+    "heading": "İletişimde kalalım",
+    "intro": "Kartı çevirin, iletişim bilgilerimi telefonunuza kaydedin ya da baskı için indirin.",
+    "title": "Kurucu Ortak & Büyüme",
+    "tagline": "Tüketici markaları için yapay zekâ odaklı ajans",
+    "location": "Heerlen, Hollanda",
+    "qr_label": "Tanışmak için okut",
+    "flip_label": "Kartı çevir",
+    "save_label": "Kişiyi kaydet",
+    "pdf_label": "Baskıya hazır PDF",
+    "front_label": "Ön",
+    "back_label": "Arka"
+  },
+  "faq": {
+    "label": "Sorular",
+    "heading": "Kısaca",
+    "items": [
+      {
+        "q": "Bahar Ay kimdir?",
+        "a": "Bahar Ay, Hollanda'nın Heerlen şehrinde tüketici markaları için çalışan yapay zekâ odaklı ajans Baachee.ai'ın kurucu ortağıdır ve burada ortaklıkları ve büyümeyi yönetir. Aynı zamanda SaaS Bridge mentorudur. Büyüme ve ürün alanında 10 yılı aşkın deneyime sahiptir ve Founder Institute mezunudur (2021)."
+      },
+      {
+        "q": "Baachee.ai nedir?",
+        "a": "Baachee.ai, Hollanda'nın Heerlen şehrinde, tüketici markaları için çalışan yapay zekâ odaklı bir ajanstır. Mağazalar, yönetim panelleri ve ürün yapılandırıcılarını sabit kapsamlı paketler halinde kurar, tekrarlayan işleri yapay zekâ araçlarıyla otomatikleştirir ve müşteri kazanımı ile elde tutmayı büyütür. Tekrarlayan işi yapay zekâ yapar, önemli olanı gerçek bir uzman onaylar."
+      },
+      {
+        "q": "Yapay zekâ ile büyüme ne demek?",
+        "a": "Üç aylık bir plan yerine döngü olarak işleyen büyüme: yapay zekâ sinyalleri her gün okur, ekip çok sayıda küçük deney yapar, neyin işe yaradığına insanlar karar verir ve bütçe kanıtlanmış olana gider."
+      },
+      {
+        "q": "Bahar Ay ile nasıl çalışabilirim?",
+        "a": "Bu siteden bir görüşme planlayın ya da Bahar'a LinkedIn'den ulaşın."
+      }
+    ]
+  },
+  "contact": {
+    "label": "İletişim",
+    "heading": "Büyüme, yapay zekâ ya da bir sonraki adımınız üzerine konuşalım.",
+    "note": "Size uyan bir saat seçin. Görüşme doğrudan takvimime düşer.",
+    "linkedin_fallback_label": "LinkedIn'den yaz"
+  },
+  "social": [
+    {},
+    {},
+    {},
+    {},
+    {
+      "name": "Tüm bağlantılar"
+    }
+  ],
+  "footer": {
+    "copyright": "© 2026 Bahar Ay",
+    "kit": "Marka kiti",
+    "back_to_top": "Başa dön"
+  }
+}
