@@ -104,8 +104,15 @@ section{padding:104px 0;border-top:1px solid var(--line)}
 /* Footer */
 footer{background:var(--deep);color:var(--on-deep);padding:96px 0 48px}
 footer .label{color:var(--brass-light)}
-footer h2{font-size:48px;line-height:1.05;max-width:12em;margin-bottom:40px}
-.f-links{display:flex;flex-wrap:wrap;gap:12px 32px;list-style:none;margin:0 0 80px;padding:0;font-size:16px}
+footer h2{font-size:48px;line-height:1.05;max-width:12em;margin-bottom:20px}
+.f-note{color:var(--muted-deep);font-size:17px;margin:0 0 32px;max-width:32em}
+.f-actions{margin-bottom:56px}
+.btn.light{background:var(--on-deep);color:var(--deep)}
+.btn.light:hover{background:#fff;transform:translateY(-1px)}
+.btn.ghost-light{border:1px solid #5a554e;color:var(--on-deep)}
+.btn.ghost-light:hover{border-color:var(--brass-light)}
+footer a:focus-visible{outline-color:var(--brass-light)}
+.f-links{display:flex;flex-wrap:wrap;gap:12px 32px;list-style:none;margin:0 0 64px;padding:0;font-size:16px}
 .f-links a{text-decoration:none;border-bottom:1px solid #4a453f;padding-bottom:3px;transition:border-color .2s var(--ease)}
 .f-links a:hover{border-color:var(--brass-light)}
 .fine{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted-deep);border-top:1px solid #33302c;padding-top:28px}
@@ -146,7 +153,8 @@ footer h2{font-size:48px;line-height:1.05;max-width:12em;margin-bottom:40px}
    <li><a href="#work">Work</a></li>
    <li><a href="#writing">Writing</a></li>
    <li><a href="#cv">CV</a></li>
-   <li class="cta"><a href="#contact">Contact</a></li>
+   <li><a href="#contact">Contact</a></li>
+   <li class="cta"><a class="book" href="#contact" target="_blank" rel="noopener">Book a call</a></li>
   </ul>
  </div>
 </header>
@@ -160,8 +168,8 @@ footer h2{font-size:48px;line-height:1.05;max-width:12em;margin-bottom:40px}
     <p class="roles"><b>Co-founder, Baachee.ai</b><span>/</span><b>Mentor, SaaS Bridge</b></p>
     <p class="lead">I help consumer brands grow with AI. Ten years and more in growth and product, now building an AI-native agency and mentoring the founders who come next.</p>
     <div class="actions">
-     <a class="btn solid" href="#contact">Get in touch</a>
-     <a class="btn ghost" href="#work">See my work</a>
+     <a class="btn solid book" href="#contact" target="_blank" rel="noopener">Book a call <span aria-hidden="true">→</span></a>
+     <a class="btn ghost" href="#cv">View CV</a>
     </div>
    </div>
    <figure class="portrait"><img src="avatar.jpg" alt="Portrait of Bahar Ay" width="480" height="600"></figure>
@@ -232,6 +240,11 @@ footer h2{font-size:48px;line-height:1.05;max-width:12em;margin-bottom:40px}
  <div class="wrap">
   <p class="label">Contact</p>
   <h2>Let’s talk about growth, AI or your next step.</h2>
+  <p class="f-note">Pick a time that suits you. The call goes straight into my calendar.</p>
+  <div class="actions f-actions">
+   <a class="btn light book" href="#contact" target="_blank" rel="noopener">Book a call <span aria-hidden="true">→</span></a>
+   <a class="btn ghost-light" href="#cv">View CV</a>
+  </div>
   <ul class="f-links">
    <li><a href="https://www.linkedin.com/in/bvahidian/" target="_blank" rel="noopener">LinkedIn</a></li>
    <li><a href="https://medium.com/@bvahidian" target="_blank" rel="noopener">Medium</a></li>
@@ -245,6 +258,10 @@ footer h2{font-size:48px;line-height:1.05;max-width:12em;margin-bottom:40px}
 
 <script>
 (function(){
+ // Booking page: paste the Google Calendar appointment-schedule link here (calendar.app.google/...)
+ var BOOKING_URL='';
+ if(BOOKING_URL){document.querySelectorAll('a.book').forEach(function(a){a.href=BOOKING_URL})}
+ else{document.querySelectorAll('a.book').forEach(function(a){a.removeAttribute('target');a.removeAttribute('rel')})}
  var top=document.getElementById('top'),btn=top.querySelector('.menu-btn'),nav=document.getElementById('nav');
  function set(o){top.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Close menu':'Open menu')}
  btn.addEventListener('click',function(){top.classList.add('anim');set(!top.classList.contains('open'))});
