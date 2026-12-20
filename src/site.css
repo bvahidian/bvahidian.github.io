@@ -1,17 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bahar Ay · Co-founder, Baachee.ai · Mentor</title>
-<meta name="description" content="Bahar Ay helps consumer brands grow with AI. Co-founder of Baachee.ai, mentor at SaaS Bridge, 10+ years in growth and product.">
-<meta property="og:title" content="Bahar Ay">
-<meta property="og:description" content="Co-founder of Baachee.ai. Mentor at SaaS Bridge. 10+ years in growth and product.">
-<meta property="og:image" content="https://bvahidian.github.io/avatar.jpg">
-<meta name="theme-color" content="#f7f4ee">
-<link rel="icon" href="avatar.jpg">
-<link rel="preload" href="fonts/BaacheeGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<style>
 @font-face{font-family:"Baachee Grotesk";src:url(fonts/BaacheeGrotesk.woff2) format("woff2");font-weight:400 700;font-stretch:87.5% 100%;font-style:normal;font-display:swap}
 :root{
  --bg:#f7f4ee;--card:#fbf9f5;--ink:#1c1b19;--body:#4a453f;--muted:#6e675d;--line:#e4ddd0;
@@ -91,7 +77,6 @@ h1,h2,h3{font-stretch:87.5%;letter-spacing:-0.02em;font-weight:500;margin:0}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:16px 0 0;list-style:none;border-top:1px solid var(--line)}
 .steps li{font-size:14px;color:var(--body);display:flex;gap:10px;align-items:baseline;justify-content:flex-end;padding-right:12px}
 .steps li:last-child{padding-right:0}
-.steps li b{font-weight:500;font-size:11px;letter-spacing:.12em;color:var(--brass)}
 @keyframes draw{from{stroke-dashoffset:1}}
 @keyframes fadein{from{opacity:0}}
 @keyframes pop{from{opacity:0;transform:scale(.3)}}
@@ -101,8 +86,7 @@ h1,h2,h3{font-stretch:87.5%;letter-spacing:-0.02em;font-weight:500;margin:0}
 .loop{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;counter-reset:step}
 .loop article{padding:28px 28px 8px 0;border-top:1px solid var(--ink);position:relative}
 .loop article+article{padding-left:28px}
-.loop .n{font-size:12px;letter-spacing:.14em;color:var(--brass);margin:0 0 40px}
-.loop h3{font-size:26px;line-height:1.1;margin-bottom:12px}
+.loop h3{font-size:26px;line-height:1.1;margin:8px 0 12px}
 .loop p{margin:0;color:var(--body);font-size:15px}
 .loop article:last-child::after{content:"↺";position:absolute;top:-13px;right:0;background:var(--bg);padding-left:10px;color:var(--brass);font-size:18px;line-height:24px}
 .motto{margin:56px 0 0;font-size:28px;line-height:1.25;font-stretch:87.5%;letter-spacing:-0.01em;max-width:22em}
@@ -173,7 +157,6 @@ footer a:focus-visible{outline-color:var(--brass-light)}
  .steps li:first-child{padding-right:10px}
  .loop{grid-template-columns:1fr}
  .loop article,.loop article+article{padding:24px 0}
- .loop .n{margin-bottom:16px}
  .motto{font-size:22px}
  .hero .lead{font-size:18px}
  .hero .roles span{display:none}
@@ -186,175 +169,35 @@ footer a:focus-visible{outline-color:var(--brass-light)}
  footer{padding:72px 0 40px}
  footer h2{font-size:34px}
 }
+
+/* Affiliations band */
+.aff{background:var(--deep);color:var(--on-deep);padding:56px 0;border:0}
+.aff .label{color:var(--brass-light);margin-bottom:28px}
+.aff ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.aff li{padding:0 28px;border-left:1px solid #33302c}
+.aff li:first-child{padding-left:0;border-left:0}
+.aff a{display:flex;flex-direction:column;gap:14px;text-decoration:none;height:100%}
+.aff .logo{display:flex;align-items:center;gap:10px;height:40px;opacity:.92;transition:opacity .2s var(--ease)}
+.aff a:hover .logo{opacity:1}
+.aff .logo img{display:block;width:auto;max-width:100%}
+.aff .logo span{font-size:16px;font-weight:500;font-stretch:87.5%}
+.aff .role{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-deep)}
+
+/* Questions */
+.faq{margin-top:48px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:22px 0;font-size:19px;font-weight:500;font-stretch:87.5%}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--brass);font-size:22px;font-weight:400;transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 24px;color:var(--body);max-width:40em}
+
+/* Social icons */
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.f-links a{display:inline-flex;align-items:center;gap:8px}
+
+@media(max-width:900px){.aff ul{grid-template-columns:1fr 1fr;row-gap:36px}.aff li:nth-child(3){padding-left:0;border-left:0}}
+@media(max-width:560px){.aff{padding:48px 0}.aff ul{grid-template-columns:1fr 1fr;row-gap:32px}.aff li{padding:0 16px}.aff li:nth-child(odd){padding-left:0;border-left:0}.faq summary{font-size:17px}}
+
 @media(min-width:1800px){body{zoom:1.15}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
-</style>
-</head>
-<body>
-<header class="top" id="top">
- <div class="wrap">
-  <a class="brand" href="#">Bahar Ay</a>
-  <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span></button>
-  <ul class="nav" id="nav">
-   <li><a href="#approach">Approach</a></li>
-   <li><a href="#work">Work</a></li>
-   <li><a href="#writing">Writing</a></li>
-   <li><a href="#cv">CV</a></li>
-   <li><a href="#contact">Contact</a></li>
-   <li class="cta"><a class="book" href="#contact" target="_blank" rel="noopener">Book a call</a></li>
-  </ul>
- </div>
-</header>
-
-<main>
- <div class="hero">
-  <div class="wrap">
-   <div>
-    <p class="label">AI-native growth</p>
-    <h1>Bahar Ay</h1>
-    <p class="roles"><b>Co-founder, Baachee.ai</b><span>/</span><b>Mentor, SaaS Bridge</b></p>
-    <p class="lead">I help consumer brands grow with AI. Ten years and more in growth and product, now building an AI-native agency and mentoring the founders who come next.</p>
-    <div class="actions">
-     <a class="btn solid book" href="#contact" target="_blank" rel="noopener">Book a call <span aria-hidden="true">→</span></a>
-     <a class="btn ghost" href="#cv">View CV</a>
-    </div>
-   </div>
-   <figure class="portrait"><img src="avatar.jpg" alt="Portrait of Bahar Ay" width="480" height="600"></figure>
-  </div>
-  <div class="wrap gwrap">
-   <figure class="growth" aria-label="The AI-native growth loop: signal, experiment, learn, scale">
-    <div class="plot">
-     <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
-      <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86672f" stop-opacity=".14"/><stop offset="1" stop-color="#86672f" stop-opacity="0"/></linearGradient></defs>
-      <path class="area" d="M0,262 C42,256 167,243 250,228 C333,213 417,192 500,170 C583,148 667,120 750,96 C833,72 958,36 1000,24 L1000,300 L0,300 Z"/>
-      <path class="curve" pathLength="1" d="M0,262 C42,256 167,243 250,228 C333,213 417,192 500,170 C583,148 667,120 750,96 C833,72 958,36 1000,24"/>
-     </svg>
-     <i class="node" style="left:25%;top:76%;animation-delay:.9s"></i>
-     <i class="node" style="left:50%;top:56.7%;animation-delay:1.3s"></i>
-     <i class="node" style="left:75%;top:32%;animation-delay:1.7s"></i>
-     <i class="node now" style="left:100%;top:8%;animation-delay:2.1s"></i>
-    </div>
-    <ol class="steps">
-     <li><b>01</b>Signal</li>
-     <li><b>02</b>Experiment</li>
-     <li><b>03</b>Learn</li>
-     <li><b>04</b>Scale</li>
-    </ol>
-   </figure>
-  </div>
- </div>
-
- <section id="approach" aria-labelledby="approach-h">
-  <div class="wrap">
-   <div class="sec-head">
-    <div><p class="label">01 · Approach</p><h2 id="approach-h">AI-native growth</h2></div>
-    <p class="intro">Growth used to run on quarterly plans. Now it runs as a loop: AI does the volume, people make the calls, and every turn makes the next one faster.</p>
-   </div>
-   <div class="loop">
-    <article><p class="n">01</p><h3>Signal</h3><p>AI reads customers, markets and data every day, not once a quarter.</p></article>
-    <article><p class="n">02</p><h3>Experiment</h3><p>Many small tests, shipped fast, instead of one big bet.</p></article>
-    <article><p class="n">03</p><h3>Learn</h3><p>People judge what worked and why. AI keeps the record.</p></article>
-    <article><p class="n">04</p><h3>Scale</h3><p>Put the budget behind what is proven, then start the loop again.</p></article>
-   </div>
-   <p class="motto">AI drafts. <em>A person decides.</em> That is the whole difference.</p>
-  </div>
- </section>
-
- <section id="work" aria-labelledby="work-h">
-  <div class="wrap">
-   <div class="sec-head">
-    <div><p class="label">02 · Work</p><h2 id="work-h">What I do</h2></div>
-    <p class="intro">Building, mentoring and growing, with one question at the centre: how do consumer brands grow in the age of AI?</p>
-   </div>
-   <div class="roles-grid">
-    <article class="role">
-     <p class="when">Co-founder</p>
-     <h3>Baachee.ai</h3>
-     <p>The AI-native agency that builds and grows consumer brands. <a href="https://www.baachee.ai" target="_blank" rel="noopener">baachee.ai</a></p>
-    </article>
-    <article class="role">
-     <p class="when">Mentor</p>
-     <h3>SaaS Bridge</h3>
-     <p>Mentoring founders on growth and product.</p>
-    </article>
-    <article class="role">
-     <p class="when">10+ years</p>
-     <h3>Growth and product</h3>
-     <p>Founder Institute alum (2021).</p>
-    </article>
-   </div>
-  </div>
- </section>
-
- <section id="writing" aria-labelledby="writing-h">
-  <div class="wrap">
-   <div class="sec-head">
-    <div><p class="label">03 · Writing</p><h2 id="writing-h">Notes and essays</h2></div>
-    <p class="intro">Short pieces on growth, AI and building companies.</p>
-   </div>
-   <article class="post">
-    <p class="meta">Essay · 2026</p>
-    <div>
-     <h3>Why the AI-native agency matters in 2026</h3>
-     <p>What changes when an agency is built around AI from day one, and what it means for consumer brands deciding how to grow.</p>
-     <span class="soon-tag">Coming soon</span>
-    </div>
-   </article>
-  </div>
- </section>
-
- <section id="cv" aria-labelledby="cv-h">
-  <div class="wrap">
-   <div class="sec-head">
-    <div><p class="label">04 · CV</p><h2 id="cv-h">Experience</h2></div>
-    <p class="intro">My full CV is being updated and will be here shortly, on the page and as a PDF.</p>
-   </div>
-   <div class="cv-box">
-    <p>In the meantime, my experience is on LinkedIn.</p>
-    <div class="actions">
-     <a class="btn ghost" href="https://www.linkedin.com/in/bvahidian/" target="_blank" rel="noopener">View on LinkedIn</a>
-     <a class="btn solid" aria-disabled="true" role="link">Download PDF · soon</a>
-    </div>
-   </div>
-  </div>
- </section>
-</main>
-
-<footer id="contact">
- <div class="wrap">
-  <p class="label">Contact</p>
-  <h2>Let’s talk about growth, AI or your next step.</h2>
-  <p class="f-note">Pick a time that suits you. The call goes straight into my calendar.</p>
-  <div class="actions f-actions">
-   <a class="btn light book" href="#contact" target="_blank" rel="noopener">Book a call <span aria-hidden="true">→</span></a>
-   <a class="btn ghost-light" href="#cv">View CV</a>
-  </div>
-  <ul class="f-links">
-   <li><a href="https://www.linkedin.com/in/bvahidian/" target="_blank" rel="noopener">LinkedIn</a></li>
-   <li><a href="https://medium.com/@bvahidian" target="_blank" rel="noopener">Medium</a></li>
-   <li><a href="https://x.com/bvahidian" target="_blank" rel="noopener">X</a></li>
-   <li><a href="https://www.instagram.com/bvahidian/" target="_blank" rel="noopener">Instagram</a></li>
-   <li><a href="business-card/">All links</a></li>
-  </ul>
-  <div class="fine"><span>© 2026 Bahar Ay</span><a href="#top">Back to top</a></div>
- </div>
-</footer>
-
-<script>
-(function(){
- // Booking page: paste the Google Calendar appointment-schedule link here (calendar.app.google/...)
- var BOOKING_URL='';
- if(BOOKING_URL){document.querySelectorAll('a.book').forEach(function(a){a.href=BOOKING_URL})}
- else{document.querySelectorAll('a.book').forEach(function(a){a.removeAttribute('target');a.removeAttribute('rel')})}
- var top=document.getElementById('top'),btn=top.querySelector('.menu-btn'),nav=document.getElementById('nav');
- function set(o){top.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Close menu':'Open menu')}
- btn.addEventListener('click',function(){top.classList.add('anim');set(!top.classList.contains('open'))});
- matchMedia('(max-width:760px)').addEventListener('change',function(){top.classList.remove('anim')});
- nav.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
- document.addEventListener('keydown',function(e){if(e.key==='Escape'&&top.classList.contains('open')){set(false);btn.focus()}});
- matchMedia('(min-width:761px)').addEventListener('change',function(){set(false)});
- function sc(){top.classList.toggle('scrolled',scrollY>8)}addEventListener('scroll',sc,{passive:true});sc();
-})();
-</script>
-</body>
-</html>
