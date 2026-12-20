@@ -1,9 +1,9 @@
 {
   "_readme": "Nederlandse tekst. Alleen de vertaalde woorden staan hier; wat ontbreekt komt uit het Engels in content.json. Lijsten worden op volgorde gekoppeld.",
   "site": {
-    "title": "Bahar Ay · CEO, Baachee.ai · Mentor",
-    "description": "Bahar Ay helpt consumentenmerken groeien met AI. Medeoprichter en CEO van Baachee.ai, het AI-native bureau in Heerlen, en mentor bij SaaS Bridge, met meer dan 10 jaar ervaring in groei en product.",
-    "og_image_alt": "Bahar Ay, medeoprichter en CEO van Baachee.ai en mentor bij SaaS Bridge"
+    "title": "Bahar Ay · CEO, Baachee.ai · Groeimentor",
+    "description": "Bahar Ay helpt consumentenmerken groeien met AI. Medeoprichter en CEO van Baachee.ai, het AI-native bureau in Heerlen, en groeimentor voor oprichters, met meer dan 10 jaar ervaring in groei en product.",
+    "og_image_alt": "Bahar Ay, medeoprichter en CEO van Baachee.ai en groeimentor"
   },
   "ui": {
     "language": "Taal",
@@ -651,6 +651,7 @@
       "title": "Vijf voorspellingen voor 2027",
       "text": "Q4 2026 maand voor maand, en wat volgend jaar van merken vraagt.",
       "cta": "Lees de vooruitblik"
-    }
+    },
+    "og_alt": "Pulse van Bahar Ay: vijf voorspellingen voor 2027 en Q4 2026 maand voor maand"
   }
 }

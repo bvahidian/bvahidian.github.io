@@ -3,12 +3,13 @@
   "site": {
     "url": "https://bvahidian.github.io/",
     "lang": "en",
-    "title": "Bahar Ay · CEO, Baachee.ai · Mentor",
-    "description": "Bahar Ay helps consumer brands grow with AI. Co-founder and CEO of Baachee.ai, the AI-native agency in Heerlen, Netherlands, and mentor at SaaS Bridge, with 10+ years in growth and product.",
-    "og_image": "assets/og-image.png",
-    "og_image_alt": "Bahar Ay, Co-founder and CEO of Baachee.ai and Mentor at SaaS Bridge, with a rising growth line",
+    "title": "Bahar Ay · CEO, Baachee.ai · Growth mentor",
+    "description": "Bahar Ay helps consumer brands grow with AI. Co-founder and CEO of Baachee.ai, the AI-native agency in Heerlen, Netherlands, and a growth mentor for founders, with 10+ years in growth and product.",
+    "og_image": "assets/og-image.jpg",
+    "og_image_alt": "Bahar Ay, Co-founder and CEO of Baachee.ai and growth mentor",
     "theme_color": "#f7f4ee",
-    "updated": "2026-12-20"
+    "updated": "2026-12-20",
+    "og_pulse": "assets/og-pulse.jpg"
   },
   "languages": [
     {
@@ -916,7 +917,8 @@
       "title": "Five calls for 2027",
       "text": "Q4 2026 month by month, and what next year will ask of brands.",
       "cta": "Read the outlook"
-    }
+    },
+    "og_alt": "Pulse by Bahar Ay: five calls for 2027 and Q4 2026 month by month"
   },
   "analytics": {
     "gtm_id": "GTM-NSFVJL7L",
