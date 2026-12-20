@@ -84,9 +84,9 @@ def build(c, css, icons, root, extras=None):
 
     social_html = ""
     for f, title, size, use in SOCIAL:
-        social_html += (f'<figure class="shot shot-{f.split("-")[0]}"><a href="social/{f}.png" target="_blank" rel="noopener">'
-                        f'<img src="social/{f}.png" alt="{e(title)}" loading="lazy"></a><figcaption><b>{e(title)}</b>'
-                        f'<span>{e(size)}</span><p>{e(use)}</p><a class="dl" href="social/{f}.png" download>{svg("download")}Download PNG</a></figcaption></figure>')
+        social_html += (f'<figure class="shot shot-{f.split("-")[0]}"><a href="../social/out/{f}.png" target="_blank" rel="noopener">'
+                        f'<img src="../social/out/{f}.png" alt="{e(title)}" loading="lazy"></a><figcaption><b>{e(title)}</b>'
+                        f'<span>{e(size)}</span><p>{e(use)}</p><a class="dl" href="../social/out/{f}.png" download>{svg("download")}Download PNG</a></figcaption></figure>')
 
     app_icons = "".join(f'<figure><img src="../icons/{f}" alt="" width="{w}" height="{w}"><figcaption>{e(lbl)}</figcaption></figure>'
                         for f, w, lbl in [("favicon.svg", 64, "favicon.svg"), ("apple-touch-icon.png", 64, "Apple touch 180"),
@@ -104,7 +104,7 @@ def build(c, css, icons, root, extras=None):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brand kit · {e(p["name"])}</title>
 <meta name="description" content="{e(p["name"])}'s personal brand kit: colours, type, line icons, UI components and social media templates.">
-<meta name="robots" content="noindex,follow">
+<meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="{e(s["url"])}kit/">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
@@ -188,8 +188,8 @@ h3.sub{{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(-
 <body class="kit">
 <header class="top" id="top">
  <div class="wrap">
-  <a class="brand" href="../">{e(p["name"])}</a>
-  <a class="back" href="../">{svg("arrow-right")}Back to site</a>
+  <a class="brand" href="{e(s["url"])}">{e(p["name"])}</a>
+  <a class="back" href="{e(s["url"])}">{svg("arrow-right")}Live site</a>
  </div>
 </header>
 <main>
@@ -279,7 +279,7 @@ h3.sub{{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(-
  </div>
 </div></section>
 </main>
-<footer style="padding:48px 0"><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:14px"><span>{e(c["footer"]["copyright"])}</span><a href="../" style="color:var(--brass-light)">{e(s["url"])}</a></div></footer>
+<footer style="padding:48px 0"><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:14px"><span>{e(c["footer"]["copyright"])}</span><a href="{e(s["url"])}" style="color:var(--brass-light)">{e(s["url"])}</a></div></footer>
 </body>
 </html>
 """

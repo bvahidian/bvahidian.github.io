@@ -9,7 +9,8 @@
     "language": "Taal",
     "menu_open": "Menu openen",
     "menu_close": "Menu sluiten",
-    "profiles": "Profielen"
+    "profiles": "Profielen",
+    "find_me": "Vind me op"
   },
   "person": {
     "job_title": "Co-Founder & CEO, Baachee.ai",
@@ -213,7 +214,6 @@
   ],
   "footer": {
     "copyright": "© 2026 Bahar Ay",
-    "kit": "Merkkit",
     "back_to_top": "Naar boven"
   }
 }

@@ -42,6 +42,7 @@ CSS = """
 .bc-tag{margin:1.6cqw 0 0;font-size:2.3cqw;color:#6e675d}
 .bc-list{list-style:none;margin:5cqw 0 0;padding:0;display:grid;gap:1.5cqw;font-size:2.65cqw;color:#4a453f}
 .bc-list li{display:flex;align-items:center;gap:1.8cqw}
+.bc-i .dm{fill:#86672f}
 .bc-i{width:2.9cqw;height:2.9cqw;fill:none;stroke:#86672f;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .bc-qr{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1.6cqw;min-width:0}
 .bc-qr svg{width:100%;height:auto;display:block}

@@ -44,9 +44,9 @@ open _site/index.html
 - Share preview on LinkedIn: https://www.linkedin.com/post-inspector/
 - Schema validator: https://validator.schema.org/
 
-## Brand kit (`/kit/`)
+## Brand kit (`brand/index.html (in the repo only, not published; open it locally)`)
 
-The page at https://bvahidian.github.io/kit/ shows the colours, type, icons, UI components and social media images. It is built from the same files as the site, so it never drifts.
+The page at https://bvahidian.github.iobrand/index.html (in the repo only, not published; open it locally) shows the colours, type, icons, UI components and social media images. It is built from the same files as the site, so it never drifts.
 
 - **Icons:** `icons/line/*.svg` (24 × 24, 1.5 stroke, `currentColor`). Add or edit an SVG there; the site and the kit pick it up on the next build. In `content.json`, `approach.steps[].icon` and `work.items[].icon` name the icon to show.
 - **Social media images:** text is in `social/social.json`. Run `python3 social/render.py` (needs Google Chrome on this Mac) to remake every PNG in `social/out/` and the share card `assets/og-image.png`. Commit the new images with your change.
